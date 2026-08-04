@@ -6,7 +6,15 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
-// Add page imports here
+import Home from '@/pages/Home';
+import Children from '@/pages/Children';
+import ChildDetail from '@/pages/ChildDetail';
+import Donate from '@/pages/Donate';
+import Campaigns from '@/pages/Campaigns';
+import CampaignDetail from '@/pages/CampaignDetail';
+import CreateCampaign from '@/pages/CreateCampaign';
+import About from '@/pages/About';
+import Layout from '@/components/Layout';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -34,8 +42,18 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      {/* Add your page Route elements here */}
-      <Route path="*" element={<PageNotFound />} />
+    {/* Add your page Route elements here */}
+    <Route element={<Layout />}>
+      <Route path="/" element={<Home />} />
+      <Route path="/children" element={<Children />} />
+      <Route path="/children/:id" element={<ChildDetail />} />
+      <Route path="/donate" element={<Donate />} />
+      <Route path="/campaigns" element={<Campaigns />} />
+      <Route path="/campaigns/create" element={<CreateCampaign />} />
+      <Route path="/campaigns/:id" element={<CampaignDetail />} />
+      <Route path="/about" element={<About />} />
+    </Route>
+    <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };

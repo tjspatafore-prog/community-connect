@@ -1,0 +1,58 @@
+{
+  "name": "Donation",
+  "type": "object",
+  "properties": {
+    "donor_name": {
+      "type": "string",
+      "description": "Name of the donor"
+    },
+    "donor_email": {
+      "type": "string",
+      "description": "Contact email (optional)"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount given in USD"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sponsorship",
+        "donation",
+        "campaign"
+      ],
+      "description": "Kind of contribution"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "monthly"
+      ],
+      "default": "one_time",
+      "description": "Whether recurring"
+    },
+    "child_id": {
+      "type": "string",
+      "description": "Associated child if sponsorship"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "Associated campaign if campaign gift"
+    },
+    "cover_fee": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether donor opted to cover processing fee"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional note of encouragement"
+    }
+  },
+  "required": [
+    "donor_name",
+    "amount",
+    "type"
+  ]
+}

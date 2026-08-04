@@ -1,0 +1,63 @@
+{
+  "name": "Child",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name of the child"
+    },
+    "age": {
+      "type": "integer",
+      "description": "Age in years"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "Female",
+        "Male"
+      ],
+      "description": "Gender of the child"
+    },
+    "location": {
+      "type": "string",
+      "description": "Community or region"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Portrait photo URL"
+    },
+    "dream": {
+      "type": "string",
+      "description": "What the child aspires to become"
+    },
+    "bio": {
+      "type": "string",
+      "description": "First-person message from the child"
+    },
+    "story": {
+      "type": "string",
+      "description": "Longer narrative about the child's life and needs"
+    },
+    "sponsorship_amount": {
+      "type": "number",
+      "default": 39,
+      "description": "Monthly sponsorship amount in USD"
+    },
+    "is_sponsored": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether currently fully sponsored"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show on homepage"
+    }
+  },
+  "required": [
+    "name",
+    "age",
+    "photo_url",
+    "bio"
+  ]
+}

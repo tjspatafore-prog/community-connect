@@ -1,0 +1,72 @@
+{
+  "name": "Campaign",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Campaign title"
+    },
+    "description": {
+      "type": "string",
+      "description": "What the campaign supports"
+    },
+    "story": {
+      "type": "string",
+      "description": "Longer narrative for the campaign page"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Hero image URL"
+    },
+    "goal_amount": {
+      "type": "number",
+      "description": "Funding goal in USD"
+    },
+    "raised_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Total raised in USD"
+    },
+    "organizer_name": {
+      "type": "string",
+      "description": "Person or team running the campaign"
+    },
+    "organizer_message": {
+      "type": "string",
+      "description": "Why the organizer is fundraising"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Campaign end date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "funded",
+        "closed"
+      ],
+      "default": "active"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Education",
+        "Health",
+        "Nutrition",
+        "Facilities",
+        "Emergency",
+        "Community"
+      ],
+      "default": "Education"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "goal_amount",
+    "image_url",
+    "organizer_name"
+  ]
+}
