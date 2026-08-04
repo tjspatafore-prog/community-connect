@@ -12,8 +12,10 @@ import CampaignCard from "@/components/CampaignCard";
 import ImpactBar from "@/components/ImpactBar";
 import { formatCurrency } from "@/lib/impact";
 
-const HERO_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/fc60504d2_generated_image.png";
-const STORY_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/605100364_generated_image.png";
+const HERO_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/276b6d286_degca-children-1024x576.jpg";
+const FOUNDER_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/6e6f9b0c8_degcaorg-welcome-video.jpg";
+const JILL_VIDEO = "https://media.base44.com/videos/public/6a72773b82427ce221f0dbca/d824c24d4_mrs-jill-spatafor-video.mp4";
+const MEAL_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/9f2365ebb_degcaorg-children-eating.jpg";
 
 export default function Home() {
   const [children, setChildren] = useState([]);
@@ -86,11 +88,11 @@ export default function Home() {
         </div>
       </section>
 
-      <StorySection videoImage={STORY_IMG} />
+      <StorySection videoId="RlyclXWKx9s" posterImage={FOUNDER_IMG} />
 
-      <Testimonial storyImage={STORY_IMG} />
+      <Testimonial videoUrl={JILL_VIDEO} posterImage={MEAL_IMG} />
 
-      <SupportDifference image={STORY_IMG} />
+      <SupportDifference image={MEAL_IMG} />
 
       {/* Fundraising preview */}
       <section className="py-24 sm:py-32 bg-secondary/30">

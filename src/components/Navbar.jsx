@@ -37,7 +37,7 @@ export default function Navbar() {
               <Heart className="w-5 h-5 fill-current" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-heading text-xl font-600 text-foreground tracking-tight">CompassionConnect</span>
+              <span className="font-heading text-xl font-700 text-foreground tracking-tight">DEGCA</span>
               <span className="font-hand text-accent text-sm -mt-0.5">raising a kingdom generation</span>
             </span>
           </Link>

@@ -1,16 +1,21 @@
 import React from "react";
 
-export default function Testimonial({ storyImage }) {
+export default function Testimonial({ videoUrl, posterImage }) {
   return (
     <section className="relative py-24 sm:py-32 bg-secondary/40 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center">
           <div className="relative">
             <div className="overflow-hidden rounded-[1.75rem] shadow-[0_30px_70px_-30px_rgba(61,31,10,0.5)] -rotate-1 transition-transform duration-500 hover:rotate-0">
-              <div className="aspect-[4/5]">
-                {storyImage && (
-                  <img src={storyImage} alt="Children at the academy" className="w-full h-full object-cover" />
-                )}
+              <div className="aspect-[4/3] bg-foreground/10">
+                <video
+                  src={videoUrl}
+                  poster={posterImage}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
             <div className="absolute -bottom-5 -right-3 sm:-right-6 font-hand text-6xl text-accent/80 select-none rotate-3">

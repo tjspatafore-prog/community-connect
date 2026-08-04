@@ -22,16 +22,16 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
               <span className="grid place-items-center w-10 h-10 rounded-full bg-accent text-accent-foreground">
                 <Heart className="w-5 h-5 fill-current" />
               </span>
-              <span className="font-heading text-2xl font-600">CompassionConnect</span>
+              <span className="font-heading text-2xl font-700">DEGCA</span>
             </div>
             <p className="text-background/70 text-[15px] leading-relaxed max-w-sm mb-6">
-              A non-profit helping children discover and maximize their God-given potential — with your support, we give them more than a fighting chance.
+              The David E. Gregory Christian Academy (DEGCA) helps children discover and maximize their God-given potential — with your support, we give them more than a fighting chance.
             </p>
             <div className="flex items-center gap-3">
               <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" className="grid place-items-center w-10 h-10 rounded-full border border-background/20 hover:bg-accent hover:border-accent transition-colors">
                 <Facebook className="w-4.5 h-4.5" />
               </a>
-              <a href="mailto:hello@compassionconnect.org" className="grid place-items-center w-10 h-10 rounded-full border border-background/20 hover:bg-accent hover:border-accent transition-colors">
+              <a href="mailto:hello@degca.org" className="grid place-items-center w-10 h-10 rounded-full border border-background/20 hover:bg-accent hover:border-accent transition-colors">
                 <Mail className="w-4.5 h-4.5" />
               </a>
               <a href="tel:+233204312693" className="grid place-items-center w-10 h-10 rounded-full border border-background/20 hover:bg-accent hover:border-accent transition-colors">
@@ -64,13 +64,13 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
             <ul className="space-y-2.5 text-background/75 text-[15px]">
               <li className="flex items-start gap-2"><MapPin className="w-4 h-4 mt-1 shrink-0" /> Kasoa, Ghana</li>
               <li><a href="tel:+233204312693" className="hover:text-accent transition-colors">+233 20 431 2693</a></li>
-              <li><a href="mailto:hello@compassionconnect.org" className="hover:text-accent transition-colors">hello@compassionconnect.org</a></li>
+              <li><a href="mailto:hello@degca.org" className="hover:text-accent transition-colors">hello@degca.org</a></li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-background/15">
-          <p className="text-background/55 text-sm">© {new Date().getFullYear()} CompassionConnect. All rights reserved.</p>
+          <p className="text-background/55 text-sm">© {new Date().getFullYear()} David E. Gregory Christian Academy. All rights reserved.</p>
           <div className="flex items-center gap-5 text-background/55 text-sm">
             <Link to="/about" className="hover:text-accent transition-colors">Privacy</Link>
             <Link to="/about" className="hover:text-accent transition-colors">Terms</Link>

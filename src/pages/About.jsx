@@ -5,7 +5,8 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import { formatCurrency } from "@/lib/impact";
 
-const STORY_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/605100364_generated_image.png";
+const STORY_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/276b6d286_degca-children-1024x576.jpg";
+const TEAM_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/f756148e2_degca-staff-300x116.jpg";
 
 export default function About() {
   const [stats, setStats] = useState({ raised: 0, count: 0, campaigns: 0 });
@@ -59,7 +60,7 @@ export default function About() {
                 Raising a Kingdom Generation — one child at a time.
               </h2>
               <p className="text-[15.5px] leading-relaxed text-foreground/80 mb-4">
-                David E. Gregory, the spiritual father of CompassionConnect, founded this organization out of a passion to help children reach their full potential in life — not just academically, but spiritually, physically, and emotionally.
+                David E. Gregory, the spiritual father of DEGCA, founded the David E. Gregory Christian Academy out of a passion to help children reach their full potential in life — not just academically, but spiritually, physically, and emotionally.
               </p>
               <p className="text-[15.5px] leading-relaxed text-foreground/80 mb-6">
                 In Ghana, beautiful students show up each day ready to learn, even while lacking running water, electricity, and air conditioning. We exist to change that — providing meals, education, healthcare, and the love of Jesus.
@@ -96,6 +97,24 @@ export default function About() {
         </div>
       </section>
 
+      {/* our team */}
+      <section className="py-20 sm:py-28 bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10">
+            <p className="font-hand text-accent text-2xl mb-2">our team</p>
+            <h2 className="font-heading text-4xl sm:text-5xl font-400 text-balance">The hands and hearts behind DEGCA.</h2>
+          </div>
+          <div className="overflow-hidden rounded-[1.75rem] shadow-[0_30px_70px_-30px_rgba(61,31,10,0.4)] max-w-4xl mx-auto">
+            <div className="aspect-[16/6]">
+              <Image src={TEAM_IMG} alt="DEGCA staff and volunteers" fittingType="fill" className="w-full h-full object-cover" />
+            </div>
+          </div>
+          <p className="text-muted-foreground text-center mt-6 max-w-xl mx-auto">
+            Teachers, volunteers, and staff — wearing the DEGCA crest with pride, serving children every day.
+          </p>
+        </div>
+      </section>
+
       {/* values recap */}
       <section className="py-20 sm:py-28">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
@@ -103,7 +122,7 @@ export default function About() {
           <blockquote className="font-heading text-2xl sm:text-4xl font-400 italic leading-snug text-balance">
             "Whether doctor or servant, we help manifest their dreams."
           </blockquote>
-          <p className="font-hand text-accent text-2xl mt-6">— the heart of CompassionConnect</p>
+          <p className="font-hand text-accent text-2xl mt-6">— the heart of DEGCA</p>
         </div>
       </section>
 
