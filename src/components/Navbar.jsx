@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
+
+const LOGO_URL = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/bc3480a6c_RaisingaKingdomGeneration1.png";
 
 const navLinks = [
   { label: "Sponsor a Child", to: "/children" },
@@ -32,10 +34,12 @@ export default function Navbar() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="grid place-items-center w-10 h-10 rounded-full bg-accent text-accent-foreground shadow-md transition-transform group-hover:scale-110">
-              <Heart className="w-5 h-5 fill-current" />
-            </span>
+          <Link to="/" className="flex items-center gap-3 group">
+            <img
+              src={LOGO_URL}
+              alt="DEGCA — David E. Gregory Christian Academy"
+              className="w-11 h-11 rounded-full object-cover bg-white ring-1 ring-foreground/10 shadow-md transition-transform duration-300 group-hover:scale-110"
+            />
             <span className="flex flex-col leading-none">
               <span className="font-heading text-xl font-700 text-foreground tracking-tight">DEGCA</span>
               <span className="font-hand text-accent text-sm -mt-0.5">raising a kingdom generation</span>

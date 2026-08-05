@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Heart, Facebook, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Mail, Phone, MapPin } from "lucide-react";
+
+const LOGO_URL = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/bc3480a6c_RaisingaKingdomGeneration1.png";
 
 export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
   return (
@@ -18,10 +20,12 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 pt-20 pb-10">
         <div className="grid lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12 mb-16">
           <div>
-            <div className="flex items-center gap-2.5 mb-5">
-              <span className="grid place-items-center w-10 h-10 rounded-full bg-accent text-accent-foreground">
-                <Heart className="w-5 h-5 fill-current" />
-              </span>
+            <div className="flex items-center gap-3 mb-5">
+              <img
+                src={LOGO_URL}
+                alt="DEGCA — David E. Gregory Christian Academy"
+                className="w-12 h-12 rounded-full object-cover bg-white ring-1 ring-background/20"
+              />
               <span className="font-heading text-2xl font-700">DEGCA</span>
             </div>
             <p className="text-background/70 text-[15px] leading-relaxed max-w-sm mb-6">
