@@ -11,14 +11,14 @@ export default function Hero({ heroImage, raised = 0, sponsors = 0, childrenCoun
           src={heroImage}
           alt="A joyful child full of potential"
           fittingType="fill"
-          className="w-full h-full object-cover"
-        />
+          className="w-full h-full object-cover" />
+        
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/20" />
         <div className="absolute inset-0 sun-leak opacity-60" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-end min-h-[100svh] pt-32 pb-40 sm:pb-32">
-        <p className="font-hand text-accent text-2xl sm:text-3xl mb-3 animate-fade-up">a living tapestry of impact</p>
+        <p className="font-hand text-accent text-2xl sm:text-3xl mb-3 animate-fade-up">Ignite an Eternal Impact</p>
         <h1 className="font-heading text-background text-[2.75rem] sm:text-7xl lg:text-[6.5rem] font-400 leading-[0.95] tracking-tight max-w-4xl text-balance animate-fade-up" style={{ animationDelay: "80ms" }}>
           Raising a<br />
           <span className="italic font-300">Kingdom</span> Generation
@@ -48,8 +48,8 @@ export default function Hero({ heroImage, raised = 0, sponsors = 0, childrenCoun
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
 
 function Stat({ label, value }) {
@@ -57,7 +57,7 @@ function Stat({ label, value }) {
     <div className="flex flex-col leading-none">
       <span className="font-heading text-xl font-700">{value}</span>
       <span className="text-[11px] uppercase tracking-wider opacity-70 mt-1">{label}</span>
-    </div>
-  );
+    </div>);
+
 }
-function Divider() { return <span className="w-px h-8 bg-background/25" />; }
+function Divider() {return <span className="w-px h-8 bg-background/25" />;}
