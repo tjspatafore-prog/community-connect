@@ -30,7 +30,7 @@ export default function Donate() {
                   <li><span className="font-700 text-accent">$10</span> — feeds a child nutritious meals for a week.</li>
                   <li><span className="font-700 text-accent">$50</span> — stocks a classroom with books & supplies.</li>
                   <li><span className="font-700 text-accent">$100</span> — a full medical checkup for five children.</li>
-                  <li><span className="font-700 text-accent">$250</span> — helps build safe, stable classroom facilities.</li>
+                  <li><span className="font-700 text-accent">$500</span> — helps build safe, stable classroom facilities.</li>
                 </ul>
                 <div className="mt-8 pt-6 border-t border-border">
                   <p className="font-hand text-accent text-xl mb-1">prefer to sponsor?</p>
