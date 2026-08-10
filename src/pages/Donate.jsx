@@ -12,8 +12,8 @@ export default function Donate() {
           <h1 className="font-heading text-5xl sm:text-7xl font-400 leading-[1] text-balance max-w-3xl mx-auto">
             Every gift is a <span className="italic">seed</span> of hope.
           </h1>
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">
-            A one-time gift fuels meals, medical care, books, and clean water for children who need it most. 100% reaches the kids.
+          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">A one-time gift fuels meals, medical care, books, and clean water for children who need it most. 100% Goes to exp.
+
           </p>
         </div>
       </section>
