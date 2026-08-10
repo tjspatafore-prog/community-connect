@@ -8,7 +8,7 @@ export default function Donate() {
     <div className="bg-background">
       <section className="pt-36 pb-16 paper-grain">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-          <p className="font-hand text-accent text-2xl mb-2">give a gift </p>
+          <p className="font-hand text-accent text-2xl mb-2">give a gift of impact</p>
           <h1 className="font-heading text-5xl sm:text-7xl font-400 leading-[1] text-balance max-w-3xl mx-auto">
             Every gift is a <span className="italic">seed</span> of hope.
           </h1>
