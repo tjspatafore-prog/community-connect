@@ -27,7 +27,7 @@ export default function Donate() {
                   <Sparkles className="w-4 h-4" /> Where your gift goes
                 </span>
                 <ul className="space-y-4 text-[15.5px] leading-relaxed text-foreground/85">
-                  <li><span className="font-700 text-accent">$25</span> — feeds a child nutritious meals for a week.</li>
+                  <li><span className="font-700 text-accent">$10</span> — feeds a child nutritious meals for a week.</li>
                   <li><span className="font-700 text-accent">$50</span> — stocks a classroom with books & supplies.</li>
                   <li><span className="font-700 text-accent">$100</span> — a full medical checkup for five children.</li>
                   <li><span className="font-700 text-accent">$250</span> — helps build safe, stable classroom facilities.</li>
@@ -55,12 +55,12 @@ export default function Donate() {
                 presetAmounts={[25, 50, 100, 250]}
                 type="donation"
                 frequencyOptions={["one_time"]}
-                ctaLabel="Give Now"
-              />
+                ctaLabel="Give Now" />
+              
             </div>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 }
