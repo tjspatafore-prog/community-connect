@@ -1,16 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Heart, Shield, Lock, Sparkles, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { calcFee, totalWithFee, formatCurrencyCents } from "@/lib/impact";
 
 /**
- * Reusable Stripe-style payment widget (simulated, records a Donation).
+ * Stripe Checkout-backed donation widget.
  * Props:
  *  - amount: starting amount
  *  - presetAmounts: number[]
  *  - type: "sponsorship" | "donation" | "campaign"
  *  - childId / campaignId
- *  - frequencyOptions: ["one_time"] or ["one_time","monthly"]
+ *  - frequencyOptions: ["one_time"] or ["monthly","one_time"]
  *  - ctaLabel: string
  */
 export default function DonationWidget({
@@ -31,10 +31,18 @@ export default function DonationWidget({
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("idle"); // idle | processing | done
   const [error, setError] = useState("");
+  const [returned, setReturned] = useState(false);
 
   const selectedAmount = custom ? Math.max(1, parseFloat(custom) || 0) : amount;
   const fee = calcFee(selectedAmount);
   const total = totalWithFee(selectedAmount, coverFee);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("donation") === "success") {
+      setReturned(true);
+    }
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -47,36 +55,52 @@ export default function DonationWidget({
       setError("Please add your name.");
       return;
     }
+
+    // Stripe Checkout must run in the published app (top-level window), not the builder iframe.
+    if (window.self !== window.top) {
+      alert("Checkout works only from the published app. Please open this page in a new tab to complete your gift.");
+      return;
+    }
+
     setStatus("processing");
     try {
-      await base44.entities.Donation.create({
-        donor_name: name.trim(),
-        donor_email: email.trim(),
+      const res = await base44.functions.invoke("createCheckoutSession", {
         amount: total,
         type,
         frequency,
         child_id: childId,
         campaign_id: campaignId,
         cover_fee: coverFee,
+        donor_name: name.trim(),
+        donor_email: email.trim(),
         message: message.trim(),
+        origin: window.location.origin,
+        return_path: window.location.pathname,
       });
-      // optimistically bump campaign raised if applicable
-      if (campaignId) {
-        try {
-          const camp = await base44.entities.Campaign.get(campaignId);
-          if (camp) {
-            await base44.entities.Campaign.update(campaignId, {
-              raised_amount: (camp.raised_amount || 0) + total,
-            });
-          }
-        } catch {}
-      }
-      setStatus("done");
+      const url = res?.data?.url;
+      if (!url) throw new Error("No checkout URL returned");
+      window.location.href = url;
     } catch (err) {
-      setError("Something went wrong processing your gift. Please try again.");
+      console.error("checkout start failed", err);
+      setError("Could not start checkout. Please try again.");
       setStatus("idle");
     }
   };
+
+  if (returned) {
+    return (
+      <div className="rounded-[1.75rem] bg-card p-8 sm:p-10 text-center shadow-[0_20px_50px_-25px_rgba(61,31,10,0.4)] border border-border animate-fade-in">
+        <div className="grid place-items-center w-20 h-20 rounded-full bg-olive/15 text-olive mx-auto mb-6">
+          <CheckCircle2 className="w-10 h-10" />
+        </div>
+        <h3 className="font-heading text-2xl font-600 mb-2">Thank you for your gift.</h3>
+        <p className="text-muted-foreground text-[15px] leading-relaxed max-w-sm mx-auto">
+          Your generosity is helping children discover and maximize their God-given potential. A receipt is on its way to your inbox.
+        </p>
+        <div className="font-hand text-accent text-xl mt-5">Love wins when we give together.</div>
+      </div>
+    );
+  }
 
   if (status === "done") {
     return (
@@ -213,7 +237,7 @@ export default function DonationWidget({
         disabled={status === "processing"}
         className="btn-warm w-full disabled:opacity-60"
       >
-        {status === "processing" ? "Processing…" : ctaLabel}
+        {status === "processing" ? "Redirecting to checkout…" : ctaLabel}
         {status !== "processing" && <Sparkles className="w-4.5 h-4.5" />}
       </button>
 

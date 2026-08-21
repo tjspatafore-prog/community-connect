@@ -1,0 +1,108 @@
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { secrets } from "base44:runtime";
+
+// Manual Stripe webhook signature verification (no external dep).
+async function verifyStripeSignature(rawBody: string, sigHeader: string | null, secret: string) {
+  if (!sigHeader || !secret) return null;
+  const parts: Record<string, string> = {};
+  for (const piece of sigHeader.split(",")) {
+    const [k, v] = piece.split("=");
+    if (k && v) parts[k.trim()] = v.trim();
+  }
+  const t = parts.t;
+  const v1 = parts.v1;
+  if (!t || !v1) return null;
+
+  // reject stale timestamps (>5 min) to prevent replay
+  const ageMs = Math.abs(Date.now() - Number(t) * 1000);
+  if (ageMs > 5 * 60 * 1000) return null;
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${rawBody}`));
+  const expected = Array.from(new Uint8Array(sigBuf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+
+  // timing-safe-ish comparison
+  if (expected.length !== v1.length) return null;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ v1.charCodeAt(i);
+  if (diff !== 0) return null;
+
+  try {
+    return JSON.parse(rawBody);
+  } catch {
+    return null;
+  }
+}
+
+export default async function(req: Request): Promise<Response> {
+  try {
+    const base44 = createClientFromRequest(req);
+    const sig = req.headers.get("stripe-signature");
+    const raw = await req.text();
+    const secret = secrets.get("STRIPE_WEBHOOK_SECRET");
+
+    const event = await verifyStripeSignature(raw, sig, secret || "");
+    if (!event) {
+      return Response.json({ error: "Invalid signature" }, { status: 400 });
+    }
+
+    if (event.type === "checkout.session.completed") {
+      const session = event.data.object;
+      const md = session.metadata || {};
+      const amount = (session.amount_total || 0) / 100;
+      const isMonthly = session.mode === "subscription";
+
+      try {
+        await base44.asServiceRole.entities.Donation.create({
+          donor_name: md.donor_name || "Anonymous",
+          donor_email: md.donor_email || session.customer_details?.email || "",
+          amount,
+          type: md.type || "donation",
+          frequency: isMonthly ? "monthly" : "one_time",
+          child_id: md.child_id || "",
+          campaign_id: md.campaign_id || "",
+          cover_fee: md.cover_fee === "true",
+          message: md.message || "",
+        });
+      } catch (e) {
+        console.error("Donation record failed:", e);
+      }
+
+      // bump campaign total
+      if (md.campaign_id) {
+        try {
+          const camp = await base44.asServiceRole.entities.Campaign.get(md.campaign_id);
+          if (camp) {
+            await base44.asServiceRole.entities.Campaign.update(md.campaign_id, {
+              raised_amount: (camp.raised_amount || 0) + amount,
+            });
+          }
+        } catch (e) {
+          console.error("Campaign update failed:", e);
+        }
+      }
+
+      // mark child sponsored for monthly sponsorships
+      if (md.type === "sponsorship" && md.child_id && isMonthly) {
+        try {
+          await base44.asServiceRole.entities.Child.update(md.child_id, { is_sponsored: true });
+        } catch (e) {
+          console.error("Child update failed:", e);
+        }
+      }
+    }
+
+    return Response.json({ received: true });
+  } catch (error) {
+    console.error("stripeWebhook error:", error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+}
