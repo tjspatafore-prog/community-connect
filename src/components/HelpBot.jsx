@@ -95,7 +95,7 @@ export default function HelpBot() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open help chat"
-          className="fixed bottom-5 left-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-accent text-accent-foreground shadow-[0_12px_30px_-8px_hsl(var(--accent)/0.6)] hover:scale-105 transition-transform animate-float"
+          className="fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-accent text-accent-foreground shadow-[0_12px_30px_-8px_hsl(var(--accent)/0.6)] hover:scale-105 transition-transform animate-float"
         >
           <MessageCircle className="w-6 h-6" />
           <span className="absolute -top-1 -right-1 grid place-items-center w-5 h-5 rounded-full bg-foreground text-background text-[10px] font-700">
@@ -106,7 +106,7 @@ export default function HelpBot() {
 
       {/* Chat panel */}
       {open && (
-        <div className="fixed bottom-5 left-5 z-50 w-[calc(100vw-2.5rem)] sm:w-[400px] max-h-[80vh] flex flex-col rounded-[1.5rem] bg-card border border-border shadow-[0_24px_60px_-20px_rgba(61,31,10,0.45)] overflow-hidden animate-fade-up">
+        <div className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] sm:w-[400px] max-h-[80vh] flex flex-col rounded-[1.5rem] bg-card border border-border shadow-[0_24px_60px_-20px_rgba(61,31,10,0.45)] overflow-hidden animate-fade-up">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 bg-accent text-accent-foreground">
             <div className="flex items-center gap-2.5">
