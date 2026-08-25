@@ -2,6 +2,7 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HelpBot from "@/components/HelpBot";
 import { SiteContentProvider } from "@/hooks/useSiteContent";
 
 export default function Layout({ footerProps = {} }) {
@@ -13,6 +14,7 @@ export default function Layout({ footerProps = {} }) {
           <Outlet />
         </main>
         <Footer {...footerProps} />
+        <HelpBot />
       </div>
     </SiteContentProvider>
   );

@@ -237,6 +237,20 @@ export const CONTENT_PAGES = [
       ]},
     ],
   },
+  {
+    page: "Bot", label: "Help Bot", groups: [
+      { group: "Bot Personality", blocks: [
+        { key: "bot.greeting", label: "Greeting message", type: "longtext", default: "Hi! I'm the DEGCA helper bot. Ask me anything about sponsoring a child, giving, billing, or our mission. 💛" },
+        { key: "bot.suggested_q1", label: "Suggested question 1", type: "text", default: "How do I sponsor a child?" },
+        { key: "bot.suggested_q2", label: "Suggested question 2", type: "text", default: "What does my sponsorship provide?" },
+        { key: "bot.suggested_q3", label: "Suggested question 3", type: "text", default: "How do I update my payment method?" },
+        { key: "bot.suggested_q4", label: "Suggested question 4", type: "text", default: "Can I give a gift in someone's honor?" },
+      ]},
+      { group: "Bot Knowledge", blocks: [
+        { key: "bot.knowledge", label: "Extra knowledge for the bot (supplements built-in knowledge)", type: "longtext", default: "" },
+      ]},
+    ],
+  },
 ];
 
 // Flat map of key -> default value for fast lookup.

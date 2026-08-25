@@ -1,0 +1,44 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Visitor name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Visitor email for follow-up"
+    },
+    "topic": {
+      "type": "string",
+      "description": "What the visitor is interested in"
+    },
+    "question_snippet": {
+      "type": "string",
+      "description": "The question that triggered the lead capture"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
