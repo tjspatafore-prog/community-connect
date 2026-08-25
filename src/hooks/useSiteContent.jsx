@@ -8,21 +8,19 @@ export function SiteContentProvider({ children }) {
   const [overrides, setOverrides] = useState({});
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const rows = await base44.entities.SiteContent.list("-created_date", 500);
-        const map = {};
-        rows.forEach((r) => { if (r.key) map[r.key] = r.value; });
-        if (!cancelled) setOverrides(map);
-      } catch (e) {
-        // fall back to defaults — site still renders
-      }
-      if (!cancelled) setLoaded(true);
-    })();
-    return () => { cancelled = true; };
-  }, []);
+  const fetchContent = async () => {
+    try {
+      const rows = await base44.entities.SiteContent.list("-created_date", 500);
+      const map = {};
+      rows.forEach((r) => { if (r.key) map[r.key] = r.value; });
+      setOverrides(map);
+    } catch (e) {
+      // fall back to defaults — site still renders
+    }
+    setLoaded(true);
+  };
+
+  useEffect(() => { fetchContent(); }, []);
 
   const getContent = (key) => {
     const v = overrides[key];
@@ -30,7 +28,7 @@ export function SiteContentProvider({ children }) {
     return defaultMap[key] !== undefined ? defaultMap[key] : "";
   };
 
-  return <Ctx.Provider value={{ getContent, loaded }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ getContent, loaded, refresh: fetchContent }}>{children}</Ctx.Provider>;
 }
 
 export function useSiteContent() {

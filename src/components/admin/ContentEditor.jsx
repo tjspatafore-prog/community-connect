@@ -1,14 +1,18 @@
 import React, { useEffect, useState, useMemo } from "react";
-import { Loader2, RotateCcw, Check, Image as ImageIcon, Link2, Type, AlignLeft } from "lucide-react";
+import { Loader2, RotateCcw, Check, Image as ImageIcon, Link2, Type, AlignLeft, Save } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { CONTENT_PAGES, defaultMap } from "@/lib/contentRegistry";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 export default function ContentEditor() {
+  const { refresh } = useSiteContent();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pageKey, setPageKey] = useState(CONTENT_PAGES[0].page);
-  const [dirty, setDirty] = useState({}); // key -> true if changed since save
-  const [savedKey, setSavedKey] = useState(null);
+  const [draft, setDraft] = useState({});
+  const [draftSeeded, setDraftSeeded] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -20,14 +24,11 @@ export default function ContentEditor() {
     })();
   }, []);
 
-  // key -> record id (if an override record exists)
   const recordBy = useMemo(() => {
     const m = {};
     rows.forEach((r) => { if (r.key) m[r.key] = r; });
     return m;
   }, [rows]);
-
-  const page = CONTENT_PAGES.find((p) => p.page === pageKey);
 
   const currentValue = (key) => {
     const rec = recordBy[key];
@@ -35,31 +36,63 @@ export default function ContentEditor() {
     return defaultMap[key] !== undefined ? defaultMap[key] : "";
   };
 
-  const isOverridden = (key) => !!recordBy[key];
+  const page = CONTENT_PAGES.find((p) => p.page === pageKey);
+  const pageBlocks = useMemo(() => page.groups.flatMap((g) => g.blocks), [page]);
 
-  const save = async (block, value) => {
-    const rec = recordBy[block.key];
-    try {
-      if (rec) {
-        await base44.entities.SiteContent.update(rec.id, { value });
-        setRows((rs) => rs.map((r) => (r.id === rec.id ? { ...r, value } : r)));
-      } else {
-        const created = await base44.entities.SiteContent.create({
-          key: block.key,
-          page: block.page,
-          group: block.group,
-          label: block.label,
-          type: block.type,
-          value,
+  // Seed draft from saved values once rows are loaded
+  useEffect(() => {
+    if (!loading && !draftSeeded) {
+      const d = {};
+      CONTENT_PAGES.forEach((p) => {
+        p.groups.forEach((g) => {
+          g.blocks.forEach((b) => {
+            d[b.key] = currentValue(b.key);
+          });
         });
-        setRows((rs) => [...rs, created]);
+      });
+      setDraft(d);
+      setDraftSeeded(true);
+    }
+  }, [loading, draftSeeded]);
+
+  const dirtyKeys = pageBlocks
+    .filter((b) => draft[b.key] !== undefined && draft[b.key] !== currentValue(b.key))
+    .map((b) => b.key);
+  const dirtyCount = dirtyKeys.length;
+
+  const saveAll = async () => {
+    if (dirtyCount === 0) return;
+    setSaving(true);
+    setJustSaved(false);
+    try {
+      let updatedRows = [...rows];
+      for (const key of dirtyKeys) {
+        const block = pageBlocks.find((b) => b.key === key);
+        const value = draft[key];
+        const rec = recordBy[key];
+        if (rec) {
+          const updated = await base44.entities.SiteContent.update(rec.id, { value });
+          updatedRows = updatedRows.map((r) => (r.id === rec.id ? updated : r));
+        } else {
+          const created = await base44.entities.SiteContent.create({
+            key: block.key,
+            page: block.page,
+            group: block.group,
+            label: block.label,
+            type: block.type,
+            value,
+          });
+          updatedRows = [...updatedRows, created];
+        }
       }
-      setSavedKey(block.key);
-      setDirty((d) => ({ ...d, [block.key]: false }));
-      setTimeout(() => setSavedKey((k) => (k === block.key ? null : k)), 1500);
+      setRows(updatedRows);
+      setJustSaved(true);
+      setTimeout(() => setJustSaved(false), 3000);
+      refresh();
     } catch (e) {
       alert("Could not save: " + (e.message || "error"));
     }
+    setSaving(false);
   };
 
   const reset = async (block) => {
@@ -69,10 +102,14 @@ export default function ContentEditor() {
     try {
       await base44.entities.SiteContent.delete(rec.id);
       setRows((rs) => rs.filter((r) => r.id !== rec.id));
+      setDraft((d) => ({ ...d, [block.key]: defaultMap[block.key] !== undefined ? defaultMap[block.key] : "" }));
+      refresh();
     } catch (e) {
       alert("Could not reset.");
     }
   };
+
+  const isOverridden = (key) => !!recordBy[key];
 
   if (loading) {
     return <div className="py-20 grid place-items-center"><Loader2 className="w-7 h-7 animate-spin text-accent" /></div>;
@@ -94,9 +131,25 @@ export default function ContentEditor() {
         ))}
       </div>
 
-      <p className="text-muted-foreground text-xs mb-6 max-w-2xl leading-relaxed">
-        Tip: in any text field, wrap words in *asterisks* to make them italic (e.g. *Kingdom*), and press Enter for a line break. Changes go live for every visitor instantly.
+      <p className="text-muted-foreground text-xs mb-4 max-w-2xl leading-relaxed">
+        Tip: wrap words in *asterisks* for italics (e.g. *Kingdom*). Edit any fields below, then click Save Changes to publish them live across the site instantly.
       </p>
+
+      {/* Save bar */}
+      <div className="flex items-center justify-between gap-4 mb-6 sticky top-20 z-10 bg-background/90 backdrop-blur rounded-2xl px-5 py-3 border border-border">
+        <p className="text-sm">
+          {dirtyCount > 0 ? (
+            <span className="text-accent font-600">{dirtyCount} unsaved change{dirtyCount !== 1 ? "s" : ""} on this page</span>
+          ) : justSaved ? (
+            <span className="text-olive font-600 flex items-center gap-1.5"><Check className="w-4 h-4" /> Changes published — live now!</span>
+          ) : (
+            <span className="text-muted-foreground">All changes published</span>
+          )}
+        </p>
+        <button onClick={saveAll} disabled={saving || dirtyCount === 0} className="btn-warm !py-2.5 !px-6 !text-sm disabled:opacity-50">
+          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save Changes
+        </button>
+      </div>
 
       <div className="space-y-8">
         {page.groups.map((g) => (
@@ -107,12 +160,10 @@ export default function ContentEditor() {
                 <Field
                   key={b.key}
                   block={b}
-                  value={currentValue(b.key)}
+                  value={draft[b.key] !== undefined ? draft[b.key] : currentValue(b.key)}
                   overridden={isOverridden(b.key)}
-                  dirty={!!dirty[b.key]}
-                  saved={savedKey === b.key}
-                  onChange={(v) => setDirty((d) => ({ ...d, [b.key]: true }))}
-                  onSave={(v) => save(b, v)}
+                  dirty={dirtyKeys.includes(b.key)}
+                  onChange={(v) => setDraft((d) => ({ ...d, [b.key]: v }))}
                   onReset={() => reset(b)}
                 />
               ))}
@@ -124,21 +175,10 @@ export default function ContentEditor() {
   );
 }
 
-function Field({ block, value, overridden, dirty, saved, onChange, onSave, onReset }) {
-  const [local, setLocal] = useState(value);
-
-  // Keep local in sync when the stored value changes externally (e.g. after save/reset).
-  useEffect(() => { setLocal(value); }, [value]);
-
-  const commit = () => {
-    if (local === value) { onChange(local); return; }
-    onSave(local);
-  };
-
+function Field({ block, value, overridden, dirty, onChange, onReset }) {
   const typeIcon = {
     text: Type, longtext: AlignLeft, image: ImageIcon, link: Link2, number: Type,
   }[block.type] || Type;
-
   const Icon = typeIcon;
 
   return (
@@ -148,7 +188,6 @@ function Field({ block, value, overridden, dirty, saved, onChange, onSave, onRes
           <Icon className="w-3.5 h-3.5" /> {block.label}
         </label>
         <div className="flex items-center gap-2">
-          {saved && <span className="text-xs text-olive font-600 flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Saved</span>}
           {overridden && (
             <button onClick={onReset} className="text-xs text-muted-foreground hover:text-destructive flex items-center gap-1" title="Reset to default">
               <RotateCcw className="w-3.5 h-3.5" /> reset
@@ -159,28 +198,26 @@ function Field({ block, value, overridden, dirty, saved, onChange, onSave, onRes
 
       {block.type === "longtext" ? (
         <textarea
-          value={local}
-          onChange={(e) => { setLocal(e.target.value); onChange(e.target.value); }}
-          onBlur={commit}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           rows={2}
           className="adm-in resize-y"
         />
       ) : (
         <input
           type={block.type === "number" ? "number" : "text"}
-          value={local}
-          onChange={(e) => { setLocal(e.target.value); onChange(e.target.value); }}
-          onBlur={commit}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           className="adm-in"
         />
       )}
 
-      {block.type === "image" && local && (
+      {block.type === "image" && value && (
         <div className="mt-2 w-20 h-20 rounded-xl overflow-hidden border border-border bg-secondary">
-          <img src={local} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.opacity = 0.2; }} />
+          <img src={value} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.opacity = 0.2; }} />
         </div>
       )}
-      {dirty && !saved && <p className="text-[11px] text-accent mt-1">Unsaved — click away to save.</p>}
+      {dirty && <p className="text-[11px] text-accent mt-1">Edited — click Save Changes to publish</p>}
     </div>
   );
 }
