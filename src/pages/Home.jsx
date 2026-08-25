@@ -14,6 +14,7 @@ import StoryCarousel from "@/components/StoryCarousel";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { renderRich } from "@/lib/contentRegistry";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export default function Home() {
   const { getContent } = useSiteContent();
@@ -146,6 +147,8 @@ export default function Home() {
           <p className="font-hand text-accent text-2xl mt-12">{formatCurrency(raised)} raised so far · thank you</p>
         </div>
       </section>
+
+      <NewsletterSignup variant="section" />
 
       <ImpactBar raised={raised} sponsors={248} childrenSupported={186} />
     </div>

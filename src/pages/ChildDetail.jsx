@@ -6,6 +6,8 @@ import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
 import SponsorshipProvides from "@/components/SponsorshipProvides";
 import ShareButton from "@/components/ShareButton";
+import { useMetaTags } from "@/hooks/useMetaTags";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ChildDetail() {
   const { id } = useParams();
@@ -18,6 +20,7 @@ export default function ChildDetail() {
       try {
         const c = await base44.entities.Child.get(id);
         setChild(c);
+        trackEvent("view_item", { item_id: c.id, item_name: c.name, content_type: "child" });
       } catch (e) {}
       setLoading(false);
     })();
@@ -28,6 +31,12 @@ export default function ChildDetail() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useMetaTags({
+    title: child ? `${child.name} — Sponsor a child | DEGCA` : "DEGCA — David E. Gregory Christian Academy",
+    description: child ? (child.bio || "").slice(0, 160) : "Sponsor a child at DEGCA.",
+    image: child?.photo_url,
+  });
 
   if (loading) {
     return (

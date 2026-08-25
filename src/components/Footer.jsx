@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Mail, Phone, MapPin } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
   const { getContent } = useSiteContent();
@@ -89,6 +90,10 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
               <li><a href={`mailto:${email}`} className="hover:text-accent transition-colors">{email}</a></li>
             </ul>
           </div>
+        </div>
+
+        <div className="mb-10">
+          <NewsletterSignup variant="compact" />
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-background/15">

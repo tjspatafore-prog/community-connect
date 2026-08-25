@@ -5,6 +5,8 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
 import { formatCurrency, calcProgress, daysLeft } from "@/lib/impact";
+import { useMetaTags } from "@/hooks/useMetaTags";
+import { trackEvent } from "@/lib/analytics";
 
 export default function CampaignDetail() {
   const { id } = useParams();
@@ -16,10 +18,17 @@ export default function CampaignDetail() {
       try {
         const c = await base44.entities.Campaign.get(id);
         setCampaign(c);
+        trackEvent("view_item", { item_id: c.id, item_name: c.title, content_type: "campaign" });
       } catch (e) {}
       setLoading(false);
     })();
   }, [id]);
+
+  useMetaTags({
+    title: campaign ? `${campaign.title} | DEGCA` : "DEGCA — David E. Gregory Christian Academy",
+    description: campaign ? (campaign.description || "").slice(0, 160) : "Support a campaign at DEGCA.",
+    image: campaign?.image_url,
+  });
 
   if (loading) {
     return (

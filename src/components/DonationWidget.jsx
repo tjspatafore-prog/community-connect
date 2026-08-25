@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Heart, Shield, Lock, Sparkles, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { calcFee, totalWithFee, formatCurrencyCents } from "@/lib/impact";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Stripe Checkout-backed donation widget.
@@ -63,6 +64,7 @@ export default function DonationWidget({
     }
 
     setStatus("processing");
+    trackEvent("begin_checkout", { currency: "USD", content_type: type });
     try {
       const res = await base44.functions.invoke("createCheckoutSession", {
         amount: total,
