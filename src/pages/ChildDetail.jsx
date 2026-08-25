@@ -4,6 +4,7 @@ import { ArrowLeft, Heart, MapPin, Calendar, Star, Quote } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
+import SponsorshipProvides from "@/components/SponsorshipProvides";
 
 export default function ChildDetail() {
   const { id } = useParams();
@@ -103,6 +104,9 @@ export default function ChildDetail() {
                 <p className="text-muted-foreground text-[15px] mb-6">
                   {child.sponsorship_amount || 39}/mo provides meals, education, and care — and a friend across the world.
                 </p>
+                <div className="mb-6">
+                  <SponsorshipProvides amount={child.sponsorship_amount || 39} />
+                </div>
                 <DonationWidget
                   amount={child.sponsorship_amount || 39}
                   presetAmounts={[39, 78, 156]}

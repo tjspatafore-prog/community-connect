@@ -1,10 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Heart, CheckCircle2 } from "lucide-react";
+import { Heart, CheckCircle2, Clock } from "lucide-react";
 import { Image } from "@/components/ui/image";
 
 export default function ChildCard({ child, index = 0 }) {
   const sponsored = child.is_sponsored;
+  const waitingDays = child.created_date
+    ? Math.max(0, Math.floor((Date.now() - new Date(child.created_date).getTime()) / 86400000))
+    : 0;
   return (
     <Link
       to={`/children/${child.id}`}
@@ -24,9 +27,13 @@ export default function ChildCard({ child, index = 0 }) {
         {/* gradient veil */}
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/10 to-transparent" />
 
-        {sponsored && (
+        {sponsored ? (
           <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-olive text-olive-foreground text-xs font-700 uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5" /> Sponsored
+          </div>
+        ) : (
+          <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-background/90 text-foreground text-xs font-700 uppercase tracking-wider backdrop-blur-sm">
+            <Clock className="w-3.5 h-3.5 text-accent" /> Waiting {waitingDays}d
           </div>
         )}
 

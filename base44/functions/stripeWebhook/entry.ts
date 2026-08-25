@@ -97,6 +97,45 @@ export default async function(req: Request): Promise<Response> {
         } catch (e) {
           console.error("Child update failed:", e);
         }
+
+        // create sponsorship record + invite sponsor to register for the portal
+        try {
+          const sponsorEmail = md.donor_email || session.customer_details?.email || "";
+          if (sponsorEmail) {
+            await base44.asServiceRole.entities.Sponsorship.create({
+              sponsor_email: sponsorEmail,
+              sponsor_name: md.donor_name || "",
+              child_id: md.child_id,
+              status: "active",
+              started_date: new Date().toISOString(),
+              stripe_subscription_id: session.subscription || "",
+            });
+            let origin = "https://degca.base44.app";
+            try { origin = new URL(session.success_url || "").origin; } catch {}
+            await base44.asServiceRole.integrations.Core.SendEmail({
+              to: sponsorEmail,
+              subject: "You're sponsoring a child at DEGCA — set up your sponsor portal",
+              body: `Hi ${md.donor_name || "friend"},\n\nThank you for sponsoring a child at DEGCA! Your monthly gift is changing a life.\n\nCreate your sponsor portal account to see updates and write letters to your child:\n${origin}/register\n\nWith gratitude,\nThe DEGCA Team`,
+            });
+          }
+        } catch (e) {
+          console.error("Sponsorship/invite failed:", e);
+        }
+      }
+
+      // send a digital honor card for gift-in-honor purchases
+      if (md.type === "gift" && md.honor === "true" && md.honor_email) {
+        try {
+          const giftName = md.gift_title || "your gift";
+          const cardBody = `Hi ${md.honor_name || "friend"},\n\n${md.donor_name || "Someone"} gave ${giftName} in your honor through DEGCA — a gift that helps children discover and maximize their God-given potential.\n\n${md.honor_occasion ? "Occasion: " + md.honor_occasion + "\n\n" : ""}${md.message ? "A note from them: " + md.message + "\n\n" : ""}With love,\nThe DEGCA Team`;
+          await base44.asServiceRole.integrations.Core.SendEmail({
+            to: md.honor_email,
+            subject: "A gift was given in your honor — DEGCA",
+            body: cardBody,
+          });
+        } catch (e) {
+          console.error("Honor card email failed:", e);
+        }
       }
     }
 

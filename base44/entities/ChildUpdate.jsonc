@@ -1,0 +1,30 @@
+{
+  "name": "ChildUpdate",
+  "type": "object",
+  "properties": {
+    "child_id": {
+      "type": "string",
+      "description": "Child this update is about"
+    },
+    "title": {
+      "type": "string",
+      "description": "Update headline"
+    },
+    "body": {
+      "type": "string",
+      "description": "Update message shown to sponsors"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Optional photo"
+    },
+    "posted_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "child_id",
+    "body"
+  ]
+}

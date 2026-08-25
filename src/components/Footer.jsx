@@ -48,9 +48,11 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
             <h4 className="font-heading text-base font-600 mb-4 text-accent">Engage</h4>
             <ul className="space-y-2.5 text-background/75 text-[15px]">
               <li><Link to="/children" className="hover:text-accent transition-colors">Sponsor a Child</Link></li>
+              <li><Link to="/catalog" className="hover:text-accent transition-colors">Gift Catalog</Link></li>
               <li><Link to="/donate" className="hover:text-accent transition-colors">Give Once</Link></li>
               <li><Link to="/campaigns" className="hover:text-accent transition-colors">Fundraising Campaigns</Link></li>
               <li><Link to="/campaigns/create" className="hover:text-accent transition-colors">Start a Campaign</Link></li>
+              <li><Link to="/portal" className="hover:text-accent transition-colors">Sponsor Portal</Link></li>
             </ul>
           </div>
 

@@ -19,7 +19,8 @@
       "enum": [
         "sponsorship",
         "donation",
-        "campaign"
+        "campaign",
+        "gift"
       ],
       "description": "Kind of contribution"
     },

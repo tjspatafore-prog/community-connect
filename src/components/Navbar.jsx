@@ -6,8 +6,10 @@ const LOGO_URL = "https://media.base44.com/images/public/6a72773b82427ce221f0dbc
 
 const navLinks = [
 { label: "Sponsor a Child", to: "/children" },
+{ label: "Gift Catalog", to: "/catalog" },
 { label: "Fundraising", to: "/campaigns" },
-{ label: "Our Story", to: "/about" }];
+{ label: "Our Story", to: "/about" },
+{ label: "Portal", to: "/portal" }];
 
 
 export default function Navbar() {

@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -10,11 +10,20 @@ import Home from '@/pages/Home';
 import Children from '@/pages/Children';
 import ChildDetail from '@/pages/ChildDetail';
 import Donate from '@/pages/Donate';
+import Catalog from '@/pages/Catalog';
+import GiftDetail from '@/pages/GiftDetail';
 import Campaigns from '@/pages/Campaigns';
 import CampaignDetail from '@/pages/CampaignDetail';
 import CreateCampaign from '@/pages/CreateCampaign';
 import About from '@/pages/About';
+import Portal from '@/pages/Portal';
+import Admin from '@/pages/Admin';
 import Layout from '@/components/Layout';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -42,17 +51,32 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-    {/* Add your page Route elements here */}
+    {/* Auth routes (standalone) */}
+    <Route path="/login" element={<Login />} />
+    <Route path="/register" element={<Register />} />
+    <Route path="/forgot-password" element={<ForgotPassword />} />
+    <Route path="/reset-password" element={<ResetPassword />} />
+
+    {/* Public pages */}
     <Route element={<Layout />}>
       <Route path="/" element={<Home />} />
       <Route path="/children" element={<Children />} />
       <Route path="/children/:id" element={<ChildDetail />} />
       <Route path="/donate" element={<Donate />} />
+      <Route path="/catalog" element={<Catalog />} />
+      <Route path="/catalog/:id" element={<GiftDetail />} />
       <Route path="/campaigns" element={<Campaigns />} />
       <Route path="/campaigns/create" element={<CreateCampaign />} />
       <Route path="/campaigns/:id" element={<CampaignDetail />} />
       <Route path="/about" element={<About />} />
+
+      {/* Gated: sponsor portal + admin */}
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/portal" element={<Portal />} />
+        <Route path="/admin" element={<Admin />} />
+      </Route>
     </Route>
+
     <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

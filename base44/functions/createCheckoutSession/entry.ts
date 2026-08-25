@@ -4,6 +4,7 @@ const PRODUCT_NAMES = {
   sponsorship: "Child Sponsorship — DEGCA",
   campaign: "Campaign Gift — DEGCA",
   donation: "One-Time Gift — DEGCA",
+  gift: "Gift Catalog — DEGCA",
 };
 
 export default async function(req: Request): Promise<Response> {
@@ -15,6 +16,12 @@ export default async function(req: Request): Promise<Response> {
       frequency = "one_time",
       child_id,
       campaign_id,
+      gift_id,
+      gift_title,
+      honor,
+      honor_name,
+      honor_email,
+      honor_occasion,
       donor_name,
       donor_email,
       message,
@@ -62,6 +69,14 @@ export default async function(req: Request): Promise<Response> {
     params.append("metadata[type]", type);
     if (child_id) params.append("metadata[child_id]", child_id);
     if (campaign_id) params.append("metadata[campaign_id]", campaign_id);
+    if (gift_id) params.append("metadata[gift_id]", gift_id);
+    if (gift_title) params.append("metadata[gift_title]", String(gift_title).slice(0, 500));
+    params.append("metadata[honor]", honor ? "true" : "false");
+    if (honor) {
+      if (honor_name) params.append("metadata[honor_name]", String(honor_name).slice(0, 500));
+      if (honor_email) params.append("metadata[honor_email]", String(honor_email).slice(0, 500));
+      if (honor_occasion) params.append("metadata[honor_occasion]", String(honor_occasion).slice(0, 500));
+    }
     if (donor_name) params.append("metadata[donor_name]", String(donor_name).slice(0, 500));
     if (donor_email) params.append("metadata[donor_email]", String(donor_email).slice(0, 500));
     if (message) params.append("metadata[message]", String(message).slice(0, 500));

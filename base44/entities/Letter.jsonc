@@ -1,0 +1,47 @@
+{
+  "name": "Letter",
+  "type": "object",
+  "properties": {
+    "sponsorship_id": {
+      "type": "string",
+      "description": "Sponsorship this letter belongs to"
+    },
+    "child_id": {
+      "type": "string",
+      "description": "Child the letter is to or from"
+    },
+    "sponsor_email": {
+      "type": "string",
+      "description": "Sponsor email"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "to_child",
+        "from_child"
+      ],
+      "description": "Who wrote the letter"
+    },
+    "body": {
+      "type": "string",
+      "description": "Letter content"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "delivered"
+      ],
+      "default": "pending"
+    },
+    "sent_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "child_id",
+    "direction",
+    "body"
+  ]
+}

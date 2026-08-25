@@ -1,0 +1,37 @@
+{
+  "name": "Sponsorship",
+  "type": "object",
+  "properties": {
+    "sponsor_email": {
+      "type": "string",
+      "description": "Sponsor contact email"
+    },
+    "sponsor_name": {
+      "type": "string",
+      "description": "Sponsor display name"
+    },
+    "child_id": {
+      "type": "string",
+      "description": "Sponsored child id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "ended"
+      ],
+      "default": "active"
+    },
+    "started_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stripe_subscription_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "sponsor_email",
+    "child_id"
+  ]
+}

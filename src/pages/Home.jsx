@@ -10,6 +10,7 @@ import SupportDifference from "@/components/SupportDifference";
 import ChildCard from "@/components/ChildCard";
 import CampaignCard from "@/components/CampaignCard";
 import ImpactBar from "@/components/ImpactBar";
+import StoryCarousel from "@/components/StoryCarousel";
 import { formatCurrency } from "@/lib/impact";
 
 const HERO_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/276b6d286_degca-children-1024x576.jpg";
@@ -93,6 +94,8 @@ export default function Home() {
       <Testimonial videoUrl={JILL_VIDEO} posterImage={MEAL_IMG} />
 
       <SupportDifference image={MEAL_IMG} />
+
+      <StoryCarousel />
 
       {/* Fundraising preview */}
       <section className="py-24 sm:py-32 bg-secondary/30">

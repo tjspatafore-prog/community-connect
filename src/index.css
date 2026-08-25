@@ -123,6 +123,9 @@
   .input-warm {
     @apply w-full px-4 py-3 rounded-2xl bg-secondary border border-border focus:outline-none focus:ring-2 focus:ring-accent text-foreground placeholder:text-muted-foreground;
   }
+  .adm-in {
+    @apply w-full px-4 py-2.5 rounded-2xl bg-secondary border border-border focus:outline-none focus:ring-2 focus:ring-accent text-foreground text-sm;
+  }
 }
 
 @layer utilities {
