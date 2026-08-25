@@ -37,6 +37,15 @@
     "sent_date": {
       "type": "string",
       "format": "date-time"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "prayer"
+      ],
+      "default": "general",
+      "description": "Letter category \u2014 prayer responses show alongside prayer requests"
     }
   },
   "required": [

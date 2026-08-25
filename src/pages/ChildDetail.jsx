@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
 import SponsorshipProvides from "@/components/SponsorshipProvides";
+import ShareButton from "@/components/ShareButton";
 
 export default function ChildDetail() {
   const { id } = useParams();
@@ -85,6 +86,10 @@ export default function ChildDetail() {
               ) : (
                 <><span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Waiting for a sponsor</>
               )}
+            </div>
+
+            <div className="mb-7">
+              <ShareButton child={child} />
             </div>
 
             <div className="rounded-[1.5rem] bg-secondary/50 p-6 mb-8 border-l-4 border-accent">

@@ -27,7 +27,12 @@
       "format": "date-time"
     },
     "stripe_subscription_id": {
-      "type": "string"
+      "type": "string",
+      "description": "Stripe subscription ID"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer ID \u2014 used for the self-service billing portal"
     }
   },
   "required": [

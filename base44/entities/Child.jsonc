@@ -52,6 +52,11 @@
       "type": "boolean",
       "default": false,
       "description": "Show on homepage"
+    },
+    "birthday": {
+      "type": "string",
+      "format": "date",
+      "description": "Child's birthday \u2014 month/day used for sponsor reminders"
     }
   },
   "required": [

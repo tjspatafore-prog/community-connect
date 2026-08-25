@@ -156,6 +156,17 @@ export const CONTENT_PAGES = [
         { key: "about.impact.mini4_value", label: "Mini stat 4 value", type: "text", default: "100%" },
         { key: "about.impact.mini4_label", label: "Mini stat 4 label", type: "text", default: "To the kids" },
       ]},
+      { group: "Transparency", blocks: [
+        { key: "about.transparency.eyebrow", label: "Eyebrow", type: "text", default: "where your money goes" },
+        { key: "about.transparency.title", label: "Heading", type: "longtext", default: "Every dollar, *accounted for*." },
+        { key: "about.transparency.body", label: "Body", type: "longtext", default: "We believe trust is earned through transparency. Here's how your generosity is put to work:" },
+        { key: "about.transparency.p1_label", label: "Slice 1 label", type: "text", default: "Programs (meals, education, care)" },
+        { key: "about.transparency.p1_value", label: "Slice 1 percent", type: "number", default: "85" },
+        { key: "about.transparency.p2_label", label: "Slice 2 label", type: "text", default: "Administration" },
+        { key: "about.transparency.p2_value", label: "Slice 2 percent", type: "number", default: "10" },
+        { key: "about.transparency.p3_label", label: "Slice 3 label", type: "text", default: "Fundraising" },
+        { key: "about.transparency.p3_value", label: "Slice 3 percent", type: "number", default: "5" },
+      ]},
       { group: "Team", blocks: [
         { key: "about.team.eyebrow", label: "Eyebrow", type: "text", default: "our team" },
         { key: "about.team.title", label: "Heading", type: "longtext", default: "The hands and hearts behind DEGCA." },

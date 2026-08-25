@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Trash2, X, Loader2, Check, Baby } from "lucide-react";
+import { Plus, Trash2, X, Loader2, Check, Baby, Star, Cake } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 
@@ -9,6 +9,7 @@ export default function ChildUpdateManager() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [reminding, setReminding] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -50,6 +51,18 @@ export default function ChildUpdateManager() {
     try { await base44.entities.ChildUpdate.delete(u.id); load(); } catch (e) { alert("Could not delete."); }
   };
 
+  const sendReminders = async () => {
+    setReminding(true);
+    try {
+      const res = await base44.functions.invoke("sendBirthdayReminders", { days_ahead: 14, origin: window.location.origin });
+      const data = res?.data;
+      alert(`Sent ${data?.sent || 0} birthday reminder${(data?.sent || 0) !== 1 ? "s" : ""} (checked ${data?.checked || 0} children).`);
+    } catch (e) {
+      alert("Could not send reminders right now. Please try again later.");
+    }
+    setReminding(false);
+  };
+
   if (editing) {
     return (
       <form onSubmit={save} className="rounded-[1.5rem] bg-card border border-border p-6 sm:p-8 max-w-2xl">
@@ -67,6 +80,25 @@ export default function ChildUpdateManager() {
           <Field label="Title (optional)" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
           <Field label="Update message" full><textarea className="adm-in" rows={3} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} required /></Field>
           <Field label="Photo URL (optional)" full><input className="adm-in" value={editing.photo_url} onChange={(e) => setEditing({ ...editing, photo_url: e.target.value })} /></Field>
+          <Field label="Prayer request (optional)" full><textarea className="adm-in" rows={2} value={editing.prayer_request || ""} onChange={(e) => setEditing({ ...editing, prayer_request: e.target.value })} placeholder="A specific prayer need to share with the sponsor" /></Field>
+          <Field label="Milestone">
+            <select className="adm-in" value={editing.is_milestone ? "yes" : "no"} onChange={(e) => setEditing({ ...editing, is_milestone: e.target.value === "yes", milestone_type: e.target.value === "yes" ? (editing.milestone_type || "general") : "general" })}>
+              <option value="no">Regular update</option>
+              <option value="yes">Milestone</option>
+            </select>
+          </Field>
+          {editing.is_milestone && (
+            <Field label="Milestone type">
+              <select className="adm-in" value={editing.milestone_type || "general"} onChange={(e) => setEditing({ ...editing, milestone_type: e.target.value })}>
+                <option value="general">General</option>
+                <option value="birthday">Birthday</option>
+                <option value="graduation">Graduation</option>
+                <option value="new_grade">New grade</option>
+                <option value="health">Health</option>
+                <option value="achievement">Achievement</option>
+              </select>
+            </Field>
+          )}
         </div>
         <button type="submit" disabled={saving} className="btn-warm mt-6 disabled:opacity-60">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save update
@@ -79,7 +111,10 @@ export default function ChildUpdateManager() {
     <div>
       <div className="flex items-center justify-between mb-5">
         <p className="text-muted-foreground text-sm">{updates.length} update{updates.length !== 1 ? "s" : ""} · sponsors see the latest on their portal</p>
-        <button onClick={() => setEditing({ child_id: "", title: "", body: "", photo_url: "" })} className="btn-warm !py-2.5 !px-5 !text-sm"><Plus className="w-4 h-4" /> Add update</button>
+        <div className="flex items-center gap-2">
+          <button onClick={sendReminders} disabled={reminding} className="btn-outline-warm !py-2.5 !px-5 !text-sm disabled:opacity-60"><Cake className="w-4 h-4" /> {reminding ? "Sending…" : "Send birthday reminders"}</button>
+          <button onClick={() => setEditing({ child_id: "", title: "", body: "", photo_url: "", prayer_request: "", is_milestone: false, milestone_type: "general" })} className="btn-warm !py-2.5 !px-5 !text-sm"><Plus className="w-4 h-4" /> Add update</button>
+        </div>
       </div>
       {loading ? (
         <div className="py-20 grid place-items-center"><Loader2 className="w-7 h-7 animate-spin text-accent" /></div>
@@ -99,7 +134,11 @@ export default function ChildUpdateManager() {
                 </div>
               ) : <div className="w-16 h-16 rounded-xl bg-secondary shrink-0" />}
               <div className="flex-1 min-w-0">
-                <p className="font-600 text-sm">{childName(u.child_id)} {u.title ? <span className="text-muted-foreground font-500">· {u.title}</span> : ""}</p>
+                <p className="font-600 text-sm">
+                  {childName(u.child_id)} {u.title ? <span className="text-muted-foreground font-500">· {u.title}</span> : ""}
+                  {u.is_milestone && <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-700 uppercase tracking-wider"><Star className="w-3 h-3" />{u.milestone_type}</span>}
+                  {u.prayer_request && <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-olive/15 text-olive text-[10px] font-700 uppercase tracking-wider">Prayer</span>}
+                </p>
                 <p className="text-muted-foreground text-xs line-clamp-2 mt-0.5">{u.body}</p>
               </div>
               <button onClick={() => remove(u)} className="p-2 rounded-lg hover:bg-destructive/10 text-destructive shrink-0"><Trash2 className="w-4 h-4" /></button>

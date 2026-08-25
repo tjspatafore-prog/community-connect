@@ -6,6 +6,7 @@ import { Image } from "@/components/ui/image";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { renderRich } from "@/lib/contentRegistry";
+import WhereMoneyGoes from "@/components/WhereMoneyGoes";
 
 export default function About() {
   const { getContent } = useSiteContent();
@@ -103,6 +104,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <WhereMoneyGoes />
 
       {/* our team */}
       <section className="py-20 sm:py-28 bg-secondary/30">

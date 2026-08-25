@@ -1,0 +1,57 @@
+{
+  "name": "ChildProgress",
+  "type": "object",
+  "properties": {
+    "child_id": {
+      "type": "string",
+      "description": "Child this progress record tracks"
+    },
+    "recorded_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of this progress entry"
+    },
+    "grade_level": {
+      "type": "string",
+      "description": "Current grade or education level"
+    },
+    "health_status": {
+      "type": "string",
+      "description": "Health checkup summary"
+    },
+    "academic_note": {
+      "type": "string",
+      "description": "Academic performance or progress note"
+    },
+    "goal": {
+      "type": "string",
+      "description": "Current goal the child is working toward"
+    },
+    "achievement": {
+      "type": "string",
+      "description": "Recent achievement or milestone reached"
+    }
+  },
+  "required": [
+    "child_id",
+    "recorded_date"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

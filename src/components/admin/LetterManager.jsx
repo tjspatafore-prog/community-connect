@@ -47,6 +47,7 @@ export default function LetterManager() {
         body: replyBody.trim(),
         status: "delivered",
         sent_date: new Date().toISOString(),
+        category: original.category || "general",
       });
       setReplying(null);
       setReplyBody("");
@@ -86,6 +87,7 @@ export default function LetterManager() {
                     {l.direction === "to_child" ? "From sponsor" : "From child"}
                   </span>
                   <span className="font-600 text-sm">{childName(l.child_id)}</span>
+                  {l.category === "prayer" && <span className="text-[10px] font-700 uppercase tracking-wider px-2 py-0.5 rounded-full bg-olive/15 text-olive">Prayer</span>}
                 </div>
                 <span className={`text-xs font-600 ${l.status === "delivered" ? "text-olive" : "text-accent"}`}>
                   {l.status === "delivered" ? "Delivered" : "Pending"}

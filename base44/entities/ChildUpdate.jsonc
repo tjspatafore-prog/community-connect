@@ -21,6 +21,28 @@
     "posted_date": {
       "type": "string",
       "format": "date-time"
+    },
+    "prayer_request": {
+      "type": "string",
+      "description": "A specific prayer need the child or staff is sharing with the sponsor"
+    },
+    "is_milestone": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this update marks a milestone"
+    },
+    "milestone_type": {
+      "type": "string",
+      "enum": [
+        "birthday",
+        "graduation",
+        "new_grade",
+        "health",
+        "achievement",
+        "general"
+      ],
+      "default": "general",
+      "description": "Kind of milestone"
     }
   },
   "required": [

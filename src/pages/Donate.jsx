@@ -4,6 +4,7 @@ import { Heart, ArrowRight, Sparkles } from "lucide-react";
 import DonationWidget from "@/components/DonationWidget";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { renderRich } from "@/lib/contentRegistry";
+import WhereMoneyGoes from "@/components/WhereMoneyGoes";
 
 export default function Donate() {
   const { getContent } = useSiteContent();
@@ -65,6 +66,8 @@ export default function Donate() {
           </div>
         </div>
       </section>
+
+      <WhereMoneyGoes />
     </div>);
 
 }
