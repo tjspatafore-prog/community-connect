@@ -1,0 +1,62 @@
+{
+  "name": "SiteContent",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Unique content key, e.g. home.hero.title"
+    },
+    "page": {
+      "type": "string",
+      "description": "Which page this content belongs to"
+    },
+    "group": {
+      "type": "string",
+      "description": "Section grouping within the page"
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable label shown in the editor"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "longtext",
+        "image",
+        "link",
+        "number"
+      ],
+      "default": "text"
+    },
+    "value": {
+      "type": "string",
+      "description": "The content value"
+    }
+  },
+  "required": [
+    "key",
+    "page",
+    "label",
+    "type",
+    "value"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

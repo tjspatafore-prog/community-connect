@@ -1,6 +1,10 @@
 import React from "react";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
-export default function Testimonial({ videoUrl, posterImage }) {
+export default function Testimonial() {
+  const { getContent } = useSiteContent();
+
   return (
     <section className="relative py-24 sm:py-32 bg-secondary/40 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -9,8 +13,8 @@ export default function Testimonial({ videoUrl, posterImage }) {
             <div className="overflow-hidden rounded-[1.75rem] shadow-[0_30px_70px_-30px_rgba(61,31,10,0.5)] -rotate-1 transition-transform duration-500 hover:rotate-0">
               <div className="aspect-[4/3] bg-foreground/10">
                 <video
-                  src={videoUrl}
-                  poster={posterImage}
+                  src={getContent("home.testimonial.video")}
+                  poster={getContent("home.testimonial.poster")}
                   controls
                   playsInline
                   preload="metadata"
@@ -24,16 +28,16 @@ export default function Testimonial({ videoUrl, posterImage }) {
           </div>
 
           <div>
-            <span className="inline-block font-hand text-accent text-2xl mb-3">a word from a partner</span>
+            <span className="inline-block font-hand text-accent text-2xl mb-3">{getContent("home.testimonial.eyebrow")}</span>
             <blockquote className="font-heading text-2xl sm:text-[2rem] font-400 leading-snug text-foreground/90 italic">
-              "They are not only giving kids important skills in reading, writing, and math — they are also teaching kids about Jesus. In spite of everything, these beautiful students show up each day with a smile."
+              "{getContent("home.testimonial.quote")}"
             </blockquote>
             <div className="mt-7 pl-5 border-l-2 border-accent">
-              <p className="font-heading text-xl font-600">Mrs. Jill Spatafor</p>
-              <p className="text-muted-foreground text-sm mt-0.5">Educator · 30 years · U.S. Partner</p>
+              <p className="font-heading text-xl font-600">{getContent("home.testimonial.name")}</p>
+              <p className="text-muted-foreground text-sm mt-0.5">{getContent("home.testimonial.role")}</p>
             </div>
             <p className="text-muted-foreground text-[15px] leading-relaxed mt-7 max-w-xl">
-              The kids eat a meal each school day, but still lack running water, electricity, and air conditioning. Please partner with us — and celebrate that you have a part in spreading the name of Jesus to many precious children and families in Ghana.
+              {getContent("home.testimonial.body")}
             </p>
           </div>
         </div>

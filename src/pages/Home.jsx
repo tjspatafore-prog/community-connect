@@ -12,13 +12,11 @@ import CampaignCard from "@/components/CampaignCard";
 import ImpactBar from "@/components/ImpactBar";
 import StoryCarousel from "@/components/StoryCarousel";
 import { formatCurrency } from "@/lib/impact";
-
-const HERO_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/276b6d286_degca-children-1024x576.jpg";
-const FOUNDER_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/6e6f9b0c8_degcaorg-welcome-video.jpg";
-const JILL_VIDEO = "https://media.base44.com/videos/public/6a72773b82427ce221f0dbca/d824c24d4_mrs-jill-spatafor-video.mp4";
-const MEAL_IMG = "https://media.base44.com/images/public/6a72773b82427ce221f0dbca/9f2365ebb_degcaorg-children-eating.jpg";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
 export default function Home() {
+  const { getContent } = useSiteContent();
   const [children, setChildren] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [raised, setRaised] = useState(0);
@@ -45,7 +43,6 @@ export default function Home() {
   return (
     <div className="bg-background">
       <Hero
-        heroImage={HERO_IMG}
         raised={raised}
         sponsors={248}
         childrenCount={186}
@@ -58,13 +55,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="font-hand text-accent text-2xl mb-2">gallery of hope</p>
+              <p className="font-hand text-accent text-2xl mb-2">{getContent("home.gallery.eyebrow")}</p>
               <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight text-balance">
-                Meet the children whose <span className="italic">futures</span> you can shape.
+                {renderRich(getContent("home.gallery.title"))}
               </h2>
             </div>
             <Link to="/children" className="inline-flex items-center gap-2 font-600 text-foreground hover:text-accent transition-colors group">
-              View all children <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform" />
+              {getContent("home.gallery.link")} <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
@@ -89,11 +86,11 @@ export default function Home() {
         </div>
       </section>
 
-      <StorySection videoId="RlyclXWKx9s" posterImage={FOUNDER_IMG} />
+      <StorySection />
 
-      <Testimonial videoUrl={JILL_VIDEO} posterImage={MEAL_IMG} />
+      <Testimonial />
 
-      <SupportDifference image={MEAL_IMG} />
+      <SupportDifference />
 
       <StoryCarousel />
 
@@ -102,13 +99,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="font-hand text-accent text-2xl mb-2">community fundraising</p>
+              <p className="font-hand text-accent text-2xl mb-2">{getContent("home.fundraising.eyebrow")}</p>
               <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight text-balance">
-                Campaigns moving <span className="italic">right now</span>.
+                {renderRich(getContent("home.fundraising.title"))}
               </h2>
             </div>
             <Link to="/campaigns" className="inline-flex items-center gap-2 font-600 text-foreground hover:text-accent transition-colors group">
-              All campaigns <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform" />
+              {getContent("home.fundraising.link")} <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
           {campaigns.length === 0 ? (
@@ -130,20 +127,20 @@ export default function Home() {
       <section className="py-24 sm:py-36">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/12 text-accent text-sm font-600 mb-6">
-            <Sparkles className="w-4 h-4" /> Get Involved
+            <Sparkles className="w-4 h-4" /> {getContent("home.cta.eyebrow")}
           </span>
           <h2 className="font-heading text-4xl sm:text-6xl font-400 leading-[1.05] text-balance mb-6">
-            You have the power to change a life <span className="italic">today</span>.
+            {renderRich(getContent("home.cta.title"))}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-            Join a fundraising campaign — or create your own. Every little bit helps, and we are so grateful for your support.
+            {getContent("home.cta.body")}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Link to="/campaigns/create" className="btn-warm !text-[17px] !px-8 !py-4">
-              <Heart className="w-5 h-5 fill-current" /> Start a Campaign
+            <Link to={getContent("home.cta.cta1_link")} className="btn-warm !text-[17px] !px-8 !py-4">
+              <Heart className="w-5 h-5 fill-current" /> {getContent("home.cta.cta1_label")}
             </Link>
-            <Link to="/donate" className="btn-outline-warm !text-[17px] !px-8 !py-4">
-              Give Now <ArrowRight className="w-5 h-5" />
+            <Link to={getContent("home.cta.cta2_link")} className="btn-outline-warm !text-[17px] !px-8 !py-4">
+              {getContent("home.cta.cta2_label")} <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
           <p className="font-hand text-accent text-2xl mt-12">{formatCurrency(raised)} raised so far · thank you</p>

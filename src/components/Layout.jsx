@@ -2,15 +2,18 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SiteContentProvider } from "@/hooks/useSiteContent";
 
 export default function Layout({ footerProps = {} }) {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer {...footerProps} />
-    </div>
+    <SiteContentProvider>
+      <div className="min-h-screen flex flex-col bg-background">
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer {...footerProps} />
+      </div>
+    </SiteContentProvider>
   );
 }

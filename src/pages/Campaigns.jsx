@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import { Plus, Filter } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import CampaignCard from "@/components/CampaignCard";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
 const categories = ["All", "Education", "Health", "Nutrition", "Facilities", "Emergency", "Community"];
 
 export default function Campaigns() {
+  const { getContent } = useSiteContent();
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("All");
@@ -27,15 +30,15 @@ export default function Campaigns() {
     <div className="bg-background">
       <section className="pt-36 pb-16 paper-grain">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-          <p className="font-hand text-accent text-2xl mb-2">fundraising</p>
+          <p className="font-hand text-accent text-2xl mb-2">{getContent("campaigns.hero.eyebrow")}</p>
           <h1 className="font-heading text-5xl sm:text-7xl font-400 leading-[1] text-balance">
-            Campaigns led by our <span className="italic">community</span>.
+            {renderRich(getContent("campaigns.hero.title"))}
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">
-            Join a campaign — or launch your own to rally your friends and family around a child, a classroom, or a cause.
+            {getContent("campaigns.hero.subtitle")}
           </p>
           <Link to="/campaigns/create" className="btn-warm mt-8">
-            <Plus className="w-5 h-5" /> Start a Campaign
+            <Plus className="w-5 h-5" /> {getContent("campaigns.hero.cta_label")}
           </Link>
         </div>
       </section>

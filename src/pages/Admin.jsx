@@ -6,8 +6,11 @@ import GiftManager from "@/components/admin/GiftManager";
 import StoryManager from "@/components/admin/StoryManager";
 import ChildUpdateManager from "@/components/admin/ChildUpdateManager";
 import LetterManager from "@/components/admin/LetterManager";
+import ContentEditor from "@/components/admin/ContentEditor";
+import { FileText } from "lucide-react";
 
 const TABS = [
+  { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
   { k: "gifts", label: "Gift Catalog", icon: Gift, comp: GiftManager },
   { k: "stories", label: "Stories", icon: Sparkles, comp: StoryManager },
   { k: "updates", label: "Child Updates", icon: Baby, comp: ChildUpdateManager },
@@ -17,7 +20,7 @@ const TABS = [
 export default function Admin() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState("gifts");
+  const [tab, setTab] = useState("content");
 
   useEffect(() => {
     (async () => {

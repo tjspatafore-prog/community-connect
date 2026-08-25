@@ -2,8 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import ChildCard from "@/components/ChildCard";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
 export default function Children() {
+  const { getContent } = useSiteContent();
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -50,12 +53,12 @@ export default function Children() {
       {/* header */}
       <section className="pt-36 pb-16 paper-grain">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-          <p className="font-hand text-accent text-2xl mb-2">sponsor a child</p>
+          <p className="font-hand text-accent text-2xl mb-2">{getContent("children.hero.eyebrow")}</p>
           <h1 className="font-heading text-5xl sm:text-7xl font-400 leading-[1] text-balance">
-            The Gallery of <span className="italic">Hope</span>
+            {renderRich(getContent("children.hero.title"))}
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">
-            When children find out they've been sponsored, the joy is indescribable. Knowing someone across the globe cares means more than you can imagine — it changes their future, and yours too.
+            {getContent("children.hero.subtitle")}
           </p>
         </div>
       </section>

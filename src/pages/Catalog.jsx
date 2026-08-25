@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import GiftCard from "@/components/GiftCard";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
 const SORTS = [
   { k: "most_needed", l: "Most Needed" },
@@ -11,6 +13,7 @@ const SORTS = [
 ];
 
 export default function Catalog() {
+  const { getContent } = useSiteContent();
   const [gifts, setGifts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -49,12 +52,12 @@ export default function Catalog() {
     <div className="bg-background">
       <section className="pt-36 pb-14 paper-grain">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-          <p className="font-hand text-accent text-2xl mb-2">the gift catalog</p>
+          <p className="font-hand text-accent text-2xl mb-2">{getContent("catalog.hero.eyebrow")}</p>
           <h1 className="font-heading text-5xl sm:text-7xl font-400 leading-[1] text-balance">
-            Gifts that <span className="italic">change</span> a life.
+            {renderRich(getContent("catalog.hero.title"))}
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">
-            Choose a tangible gift — a Bible, meals, school supplies, medical care — and give it in someone's honor. Every gift goes directly to the children of DEGCA.
+            {getContent("catalog.hero.subtitle")}
           </p>
         </div>
       </section>

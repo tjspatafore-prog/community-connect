@@ -1,23 +1,25 @@
 import React from "react";
 import { Heart, BookOpen, Apple, Stethoscope, Crown, Sparkles } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
-const values = [
-  { icon: Heart, title: "Love", desc: "Uncompromising and unadulterated." },
-  { icon: BookOpen, title: "Education", desc: "Broad and inclusive, empowering self-growth." },
-  { icon: Apple, title: "Nutrition", desc: "Building blocks for the body, mind, and soul." },
-  { icon: Stethoscope, title: "Health", desc: "Care that is proactive and preventative." },
-  { icon: Crown, title: "Kingdom", desc: "Where our purpose & passion starts and ends." },
-  { icon: Sparkles, title: "Dreams", desc: "Whether doctor or servant, we help manifest them." },
-];
+const ICONS = [Heart, BookOpen, Apple, Stethoscope, Crown, Sparkles];
 
 export default function Values() {
+  const { getContent } = useSiteContent();
+  const values = [1, 2, 3, 4, 5, 6].map((i) => ({
+    icon: ICONS[i - 1],
+    title: getContent(`home.values.${i}.title`),
+    desc: getContent(`home.values.${i}.desc`),
+  }));
+
   return (
     <section className="relative py-24 sm:py-32 paper-grain">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
-          <p className="font-hand text-accent text-2xl mb-2">what we cultivate</p>
+          <p className="font-hand text-accent text-2xl mb-2">{getContent("home.values.eyebrow")}</p>
           <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight text-balance">
-            Six roots that anchor <span className="italic">every life</span> we touch.
+            {renderRich(getContent("home.values.title"))}
           </h2>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

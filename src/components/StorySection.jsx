@@ -1,24 +1,28 @@
 import React, { useState } from "react";
 import { Play } from "lucide-react";
 import { Image } from "@/components/ui/image";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { renderRich } from "@/lib/contentRegistry";
 
-export default function StorySection({ videoId, posterImage }) {
+export default function StorySection() {
+  const { getContent } = useSiteContent();
   const [playing, setPlaying] = useState(false);
+  const videoId = getContent("home.story.video");
 
   return (
     <section className="relative py-24 sm:py-32 bg-foreground text-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-center">
           <div>
-            <p className="font-hand text-accent text-2xl mb-2">the story</p>
+            <p className="font-hand text-accent text-2xl mb-2">{getContent("home.story.eyebrow")}</p>
             <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight mb-6 text-balance">
-              A vision born from <span className="italic">one father's</span> compassion.
+              {renderRich(getContent("home.story.title"))}
             </h2>
             <p className="text-background/75 text-lg leading-relaxed mb-5 max-w-xl">
-              David E. Gregory, the spiritual father of DEGCA, explains his goal and vision for the academy — dedicated to helping children discover their potential and reach their full promise in life.
+              {getContent("home.story.body1")}
             </p>
             <p className="text-background/65 text-[15px] leading-relaxed max-w-xl">
-              David's passion for helping others led him to found the David E. Gregory Christian Academy, and he is committed to making a difference in the lives of children in Ghana and around the world.
+              {getContent("home.story.body2")}
             </p>
           </div>
 
@@ -39,7 +43,7 @@ export default function StorySection({ videoId, posterImage }) {
                   aria-label="Play founder story"
                 >
                   <Image
-                    src={posterImage}
+                    src={getContent("home.story.poster")}
                     alt="David E. Gregory, founder of DEGCA"
                     fittingType="fill"
                     className="w-full h-full object-cover"
