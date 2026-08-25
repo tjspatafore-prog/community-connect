@@ -74,10 +74,11 @@ export default function ContentEditor() {
           const updated = await base44.entities.SiteContent.update(rec.id, { value });
           updatedRows = updatedRows.map((r) => (r.id === rec.id ? updated : r));
         } else {
+          const groupName = page.groups.find((g) => g.blocks.some((b) => b.key === key))?.group || "";
           const created = await base44.entities.SiteContent.create({
             key: block.key,
-            page: block.page,
-            group: block.group,
+            page: pageKey,
+            group: groupName,
             label: block.label,
             type: block.type,
             value,
