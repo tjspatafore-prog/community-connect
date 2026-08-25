@@ -4,6 +4,7 @@ import { Loader2, ShieldAlert, LayoutDashboard, Gift, Sparkles, Mail, Baby, Tren
 import { base44 } from "@/api/base44Client";
 import GiftManager from "@/components/admin/GiftManager";
 import StoryManager from "@/components/admin/StoryManager";
+import ChildManager from "@/components/admin/ChildManager";
 import ChildUpdateManager from "@/components/admin/ChildUpdateManager";
 import ChildProgressManager from "@/components/admin/ChildProgressManager";
 import LetterManager from "@/components/admin/LetterManager";
@@ -12,6 +13,7 @@ import { FileText } from "lucide-react";
 
 const TABS = [
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
+  { k: "children", label: "Children", icon: Baby, comp: ChildManager },
   { k: "gifts", label: "Gift Catalog", icon: Gift, comp: GiftManager },
   { k: "stories", label: "Stories", icon: Sparkles, comp: StoryManager },
   { k: "updates", label: "Child Updates", icon: Baby, comp: ChildUpdateManager },
