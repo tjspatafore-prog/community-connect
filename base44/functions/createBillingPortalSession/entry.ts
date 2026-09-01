@@ -7,9 +7,9 @@ export default async function(req: Request): Promise<Response> {
     const return_url = body?.return_url || "https://degca.base44.app/portal";
     if (!email) return Response.json({ error: "Missing email" }, { status: 400 });
 
-    const key = secrets.get("STRIPE_SECRET_KEY");
+    const key = secrets.get("STRIPE_API_KEY_DEGCA");
     if (!key) {
-      console.error("STRIPE_SECRET_KEY not set");
+      console.error("STRIPE_API_KEY_DEGCA not set");
       return Response.json({ error: "Payments not configured" }, { status: 500 });
     }
 

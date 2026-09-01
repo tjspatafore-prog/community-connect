@@ -47,7 +47,7 @@ export default async function(req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const sig = req.headers.get("stripe-signature");
     const raw = await req.text();
-    const secret = secrets.get("STRIPE_WEBHOOK_SECRET");
+    const secret = secrets.get("STRIPE_WEBHOOK_SIGNING_SECRET");
 
     const event = await verifyStripeSignature(raw, sig, secret || "");
     if (!event) {

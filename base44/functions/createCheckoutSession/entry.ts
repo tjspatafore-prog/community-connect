@@ -38,9 +38,9 @@ export default async function(req: Request): Promise<Response> {
     const unitAmount = Math.round(total * 100);
     const isMonthly = frequency === "monthly";
     const appId = Deno.env.get("BASE44_APP_ID");
-    const key = secrets.get("STRIPE_SECRET_KEY");
+    const key = secrets.get("STRIPE_API_KEY_DEGCA");
     if (!key) {
-      console.error("STRIPE_SECRET_KEY not set");
+      console.error("STRIPE_API_KEY_DEGCA not set");
       return Response.json({ error: "Payments not configured" }, { status: 500 });
     }
 
