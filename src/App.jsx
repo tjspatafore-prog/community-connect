@@ -16,6 +16,9 @@ import Campaigns from '@/pages/Campaigns';
 import CampaignDetail from '@/pages/CampaignDetail';
 import CreateCampaign from '@/pages/CreateCampaign';
 import About from '@/pages/About';
+import Blog from '@/pages/Blog';
+import BlogPostDetail from '@/pages/BlogPostDetail';
+import Gallery from '@/pages/Gallery';
 import Portal from '@/pages/Portal';
 import Admin from '@/pages/Admin';
 import Layout from '@/components/Layout';
@@ -69,6 +72,9 @@ const AuthenticatedApp = () => {
       <Route path="/campaigns/create" element={<CreateCampaign />} />
       <Route path="/campaigns/:id" element={<CampaignDetail />} />
       <Route path="/about" element={<About />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:id" element={<BlogPostDetail />} />
+      <Route path="/gallery" element={<Gallery />} />
 
       {/* Gated: sponsor portal + admin */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

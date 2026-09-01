@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, ShieldAlert, LayoutDashboard, Gift, Sparkles, Mail, Baby, TrendingUp, UserPlus } from "lucide-react";
+import { Loader2, ShieldAlert, LayoutDashboard, Gift, Sparkles, Mail, Baby, TrendingUp, UserPlus, Newspaper, Images } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import GiftManager from "@/components/admin/GiftManager";
 import StoryManager from "@/components/admin/StoryManager";
@@ -9,6 +9,8 @@ import ChildUpdateManager from "@/components/admin/ChildUpdateManager";
 import ChildProgressManager from "@/components/admin/ChildProgressManager";
 import LetterManager from "@/components/admin/LetterManager";
 import LeadManager from "@/components/admin/LeadManager";
+import BlogManager from "@/components/admin/BlogManager";
+import GalleryManager from "@/components/admin/GalleryManager";
 import ContentEditor from "@/components/admin/ContentEditor";
 import { FileText } from "lucide-react";
 
@@ -21,6 +23,8 @@ const TABS = [
   { k: "progress", label: "Child Progress", icon: TrendingUp, comp: ChildProgressManager },
   { k: "letters", label: "Letters", icon: Mail, comp: LetterManager },
   { k: "leads", label: "Leads", icon: UserPlus, comp: LeadManager },
+  { k: "blog", label: "Blog Posts", icon: Newspaper, comp: BlogManager },
+  { k: "gallery", label: "Gallery", icon: Images, comp: GalleryManager },
 ];
 
 export default function Admin() {

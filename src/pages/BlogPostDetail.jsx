@@ -1,0 +1,74 @@
+import React, { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import { Loader2, ArrowLeft, Calendar, User } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { Image } from "@/components/ui/image";
+import { renderRich } from "@/lib/contentRegistry";
+
+export default function BlogPostDetail() {
+  const { id } = useParams();
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const p = await base44.entities.BlogPost.get(id);
+        setPost(p);
+      } catch (e) {}
+      setLoading(false);
+    })();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen grid place-items-center bg-background pt-24">
+        <Loader2 className="w-8 h-8 animate-spin text-accent" />
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen grid place-items-center bg-background pt-24 text-center px-6">
+        <div>
+          <h1 className="font-heading text-3xl mb-3">Post not found</h1>
+          <p className="text-muted-foreground mb-6">This story may have been removed.</p>
+          <Link to="/blog" className="btn-warm">Back to blog</Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-background min-h-screen">
+      <article className="pt-28 pb-32">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8 text-sm font-600">
+            <ArrowLeft className="w-4 h-4" /> Back to blog
+          </Link>
+
+          {post.category && <span className="inline-block text-xs font-700 uppercase tracking-wider text-accent mb-3">{post.category}</span>}
+          <h1 className="font-heading text-3xl sm:text-5xl font-400 leading-tight mb-5 text-balance">{post.title}</h1>
+
+          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-8">
+            {post.author && <span className="inline-flex items-center gap-1.5"><User className="w-4 h-4" /> {post.author}</span>}
+            {post.posted_date && <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {new Date(post.posted_date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>}
+          </div>
+
+          {post.image_url && (
+            <div className="rounded-[1.5rem] overflow-hidden mb-10 aspect-[16/9] bg-secondary">
+              <Image src={post.image_url} alt={post.title} fittingType="fill" className="w-full h-full object-cover" />
+            </div>
+          )}
+
+          <div className="prose prose-lg max-w-none text-foreground/85 text-lg leading-relaxed space-y-5">
+            {String(post.body).split("\n\n").map((para, i) => (
+              <p key={i}>{renderRich(para)}</p>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}

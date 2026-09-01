@@ -26,6 +26,8 @@ export const CONTENT_PAGES = [
         { key: "brand.nav_catalog", label: "Gift Catalog link label", type: "text", default: "Gift Catalog" },
         { key: "brand.nav_campaigns", label: "Fundraising link label", type: "text", default: "Fundraising" },
         { key: "brand.nav_about", label: "Our Story link label", type: "text", default: "Our Story" },
+        { key: "brand.nav_blog", label: "Blog link label", type: "text", default: "Blog" },
+        { key: "brand.nav_gallery", label: "Gallery link label", type: "text", default: "Gallery" },
         { key: "brand.nav_portal", label: "Portal link label", type: "text", default: "Portal" },
       ]},
     ],

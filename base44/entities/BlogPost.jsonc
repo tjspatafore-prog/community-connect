@@ -1,0 +1,61 @@
+{
+  "name": "BlogPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Blog post title"
+    },
+    "body": {
+      "type": "string",
+      "description": "Full blog post content \u2014 supports *italic* and line breaks"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Short summary shown in the blog list"
+    },
+    "author": {
+      "type": "string",
+      "description": "Author name"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional category tag"
+    },
+    "posted_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the post was published"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
