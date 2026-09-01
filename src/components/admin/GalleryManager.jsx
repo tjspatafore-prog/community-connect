@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Loader2, Check } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const EMPTY = { image_url: "", caption: "", caption_position: "below", posted_date: "", active: true, sort_order: 0 };
 
@@ -57,7 +58,7 @@ export default function GalleryManager() {
           <button type="button" onClick={() => setEditing(null)} className="p-2 rounded-full hover:bg-secondary"><X className="w-5 h-5" /></button>
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Field label="Image URL" full><input className="adm-in" value={editing.image_url} onChange={(e) => setEditing({ ...editing, image_url: e.target.value })} required /></Field>
+          <Field label="Image" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} /></Field>
           <Field label="Caption (supports *italic* and line breaks)" full><textarea className="adm-in" rows={3} value={editing.caption} onChange={(e) => setEditing({ ...editing, caption: e.target.value })} required /></Field>
           <Field label="Caption position"><select className="adm-in" value={editing.caption_position} onChange={(e) => setEditing({ ...editing, caption_position: e.target.value })}><option value="below">Below image</option><option value="above">Above image</option></select></Field>
           <Field label="Sort order"><input type="number" className="adm-in" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: e.target.value })} /></Field>

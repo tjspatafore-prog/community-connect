@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Loader2, Check } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const EMPTY = { title: "", excerpt: "", body: "", author: "", image_url: "", category: "", posted_date: "", active: true };
 
@@ -64,7 +65,7 @@ export default function BlogManager() {
           <Field label="Title" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></Field>
           <Field label="Author"><input className="adm-in" value={editing.author} onChange={(e) => setEditing({ ...editing, author: e.target.value })} /></Field>
           <Field label="Category (optional)"><input className="adm-in" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></Field>
-          <Field label="Cover image URL" full><input className="adm-in" value={editing.image_url} onChange={(e) => setEditing({ ...editing, image_url: e.target.value })} /></Field>
+          <Field label="Cover image" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} /></Field>
           <Field label="Excerpt (short summary for the list)" full><textarea className="adm-in" rows={2} value={editing.excerpt} onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })} /></Field>
           <Field label="Body (full story — use *italic* and line breaks)" full><textarea className="adm-in" rows={8} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} required /></Field>
           <Field label="Publish date"><input type="datetime-local" className="adm-in" value={editing.posted_date ? fmtDate(editing.posted_date) : fmtDate(new Date())} onChange={(e) => setEditing({ ...editing, posted_date: e.target.value })} /></Field>
