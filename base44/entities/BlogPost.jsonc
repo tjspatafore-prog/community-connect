@@ -20,7 +20,18 @@
     },
     "image_url": {
       "type": "string",
-      "description": "Cover image URL"
+      "description": "Cover image URL (shown in the blog list)"
+    },
+    "gallery_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional additional images shown as a carousel on the post"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Optional video URL (direct file or YouTube) shown in place of the cover image on the post"
     },
     "category": {
       "type": "string",

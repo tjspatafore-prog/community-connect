@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import ImageUpload from "@/components/admin/ImageUpload";
 
-const EMPTY = { title: "", excerpt: "", body: "", author: "", image_url: "", category: "", posted_date: "", active: true };
+const EMPTY = { title: "", excerpt: "", body: "", author: "", image_url: "", gallery_images: [], video_url: "", category: "", posted_date: "", active: true };
 
 export default function BlogManager() {
   const [posts, setPosts] = useState([]);
@@ -29,6 +29,7 @@ export default function BlogManager() {
     try {
       const data = {
         ...editing,
+        gallery_images: (editing.gallery_images || []).filter((u) => u && u.trim()),
         posted_date: editing.posted_date ? new Date(editing.posted_date).toISOString() : new Date().toISOString(),
       };
       if (editing.id) {
@@ -65,7 +66,21 @@ export default function BlogManager() {
           <Field label="Title" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></Field>
           <Field label="Author"><input className="adm-in" value={editing.author} onChange={(e) => setEditing({ ...editing, author: e.target.value })} /></Field>
           <Field label="Category (optional)"><input className="adm-in" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></Field>
-          <Field label="Cover image" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} /></Field>
+          <Field label="Cover image (shown in the blog list)" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} /></Field>
+          <Field label="Gallery images (optional — shows as a carousel on the post)" full>
+            <div className="space-y-3">
+              {(editing.gallery_images || []).map((img, i) => (
+                <div key={i} className="flex items-start gap-2">
+                  <div className="flex-1">
+                    <ImageUpload value={img} onChange={(url) => { const next = [...(editing.gallery_images || [])]; next[i] = url; setEditing({ ...editing, gallery_images: next }); }} />
+                  </div>
+                  <button type="button" onClick={() => setEditing({ ...editing, gallery_images: (editing.gallery_images || []).filter((_, j) => j !== i) })} className="mt-7 p-2 rounded-lg hover:bg-destructive/10 text-destructive"><X className="w-4 h-4" /></button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditing({ ...editing, gallery_images: [...(editing.gallery_images || []), ""] })} className="text-sm font-600 text-accent hover:underline">+ Add image</button>
+            </div>
+          </Field>
+          <Field label="Video URL (optional — direct video link or YouTube, shown in place of the cover)" full><input className="adm-in" value={editing.video_url || ""} onChange={(e) => setEditing({ ...editing, video_url: e.target.value })} placeholder="https://…" /></Field>
           <Field label="Excerpt (short summary for the list)" full><textarea className="adm-in" rows={2} value={editing.excerpt} onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })} /></Field>
           <Field label="Body (full story — use *italic* and line breaks)" full><textarea className="adm-in" rows={8} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} required /></Field>
           <Field label="Publish date"><input type="datetime-local" className="adm-in" value={editing.posted_date ? fmtDate(editing.posted_date) : fmtDate(new Date())} onChange={(e) => setEditing({ ...editing, posted_date: e.target.value })} /></Field>

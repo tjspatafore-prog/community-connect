@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, ArrowUpDown, Newspaper } from "lucide-react";
+import { Loader2, ArrowUpDown, Newspaper, Play } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import { renderRich } from "@/lib/contentRegistry";
@@ -68,11 +68,18 @@ export default function Blog() {
                 className="group rounded-[1.5rem] bg-card border border-border overflow-hidden hover:shadow-lg transition-all duration-300 animate-fade-up"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <div className="aspect-[16/10] overflow-hidden bg-secondary">
+                <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                   {p.image_url ? (
                     <Image src={p.image_url} alt={p.title} fittingType="fill" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   ) : (
                     <div className="w-full h-full grid place-items-center bg-secondary/50"><Newspaper className="w-10 h-10 text-muted-foreground/40" /></div>
+                  )}
+                  {p.video_url && (
+                    <div className="absolute inset-0 grid place-items-center">
+                      <div className="grid place-items-center w-14 h-14 rounded-full bg-background/70 backdrop-blur shadow-lg group-hover:scale-110 transition-transform">
+                        <Play className="w-6 h-6 text-foreground translate-x-0.5" fill="currentColor" />
+                      </div>
+                    </div>
                   )}
                 </div>
                 <div className="p-5">

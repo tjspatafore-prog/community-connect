@@ -3,7 +3,13 @@ import { useParams, Link } from "react-router-dom";
 import { Loader2, ArrowLeft, Calendar, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import BlogCarousel from "@/components/BlogCarousel";
 import { renderRich } from "@/lib/contentRegistry";
+
+function youtubeId(url) {
+  const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
 
 export default function BlogPostDetail() {
   const { id } = useParams();
@@ -56,11 +62,27 @@ export default function BlogPostDetail() {
             {post.posted_date && <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {new Date(post.posted_date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>}
           </div>
 
-          {post.image_url && (
+          {post.video_url ? (
+            <div className="rounded-[1.5rem] overflow-hidden mb-10 aspect-[16/9] bg-secondary">
+              {youtubeId(post.video_url) ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${youtubeId(post.video_url)}`}
+                  title={post.title}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <video src={post.video_url} poster={post.image_url || undefined} controls className="w-full h-full object-cover" />
+              )}
+            </div>
+          ) : post.gallery_images?.length ? (
+            <BlogCarousel images={post.gallery_images} alt={post.title} />
+          ) : post.image_url ? (
             <div className="rounded-[1.5rem] overflow-hidden mb-10 aspect-[16/9] bg-secondary">
               <Image src={post.image_url} alt={post.title} fittingType="fill" className="w-full h-full object-cover" />
             </div>
-          )}
+          ) : null}
 
           <div className="prose prose-lg max-w-none text-foreground/85 text-lg leading-relaxed space-y-5">
             {String(post.body).split("\n\n").map((para, i) => (
