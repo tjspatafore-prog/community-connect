@@ -8,6 +8,8 @@ import SponsorshipProvides from "@/components/SponsorshipProvides";
 import ShareButton from "@/components/ShareButton";
 import { useMetaTags } from "@/hooks/useMetaTags";
 import { trackEvent } from "@/lib/analytics";
+import { childSchema, breadcrumbSchema } from "@/lib/seoData";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function ChildDetail() {
   const { id } = useParams();
@@ -32,10 +34,24 @@ export default function ChildDetail() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const canonical = child ? window.location.origin + "/children/" + child.id : undefined;
   useMetaTags({
-    title: child ? `${child.name} — Sponsor a child | DEGCA` : "DEGCA — David E. Gregory Christian Academy",
-    description: child ? (child.bio || "").slice(0, 160) : "Sponsor a child at DEGCA.",
+    title: child ? `Sponsor ${child.name} — Child Sponsorship in Ghana | DEGCA` : "Sponsor a Child in Ghana | DEGCA",
+    description: child
+      ? `Sponsor ${child.name}, ${child.age ? child.age + " years old, " : ""}in ${child.location || "Ghana"}. Your $${child.sponsorship_amount || 39}/mo sponsorship provides meals, education, and care through DEGCA.`
+      : "Sponsor a child in Ghana through DEGCA. Your monthly gift provides meals, education, healthcare, and spiritual formation.",
     image: child?.photo_url,
+    canonical,
+    jsonLd: child
+      ? [
+          childSchema(child, canonical),
+          breadcrumbSchema([
+            { name: "Home", url: window.location.origin + "/" },
+            { name: "Sponsor a Child", url: window.location.origin + "/children" },
+            { name: child.name, url: canonical },
+          ]),
+        ]
+      : undefined,
   });
 
   if (loading) {
@@ -62,7 +78,8 @@ export default function ChildDetail() {
       {/* back */}
       <div className="pt-28 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
-          <Link to="/children" className="inline-flex items-center gap-2 text-sm font-600 text-muted-foreground hover:text-accent transition-colors">
+          <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Sponsor a Child", to: "/children" }, { name: child.name, to: `/children/${child.id}` }]} />
+          <Link to="/children" className="inline-flex items-center gap-2 text-sm font-600 text-muted-foreground hover:text-accent transition-colors mt-3">
             <ArrowLeft className="w-4.5 h-4.5" /> All children
           </Link>
         </div>

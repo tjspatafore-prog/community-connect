@@ -13,11 +13,39 @@ import ImpactBar from "@/components/ImpactBar";
 import StoryCarousel from "@/components/StoryCarousel";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
+import { organizationSchema, faqSchema } from "@/lib/seoData";
 import { renderRich } from "@/lib/contentRegistry";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 export default function Home() {
   const { getContent } = useSiteContent();
+
+  useMetaTags({
+    title: "Sponsor a Child in Ghana — DEGCA | David E. Gregory Christian Academy",
+    description:
+      "Sponsor a child in Ghana, give to the education fund, or start a campaign with the David E. Gregory Christian Academy. Help children discover and maximize their God-given potential.",
+    jsonLd: [
+      organizationSchema(),
+      faqSchema([
+        {
+          question: "How do I sponsor a child at DEGCA?",
+          answer:
+            "Visit our Gallery of Hope, choose a child waiting for a sponsor, and set up a monthly sponsorship of $39. Your gift provides meals, education, healthcare, and spiritual formation.",
+        },
+        {
+          question: "What does my sponsorship provide?",
+          answer:
+            "Sponsorship provides a nourishing daily meal, books and qualified teachers, medical checkups, clean water, safe classroom facilities, and spiritual mentorship.",
+        },
+        {
+          question: "Can I give a one-time donation to the education fund?",
+          answer:
+            "Yes — give a one-time gift to the education fund, choose a tangible gift from our gift catalog, or support a community fundraising campaign.",
+        },
+      ]),
+    ],
+  });
   const [children, setChildren] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [raised, setRaised] = useState(0);

@@ -4,12 +4,20 @@ import { Plus, Filter } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import CampaignCard from "@/components/CampaignCard";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 
 const categories = ["All", "Education", "Health", "Nutrition", "Facilities", "Emergency", "Community"];
 
 export default function Campaigns() {
   const { getContent } = useSiteContent();
+
+  useMetaTags({
+    title: "Fundraising Campaigns for Children in Ghana | DEGCA",
+    description:
+      "Join or start a fundraising campaign to support children at the David E. Gregory Christian Academy in Ghana — classrooms, meals, medical care, and more.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/campaigns" : undefined,
+  });
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("All");

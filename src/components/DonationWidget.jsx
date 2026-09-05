@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Heart, Shield, Lock, Sparkles, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { calcFee, totalWithFee, formatCurrencyCents } from "@/lib/impact";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackPurchase, trackAdConversion } from "@/lib/analytics";
+import { captureUtm } from "@/lib/utm";
 
 /**
  * Stripe Checkout-backed donation widget.
@@ -42,7 +43,14 @@ export default function DonationWidget({
     const params = new URLSearchParams(window.location.search);
     if (params.get("donation") === "success") {
       setReturned(true);
+      // Fire conversion tracking for completed gifts.
+      // Amount/frequency aren't known client-side after the Stripe redirect,
+      // so we fire a standard conversion; the webhook records the real value.
+      trackPurchase({ value: 0, type, frequency });
+      trackAdConversion(0);
     }
+    // Capture UTM attribution on every load (first-touch).
+    captureUtm();
   }, []);
 
   const submit = async (e) => {

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -6,6 +7,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import { captureUtm } from '@/lib/utm';
 import Home from '@/pages/Home';
 import Children from '@/pages/Children';
 import ChildDetail from '@/pages/ChildDetail';
@@ -19,6 +21,8 @@ import About from '@/pages/About';
 import Blog from '@/pages/Blog';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import Gallery from '@/pages/Gallery';
+import SponsorLanding from '@/pages/SponsorLanding';
+import GiveLanding from '@/pages/GiveLanding';
 import Portal from '@/pages/Portal';
 import Admin from '@/pages/Admin';
 import Layout from '@/components/Layout';
@@ -75,6 +79,8 @@ const AuthenticatedApp = () => {
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:id" element={<BlogPostDetail />} />
       <Route path="/gallery" element={<Gallery />} />
+      <Route path="/sponsor-a-child" element={<SponsorLanding />} />
+      <Route path="/give" element={<GiveLanding />} />
 
       {/* Gated: sponsor portal + admin */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
@@ -90,6 +96,8 @@ const AuthenticatedApp = () => {
 
 
 function App() {
+
+  useEffect(() => { captureUtm(); }, []);
 
   return (
     <AuthProvider>

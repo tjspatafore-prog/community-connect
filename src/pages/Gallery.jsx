@@ -2,12 +2,20 @@ import React, { useEffect, useState, useRef } from "react";
 import { Loader2, ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 
 export default function Gallery() {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const scrollerRef = useRef(null);
+
+  useMetaTags({
+    title: "Photo Gallery — DEGCA Children in Ghana",
+    description:
+      "See photos of the children, classrooms, and daily life at the David E. Gregory Christian Academy in Ghana — made possible by sponsors and donors like you.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/gallery" : undefined,
+  });
 
   useEffect(() => {
     (async () => {

@@ -7,6 +7,8 @@ import DonationWidget from "@/components/DonationWidget";
 import { formatCurrency, calcProgress, daysLeft } from "@/lib/impact";
 import { useMetaTags } from "@/hooks/useMetaTags";
 import { trackEvent } from "@/lib/analytics";
+import { campaignSchema, breadcrumbSchema } from "@/lib/seoData";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function CampaignDetail() {
   const { id } = useParams();
@@ -24,10 +26,24 @@ export default function CampaignDetail() {
     })();
   }, [id]);
 
+  const canonical = campaign ? window.location.origin + "/campaigns/" + campaign.id : undefined;
   useMetaTags({
-    title: campaign ? `${campaign.title} | DEGCA` : "DEGCA — David E. Gregory Christian Academy",
-    description: campaign ? (campaign.description || "").slice(0, 160) : "Support a campaign at DEGCA.",
+    title: campaign ? `${campaign.title} — Support a Campaign | DEGCA` : "Support a Campaign | DEGCA",
+    description: campaign
+      ? `Support "${campaign.title}" — ${campaign.description || "a DEGCA fundraising campaign"}. ${campaign.organizer_name ? "Organized by " + campaign.organizer_name + "." : ""} Help children in Ghana.`
+      : "Support a DEGCA fundraising campaign — help children in Ghana discover and maximize their God-given potential.",
     image: campaign?.image_url,
+    canonical,
+    jsonLd: campaign
+      ? [
+          campaignSchema(campaign, canonical),
+          breadcrumbSchema([
+            { name: "Home", url: window.location.origin + "/" },
+            { name: "Campaigns", url: window.location.origin + "/campaigns" },
+            { name: campaign.title, url: canonical },
+          ]),
+        ]
+      : undefined,
   });
 
   if (loading) {
@@ -56,7 +72,8 @@ export default function CampaignDetail() {
     <div className="bg-background">
       <div className="pt-28 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
-          <Link to="/campaigns" className="inline-flex items-center gap-2 text-sm font-600 text-muted-foreground hover:text-accent transition-colors">
+          <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Campaigns", to: "/campaigns" }, { name: campaign.title, to: `/campaigns/${campaign.id}` }]} />
+          <Link to="/campaigns" className="inline-flex items-center gap-2 text-sm font-600 text-muted-foreground hover:text-accent transition-colors mt-3">
             <ArrowLeft className="w-4.5 h-4.5" /> All campaigns
           </Link>
         </div>

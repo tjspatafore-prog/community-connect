@@ -5,12 +5,22 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
+import { aboutSchema } from "@/lib/seoData";
 import { renderRich } from "@/lib/contentRegistry";
 import WhereMoneyGoes from "@/components/WhereMoneyGoes";
 
 export default function About() {
   const { getContent } = useSiteContent();
   const [stats, setStats] = useState({ raised: 0, count: 0, campaigns: 0 });
+
+  useMetaTags({
+    title: "About DEGCA — Our Story & Mission in Ghana",
+    description:
+      "The David E. Gregory Christian Academy is a Christian non-profit in Kasoa, Ghana helping children discover and maximize their God-given potential through education, nutrition, healthcare, and the love of Jesus.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/about" : undefined,
+    jsonLd: aboutSchema(typeof window !== "undefined" ? window.location.href : undefined),
+  });
 
   useEffect(() => {
     (async () => {

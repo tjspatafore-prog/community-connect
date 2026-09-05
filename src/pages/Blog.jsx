@@ -3,12 +3,20 @@ import { Link } from "react-router-dom";
 import { Loader2, ArrowUpDown, Newspaper, Play } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sortDesc, setSortDesc] = useState(true);
+
+  useMetaTags({
+    title: "DEGCA Blog — Stories of Hope & Child Sponsorship in Ghana",
+    description:
+      "Read stories of hope, sponsorship, and impact from the David E. Gregory Christian Academy in Ghana. See how your support changes children's lives.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/blog" : undefined,
+  });
 
   useEffect(() => {
     (async () => {

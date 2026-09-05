@@ -4,6 +4,9 @@ import { Loader2, ArrowLeft, Calendar, User } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import BlogCarousel from "@/components/BlogCarousel";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useMetaTags } from "@/hooks/useMetaTags";
+import { blogPostingSchema, breadcrumbSchema } from "@/lib/seoData";
 import { renderRich } from "@/lib/contentRegistry";
 
 function youtubeId(url) {
@@ -25,6 +28,26 @@ export default function BlogPostDetail() {
       setLoading(false);
     })();
   }, [id]);
+
+  const canonical = post ? window.location.origin + "/blog/" + post.id : undefined;
+  useMetaTags({
+    title: post ? `${post.title} | DEGCA Blog` : "DEGCA Blog — Stories from Ghana",
+    description: post
+      ? (post.excerpt || String(post.body || "").slice(0, 160))
+      : "Read stories of hope, sponsorship, and impact from the David E. Gregory Christian Academy in Ghana.",
+    image: post?.image_url,
+    canonical,
+    jsonLd: post
+      ? [
+          blogPostingSchema(post, canonical),
+          breadcrumbSchema([
+            { name: "Home", url: window.location.origin + "/" },
+            { name: "Blog", url: window.location.origin + "/blog" },
+            { name: post.title, url: canonical },
+          ]),
+        ]
+      : undefined,
+  });
 
   if (loading) {
     return (
@@ -50,7 +73,8 @@ export default function BlogPostDetail() {
     <div className="bg-background min-h-screen">
       <article className="pt-28 pb-32">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8 text-sm font-600">
+          <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Blog", to: "/blog" }, { name: post.title, to: `/blog/${post.id}` }]} />
+          <Link to="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8 text-sm font-600 mt-3 inline-flex">
             <ArrowLeft className="w-4 h-4" /> Back to blog
           </Link>
 

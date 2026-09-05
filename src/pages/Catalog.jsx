@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import GiftCard from "@/components/GiftCard";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 
 const SORTS = [
@@ -14,6 +15,13 @@ const SORTS = [
 
 export default function Catalog() {
   const { getContent } = useSiteContent();
+
+  useMetaTags({
+    title: "Gift Catalog — Give a Gift That Changes a Life | DEGCA",
+    description:
+      "Choose a tangible gift — a Bible, meals, school supplies, or medical care — and give it in someone's honor. Every gift goes directly to the children of DEGCA in Ghana.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/catalog" : undefined,
+  });
   const [gifts, setGifts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");

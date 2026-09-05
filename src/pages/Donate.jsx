@@ -3,11 +3,19 @@ import { Link } from "react-router-dom";
 import { Heart, ArrowRight, Sparkles } from "lucide-react";
 import DonationWidget from "@/components/DonationWidget";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 import WhereMoneyGoes from "@/components/WhereMoneyGoes";
 
 export default function Donate() {
   const { getContent } = useSiteContent();
+
+  useMetaTags({
+    title: "Donate to the Education Fund — Give to Children in Ghana | DEGCA",
+    description:
+      "Give a one-time or monthly gift to the David E. Gregory Christian Academy education fund. Your donation provides meals, books, medical care, and hope to children in Ghana.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/donate" : undefined,
+  });
 
   return (
     <div className="bg-background">

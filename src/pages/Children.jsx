@@ -3,10 +3,18 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import ChildCard from "@/components/ChildCard";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 
 export default function Children() {
   const { getContent } = useSiteContent();
+
+  useMetaTags({
+    title: "Sponsor a Child in Ghana — Gallery of Hope | DEGCA",
+    description:
+      "Meet children waiting for a sponsor at the David E. Gregory Christian Academy in Ghana. Your $39/month sponsorship provides meals, education, healthcare, and hope.",
+    canonical: typeof window !== "undefined" ? window.location.origin + "/children" : undefined,
+  });
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
