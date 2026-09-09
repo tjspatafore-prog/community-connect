@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Heart, Send, Loader2, PenLine, Image as ImageIcon, Receipt, CreditCard,
-  Cake, TrendingUp, Star, Mail, Sparkles, Clock, HelpCircle,
+  Cake, TrendingUp, Star, Mail, Sparkles, Clock, HelpCircle, Bell, CheckCircle2,
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
@@ -44,6 +44,10 @@ export default function Portal() {
   const [showReceipt, setShowReceipt] = useState(false);
   const [billingBusy, setBillingBusy] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
+  const [requestingFor, setRequestingFor] = useState(null);
+  const [requestMessage, setRequestMessage] = useState("");
+  const [requestSending, setRequestSending] = useState(false);
+  const [requestSent, setRequestSent] = useState(null);
 
   useEffect(() => {
     (async () => {
@@ -109,6 +113,26 @@ export default function Portal() {
       alert("Could not send your letter. Please try again.");
     }
     setSending(false);
+  };
+
+  const submitUpdateRequest = async (sponsorship) => {
+    setRequestSending(true);
+    try {
+      await base44.entities.UpdateRequest.create({
+        child_id: sponsorship.child_id,
+        sponsor_email: sponsorship.sponsor_email,
+        sponsor_name: user?.full_name || "",
+        message: requestMessage.trim(),
+        status: "pending",
+      });
+      setRequestSent(sponsorship.id);
+      setRequestMessage("");
+      setRequestingFor(null);
+      setTimeout(() => setRequestSent(null), 5000);
+    } catch (e) {
+      alert("Could not send your request. Please try again.");
+    }
+    setRequestSending(false);
   };
 
   const openBillingPortal = async () => {
@@ -268,6 +292,40 @@ export default function Portal() {
                           ) : (
                             <button onClick={() => { setComposing(s.id); setLetterBody(""); }} className="inline-flex items-center gap-2 text-sm font-600 text-accent hover:gap-3 transition-all">
                               <PenLine className="w-4 h-4" /> Write a letter
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Request an update */}
+                        <div className="mt-6">
+                          {requestSent === s.id ? (
+                            <div className="rounded-2xl bg-olive/10 border border-olive/25 p-4 text-center animate-fade-in">
+                              <CheckCircle2 className="w-6 h-6 text-olive mx-auto mb-2" />
+                              <p className="font-600 text-sm text-foreground">Your request has been sent to our team.</p>
+                              <p className="text-xs text-muted-foreground mt-1">We'll post an update for {child?.name?.split(" ")[0] || "your child"} soon.</p>
+                            </div>
+                          ) : requestingFor === s.id ? (
+                            <div className="rounded-2xl bg-secondary/40 p-4 border border-border">
+                              <p className="text-xs uppercase tracking-wider text-muted-foreground font-600 mb-2 flex items-center gap-1.5">
+                                <Bell className="w-3.5 h-3.5" /> Request an update for {child?.name?.split(" ")[0] || "your child"}
+                              </p>
+                              <textarea
+                                value={requestMessage}
+                                onChange={(e) => setRequestMessage(e.target.value)}
+                                placeholder="Anything specific you'd like to hear about? (optional)"
+                                rows={2}
+                                className="w-full px-4 py-3 rounded-2xl bg-background border border-border focus:outline-none focus:ring-2 focus:ring-accent resize-none text-[15px] mb-3"
+                              />
+                              <div className="flex gap-2">
+                                <button onClick={() => submitUpdateRequest(s)} disabled={requestSending} className="btn-warm !py-2.5 !px-5 !text-sm disabled:opacity-60">
+                                  {requestSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Bell className="w-4 h-4" />} Send Request
+                                </button>
+                                <button onClick={() => { setRequestingFor(null); setRequestMessage(""); }} className="btn-outline-warm !py-2.5 !px-5 !text-sm">Cancel</button>
+                              </div>
+                            </div>
+                          ) : (
+                            <button onClick={() => { setRequestingFor(s.id); setRequestMessage(""); }} className="inline-flex items-center gap-2 text-sm font-600 text-accent hover:gap-3 transition-all">
+                              <Bell className="w-4 h-4" /> Ask for a child update
                             </button>
                           )}
                         </div>

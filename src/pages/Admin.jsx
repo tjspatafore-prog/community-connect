@@ -13,8 +13,9 @@ import BlogManager from "@/components/admin/BlogManager";
 import GalleryManager from "@/components/admin/GalleryManager";
 import PrayerManager from "@/components/admin/PrayerManager";
 import VolunteerManager from "@/components/admin/VolunteerManager";
+import UpdateRequestManager from "@/components/admin/UpdateRequestManager";
 import ContentEditor from "@/components/admin/ContentEditor";
-import { FileText, Heart, Users } from "lucide-react";
+import { FileText, Heart, Users, Bell } from "lucide-react";
 
 const TABS = [
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
@@ -29,6 +30,7 @@ const TABS = [
   { k: "gallery", label: "Gallery", icon: Images, comp: GalleryManager },
   { k: "prayers", label: "Prayer Wall", icon: Heart, comp: PrayerManager },
   { k: "volunteer", label: "Volunteer", icon: Users, comp: VolunteerManager },
+  { k: "update_requests", label: "Update Requests", icon: Bell, comp: UpdateRequestManager },
 ];
 
 export default function Admin() {

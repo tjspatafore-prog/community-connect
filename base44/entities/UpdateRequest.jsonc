@@ -1,0 +1,53 @@
+{
+  "name": "UpdateRequest",
+  "type": "object",
+  "properties": {
+    "child_id": {
+      "type": "string",
+      "description": "Child the sponsor is requesting an update for"
+    },
+    "sponsor_email": {
+      "type": "string",
+      "description": "Email of the sponsor requesting the update"
+    },
+    "sponsor_name": {
+      "type": "string",
+      "description": "Display name of the sponsor"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional note from the sponsor about what they'd like to hear"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed"
+      ],
+      "default": "pending",
+      "description": "Whether the admin has responded to this request"
+    }
+  },
+  "required": [
+    "child_id",
+    "sponsor_email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
