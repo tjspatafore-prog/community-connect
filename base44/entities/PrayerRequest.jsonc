@@ -1,0 +1,50 @@
+{
+  "name": "PrayerRequest",
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "description": "The prayer request text"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Name of the person requesting prayer"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Moderation status \u2014 only approved prayers show publicly"
+    },
+    "prayer_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many people have prayed for this request"
+    },
+    "posted_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

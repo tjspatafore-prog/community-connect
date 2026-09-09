@@ -1,0 +1,52 @@
+{
+  "name": "VolunteerSignup",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Volunteer name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Volunteer contact email"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "description": "Which opportunity they signed up for"
+    },
+    "opportunity_title": {
+      "type": "string",
+      "description": "Snapshot of the opportunity title at sign-up time"
+    },
+    "interest_note": {
+      "type": "string",
+      "description": "Optional note from the volunteer"
+    },
+    "signed_up_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
 import SponsorshipProvides from "@/components/SponsorshipProvides";
 import ShareButton from "@/components/ShareButton";
+import ChildProgressSection from "@/components/ChildProgressSection";
 import { useMetaTags } from "@/hooks/useMetaTags";
 import { trackEvent } from "@/lib/analytics";
 import { childSchema, breadcrumbSchema } from "@/lib/seoData";
@@ -128,6 +129,8 @@ export default function ChildDetail() {
                 <p className="text-[15.5px] leading-[1.7] text-foreground/80 whitespace-pre-line">{child.story}</p>
               </div>
             )}
+
+            <ChildProgressSection childId={child.id} />
 
             {!child.is_sponsored && (
               <div className="mt-10 pt-8 border-t border-border">

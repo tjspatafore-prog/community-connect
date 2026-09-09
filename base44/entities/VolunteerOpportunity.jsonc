@@ -1,0 +1,53 @@
+{
+  "name": "VolunteerOpportunity",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Volunteer opportunity title"
+    },
+    "description": {
+      "type": "string",
+      "description": "What the opportunity involves"
+    },
+    "location": {
+      "type": "string",
+      "description": "Where the opportunity takes place"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the opportunity occurs (optional)"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "description"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

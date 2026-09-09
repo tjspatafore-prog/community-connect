@@ -8,6 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import ShareButton from "@/components/ShareButton";
 import AnnualReceipt from "@/components/AnnualReceipt";
+import SponsorTimeline from "@/components/SponsorTimeline";
 import { formatCurrency } from "@/lib/impact";
 
 function monthsSince(dateStr) {
@@ -65,10 +66,10 @@ export default function Portal() {
             try { childMap[s.child_id] = await base44.entities.Child.get(s.child_id); } catch (e) {}
           }
           if (!updateMap[s.child_id]) {
-            try { updateMap[s.child_id] = await base44.entities.ChildUpdate.list("-created_date", 20, { child_id: s.child_id }); } catch (e) { updateMap[s.child_id] = []; }
+            try { updateMap[s.child_id] = await base44.entities.ChildUpdate.filter({ child_id: s.child_id }, "-created_date", 20); } catch (e) { updateMap[s.child_id] = []; }
           }
           if (!progressMap[s.child_id]) {
-            try { progressMap[s.child_id] = await base44.entities.ChildProgress.list("-recorded_date", 10, { child_id: s.child_id }); } catch (e) { progressMap[s.child_id] = []; }
+            try { progressMap[s.child_id] = await base44.entities.ChildProgress.filter({ child_id: s.child_id }, "-recorded_date", 10); } catch (e) { progressMap[s.child_id] = []; }
           }
         }
         setChildren(childMap);
@@ -200,57 +201,11 @@ export default function Portal() {
                           <Stat label="Milestones" value={milestones.length} icon={Star} />
                         </div>
 
-                        {/* Latest update + prayer request */}
-                        {latest ? (
-                          <div className="mt-5 rounded-2xl bg-secondary/50 p-5 border-l-4 border-accent">
-                            <div className="flex items-center gap-2 mb-1">
-                              <p className="text-xs uppercase tracking-wider text-muted-foreground font-600">Latest update</p>
-                              {latest.is_milestone && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-700 uppercase tracking-wider">
-                                  <Star className="w-3 h-3" /> {latest.milestone_type || "milestone"}
-                                </span>
-                              )}
-                            </div>
-                            <p className="font-600 text-foreground mb-1">{latest.title || "News from DEGCA"}</p>
-                            <p className="text-[14px] leading-relaxed text-foreground/80">{latest.body}</p>
-                            {latest.prayer_request && (
-                              <div className="mt-3 rounded-xl bg-olive/8 border border-olive/20 p-3">
-                                <p className="text-xs font-700 text-olive uppercase tracking-wider mb-1">🙏 Prayer request</p>
-                                <p className="text-[14px] leading-relaxed text-foreground/85">{latest.prayer_request}</p>
-                                {composing !== s.id && (
-                                  <button
-                                    onClick={() => { setComposing(s.id); setLetterBody(""); }}
-                                    className="inline-flex items-center gap-1.5 text-sm font-600 text-olive hover:gap-2.5 transition-all mt-2"
-                                  >
-                                    <PenLine className="w-4 h-4" /> Send a prayer / note
-                                  </button>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        ) : (
-                          <p className="mt-5 text-muted-foreground text-sm">No updates yet — check back soon for news from {child?.name?.split(" ")[0] || "your child"}.</p>
-                        )}
-
-                        {/* Progress tracking */}
-                        {childProgress.length > 0 && (
-                          <div className="mt-5">
-                            <p className="text-xs uppercase tracking-wider text-muted-foreground font-600 mb-2 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5" /> Progress over time</p>
-                            <div className="space-y-2">
-                              {childProgress.map((p) => (
-                                <div key={p.id} className="rounded-xl bg-secondary/40 p-3 text-sm">
-                                  <p className="font-600 text-xs text-muted-foreground mb-1">{new Date(p.recorded_date).toLocaleDateString()}</p>
-                                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
-                                    {p.grade_level && <span>Grade: <span className="font-600">{p.grade_level}</span></span>}
-                                    {p.health_status && <span>Health: <span className="font-600">{p.health_status}</span></span>}
-                                    {p.goal && <span>Goal: <span className="font-600">{p.goal}</span></span>}
-                                  </div>
-                                  {p.achievement && <p className="text-accent text-[13px] mt-1">★ {p.achievement}</p>}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
+                        <SponsorTimeline
+                          updates={childUpdates}
+                          progress={childProgress}
+                          onPrayerClick={() => { setComposing(s.id); setLetterBody(""); }}
+                        />
 
                         {/* Letters */}
                         <div className="mt-6">
