@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Heart, Send, Loader2, PenLine, Image as ImageIcon, Receipt, CreditCard,
-  Cake, TrendingUp, Star, Mail, Sparkles, Clock,
+  Cake, TrendingUp, Star, Mail, Sparkles, Clock, HelpCircle,
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import ShareButton from "@/components/ShareButton";
 import AnnualReceipt from "@/components/AnnualReceipt";
 import SponsorTimeline from "@/components/SponsorTimeline";
+import PortalTutorial, { shouldShowTutorial, dismissTutorial } from "@/components/PortalTutorial";
 import { formatCurrency } from "@/lib/impact";
 
 function monthsSince(dateStr) {
@@ -42,6 +43,7 @@ export default function Portal() {
   const [sending, setSending] = useState(false);
   const [showReceipt, setShowReceipt] = useState(false);
   const [billingBusy, setBillingBusy] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -79,6 +81,12 @@ export default function Portal() {
       setLoading(false);
     })();
   }, []);
+
+  useEffect(() => {
+    if (!loading && sponsorships.length > 0 && shouldShowTutorial()) {
+      setShowTutorial(true);
+    }
+  }, [loading, sponsorships]);
 
   const sendLetter = async (sponsorship, category = "general") => {
     if (!letterBody.trim()) return;
@@ -138,9 +146,19 @@ export default function Portal() {
             </h1>
             <p className="text-muted-foreground text-lg mt-3">Stay connected with the child(ren) you sponsor.</p>
           </div>
-          <button onClick={() => setShowReceipt(true)} className="btn-outline-warm !py-2.5 !px-5 !text-sm self-start sm:self-end">
-            <Receipt className="w-4 h-4" /> Annual giving summary
-          </button>
+          <div className="flex gap-2 self-start sm:self-end">
+            {sponsorships.length > 0 && (
+              <button
+                onClick={() => { dismissTutorial(); setShowTutorial(true); }}
+                className="btn-outline-warm !py-2.5 !px-5 !text-sm"
+              >
+                <HelpCircle className="w-4 h-4" /> Take the tour
+              </button>
+            )}
+            <button onClick={() => setShowReceipt(true)} className="btn-outline-warm !py-2.5 !px-5 !text-sm">
+              <Receipt className="w-4 h-4" /> Annual giving summary
+            </button>
+          </div>
         </div>
       </section>
 
@@ -276,6 +294,8 @@ export default function Portal() {
       {showReceipt && user && (
         <AnnualReceipt email={user.email} sponsorName={user.full_name} onClose={() => setShowReceipt(false)} />
       )}
+
+      {showTutorial && <PortalTutorial onClose={() => setShowTutorial(false)} />}
     </div>
   );
 }
