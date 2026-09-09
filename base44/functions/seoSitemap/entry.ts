@@ -62,6 +62,8 @@ export default async function (req: Request): Promise<Response> {
       ["/about", "0.7", "monthly"],
       ["/blog", "0.7", "weekly"],
       ["/gallery", "0.6", "weekly"],
+      ["/prayer-wall", "0.6", "weekly"],
+      ["/volunteer", "0.6", "weekly"],
     ];
     staticPaths.forEach(([p, pr, cf]) => add(p, "", pr, cf));
 
