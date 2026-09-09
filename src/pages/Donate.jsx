@@ -2,13 +2,18 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Heart, ArrowRight, Sparkles } from "lucide-react";
 import DonationWidget from "@/components/DonationWidget";
+import ExpressCheckout from "@/components/ExpressCheckout";
+import GivingTiers from "@/components/GivingTiers";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useMetaTags } from "@/hooks/useMetaTags";
 import { renderRich } from "@/lib/contentRegistry";
 import WhereMoneyGoes from "@/components/WhereMoneyGoes";
+import { useState } from "react";
+import { Zap, FileText } from "lucide-react";
 
 export default function Donate() {
   const { getContent } = useSiteContent();
+  const [expressMode, setExpressMode] = useState(true);
 
   useMetaTags({
     title: "Donate to the Education Fund — Give to Children in Ghana | DEGCA",
@@ -28,6 +33,19 @@ export default function Donate() {
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mt-6">
             {getContent("donate.hero.subtitle")}
           </p>
+        </div>
+      </section>
+
+      {/* Giving tiers */}
+      <section className="pb-16">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10">
+            <p className="font-hand text-accent text-2xl mb-2">choose your impact</p>
+            <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight text-balance">
+              Every amount makes a <em className="text-accent not-italic font-500">difference</em>.
+            </h2>
+          </div>
+          <GivingTiers variant="donation" ctaLink="/donate#give" />
         </div>
       </section>
 
@@ -63,12 +81,40 @@ export default function Donate() {
             </div>
 
             <div className="order-1 lg:order-2" id="give">
-              <DonationWidget
-                amount={50}
-                presetAmounts={[25, 50, 100, 250]}
-                type="donation"
-                frequencyOptions={["one_time"]}
-                ctaLabel="Give Now" />
+              {/* Express / Personal toggle */}
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-full bg-secondary mb-4 max-w-xs mx-auto">
+                <button
+                  onClick={() => setExpressMode(true)}
+                  className={`py-2 rounded-full text-sm font-600 transition-all flex items-center justify-center gap-1.5 ${
+                    expressMode ? "bg-background shadow text-foreground" : "text-muted-foreground"
+                  }`}
+                >
+                  <Zap className="w-3.5 h-3.5" /> Quick Give
+                </button>
+                <button
+                  onClick={() => setExpressMode(false)}
+                  className={`py-2 rounded-full text-sm font-600 transition-all flex items-center justify-center gap-1.5 ${
+                    !expressMode ? "bg-background shadow text-foreground" : "text-muted-foreground"
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" /> Add a Note
+                </button>
+              </div>
+              {expressMode ? (
+                <ExpressCheckout
+                  amount={50}
+                  presetAmounts={[25, 50, 100, 250]}
+                  type="donation"
+                  frequencyOptions={["one_time"]}
+                  ctaLabel="Give Now" />
+              ) : (
+                <DonationWidget
+                  amount={50}
+                  presetAmounts={[25, 50, 100, 250]}
+                  type="donation"
+                  frequencyOptions={["one_time"]}
+                  ctaLabel="Give Now" />
+              )}
 
             </div>
           </div>

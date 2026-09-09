@@ -18,6 +18,10 @@
       "type": "string",
       "description": "Optional photo"
     },
+    "video_url": {
+      "type": "string",
+      "description": "Optional video URL (direct file or YouTube) shown alongside the update"
+    },
     "posted_date": {
       "type": "string",
       "format": "date-time"

@@ -81,6 +81,7 @@ export default function ChildUpdateManager() {
           <Field label="Title (optional)" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
           <Field label="Update message" full><textarea className="adm-in" rows={3} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} required /></Field>
           <Field label="Photo URL (optional)" full><ImageUpload value={editing.photo_url} onChange={(url) => setEditing({ ...editing, photo_url: url })} hideLabel /></Field>
+          <Field label="Video URL (optional)" full><ImageUpload value={editing.video_url || ""} onChange={(url) => setEditing({ ...editing, video_url: url })} acceptMedia hideLabel /></Field>
           <Field label="Prayer request (optional)" full><textarea className="adm-in" rows={2} value={editing.prayer_request || ""} onChange={(e) => setEditing({ ...editing, prayer_request: e.target.value })} placeholder="A specific prayer need to share with the sponsor" /></Field>
           <Field label="Milestone">
             <select className="adm-in" value={editing.is_milestone ? "yes" : "no"} onChange={(e) => setEditing({ ...editing, is_milestone: e.target.value === "yes", milestone_type: e.target.value === "yes" ? (editing.milestone_type || "general") : "general" })}>
@@ -114,7 +115,7 @@ export default function ChildUpdateManager() {
         <p className="text-muted-foreground text-sm">{updates.length} update{updates.length !== 1 ? "s" : ""} · sponsors see the latest on their portal</p>
         <div className="flex items-center gap-2">
           <button onClick={sendReminders} disabled={reminding} className="btn-outline-warm !py-2.5 !px-5 !text-sm disabled:opacity-60"><Cake className="w-4 h-4" /> {reminding ? "Sending…" : "Send birthday reminders"}</button>
-          <button onClick={() => setEditing({ child_id: "", title: "", body: "", photo_url: "", prayer_request: "", is_milestone: false, milestone_type: "general" })} className="btn-warm !py-2.5 !px-5 !text-sm"><Plus className="w-4 h-4" /> Add update</button>
+          <button onClick={() => setEditing({ child_id: "", title: "", body: "", photo_url: "", video_url: "", prayer_request: "", is_milestone: false, milestone_type: "general" })} className="btn-warm !py-2.5 !px-5 !text-sm"><Plus className="w-4 h-4" /> Add update</button>
         </div>
       </div>
       {loading ? (

@@ -11,6 +11,7 @@ import ChildCard from "@/components/ChildCard";
 import CampaignCard from "@/components/CampaignCard";
 import ImpactBar from "@/components/ImpactBar";
 import StoryCarousel from "@/components/StoryCarousel";
+import ImpactCounters from "@/components/ImpactCounters";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useMetaTags } from "@/hooks/useMetaTags";
@@ -175,6 +176,8 @@ export default function Home() {
           <p className="font-hand text-accent text-2xl mt-12">{formatCurrency(raised)} raised so far · thank you</p>
         </div>
       </section>
+
+      <ImpactCounters />
 
       <NewsletterSignup variant="section" />
 

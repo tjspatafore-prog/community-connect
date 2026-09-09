@@ -104,6 +104,7 @@ function TimelineEvent({ event, onPrayerClick }) {
           {data.photo_url && (
             <img src={data.photo_url} alt="" className="mt-3 rounded-xl w-full max-h-48 object-cover" />
           )}
+          {data.video_url && <VideoBlock src={data.video_url} />}
           <button
             onClick={celebrate}
             className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent text-accent-foreground text-xs font-700 hover:opacity-90 transition-opacity"
@@ -155,11 +156,34 @@ function TimelineEvent({ event, onPrayerClick }) {
         {data.photo_url && (
           <img src={data.photo_url} alt="" className="mt-3 rounded-xl w-full max-h-48 object-cover" />
         )}
+        {data.video_url && <VideoBlock src={data.video_url} />}
         {data.prayer_request && (
           <PrayerRequestCard body={data.prayer_request} onClick={onPrayerClick} />
         )}
       </div>
     </div>
+  );
+}
+
+function VideoBlock({ src }) {
+  // YouTube embed
+  const ytMatch = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+  if (ytMatch) {
+    return (
+      <div className="mt-3 rounded-xl overflow-hidden aspect-video">
+        <iframe
+          src={`https://www.youtube.com/embed/${ytMatch[1]}`}
+          title="Video update"
+          className="w-full h-full"
+          allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        />
+      </div>
+    );
+  }
+  // Direct video file
+  return (
+    <video src={src} controls playsInline className="mt-3 rounded-xl w-full max-h-48 object-cover" />
   );
 }
 

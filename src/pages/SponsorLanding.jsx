@@ -4,6 +4,7 @@ import { Heart, Shield, CheckCircle2, ArrowRight, Sparkles } from "lucide-react"
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
+import GivingTiers from "@/components/GivingTiers";
 import SponsorshipProvides from "@/components/SponsorshipProvides";
 import ChildCard from "@/components/ChildCard";
 import { useMetaTags } from "@/hooks/useMetaTags";
@@ -107,6 +108,19 @@ export default function SponsorLanding() {
               <div className="text-sm text-background/60 mt-1">{s.l}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Giving tiers */}
+      <section className="py-20 sm:py-28 bg-secondary/30">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10">
+            <p className="font-hand text-accent text-2xl mb-2">choose your sponsorship level</p>
+            <h2 className="font-heading text-4xl sm:text-5xl font-400 leading-tight text-balance">
+              Pick the impact that's <em className="text-accent not-italic font-500">right for you</em>.
+            </h2>
+          </div>
+          <GivingTiers variant="sponsor" ctaLink="/sponsor-a-child#sponsor" />
         </div>
       </section>
 
