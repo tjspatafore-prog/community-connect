@@ -15,18 +15,13 @@
       "default": "image",
       "description": "Whether this gallery item is an image or a video"
     },
-    "caption": {
-      "type": "string",
-      "description": "Caption text shown with the photo or video \u2014 supports *italic* and line breaks"
-    },
-    "caption_position": {
-      "type": "string",
-      "enum": [
-        "above",
-        "below"
-      ],
-      "default": "below",
-      "description": "Where the caption appears relative to the media"
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Category tags assigned to this gallery item (e.g. Students, Building, Food)"
     },
     "posted_date": {
       "type": "string",
@@ -43,8 +38,7 @@
     }
   },
   "required": [
-    "image_url",
-    "caption"
+    "image_url"
   ],
   "rls": {
     "read": {},
