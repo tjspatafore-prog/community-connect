@@ -4,11 +4,20 @@
   "properties": {
     "image_url": {
       "type": "string",
-      "description": "Photo URL"
+      "description": "Photo or video URL"
+    },
+    "media_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video"
+      ],
+      "default": "image",
+      "description": "Whether this gallery item is an image or a video"
     },
     "caption": {
       "type": "string",
-      "description": "Caption text shown with the photo \u2014 supports *italic* and line breaks"
+      "description": "Caption text shown with the photo or video \u2014 supports *italic* and line breaks"
     },
     "caption_position": {
       "type": "string",
@@ -17,12 +26,12 @@
         "below"
       ],
       "default": "below",
-      "description": "Where the caption appears relative to the image"
+      "description": "Where the caption appears relative to the media"
     },
     "posted_date": {
       "type": "string",
       "format": "date-time",
-      "description": "When the photo was added"
+      "description": "When the photo or video was added"
     },
     "active": {
       "type": "boolean",

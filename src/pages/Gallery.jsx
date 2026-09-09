@@ -85,7 +85,13 @@ export default function Gallery() {
                     </figcaption>
                   )}
                   <div className="aspect-[4/3] overflow-hidden bg-secondary">
-                    {img.image_url ? <Image src={img.image_url} alt={img.caption} fittingType="fill" className="w-full h-full object-cover" /> : null}
+                    {img.image_url ? (
+                      img.media_type === "video" ? (
+                        <video src={img.image_url} className="w-full h-full object-cover" controls muted playsInline />
+                      ) : (
+                        <Image src={img.image_url} alt={img.caption} fittingType="fill" className="w-full h-full object-cover" />
+                      )
+                    ) : null}
                   </div>
                   {img.caption_position !== "above" && img.caption && (
                     <figcaption className="px-5 py-4 text-foreground/80 text-sm leading-relaxed">

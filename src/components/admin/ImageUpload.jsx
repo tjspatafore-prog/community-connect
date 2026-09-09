@@ -6,7 +6,7 @@ import { base44 } from "@/api/base44Client";
  * Image field with an upload button + optional manual URL entry.
  * Props: value (string URL), onChange (fn), label (string)
  */
-export default function ImageUpload({ value, onChange, label = "Image URL" }) {
+export default function ImageUpload({ value, onChange, label = "Image URL", acceptMedia = false }) {
   const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [showUrl, setShowUrl] = useState(false);
@@ -25,6 +25,8 @@ export default function ImageUpload({ value, onChange, label = "Image URL" }) {
     // reset so the same file can be re-selected
     if (fileRef.current) fileRef.current.value = "";
   };
+
+  const isVideo = acceptMedia && value && /\.(mp4|mov|webm|avi|mkv|m4v)$/i.test(value);
 
   return (
     <div>
@@ -56,12 +58,16 @@ export default function ImageUpload({ value, onChange, label = "Image URL" }) {
           {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
           {uploading ? "Uploading…" : "Upload"}
         </button>
-        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
+        <input ref={fileRef} type="file" accept={acceptMedia ? "image/*,video/*" : "image/*"} className="hidden" onChange={handleFile} />
       </div>
 
       {value && (
         <div className="mt-2 rounded-xl overflow-hidden w-24 h-24 bg-secondary border border-border">
-          <img src={value} alt="Preview" className="w-full h-full object-cover" />
+          {isVideo ? (
+            <video src={value} className="w-full h-full object-cover" muted playsInline />
+          ) : (
+            <img src={value} alt="Preview" className="w-full h-full object-cover" />
+          )}
         </div>
       )}
     </div>
