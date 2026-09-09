@@ -6,7 +6,7 @@ import { base44 } from "@/api/base44Client";
  * Image field with an upload button + optional manual URL entry.
  * Props: value (string URL), onChange (fn), label (string)
  */
-export default function ImageUpload({ value, onChange, label = "Image URL", acceptMedia = false }) {
+export default function ImageUpload({ value, onChange, label = "Image URL", acceptMedia = false, hideLabel = false }) {
   const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [showUrl, setShowUrl] = useState(false);
@@ -30,16 +30,18 @@ export default function ImageUpload({ value, onChange, label = "Image URL", acce
 
   return (
     <div>
-      <div className="flex items-center gap-2 mb-1.5">
-        <span className="text-xs font-600 text-muted-foreground uppercase tracking-wider">{label}</span>
-        <button
-          type="button"
-          onClick={() => setShowUrl((v) => !v)}
-          className="text-xs text-accent hover:underline inline-flex items-center gap-1"
-        >
-          <Link2 className="w-3 h-3" /> {showUrl ? "Hide URL" : "Paste URL instead"}
-        </button>
-      </div>
+      {!hideLabel && (
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="text-xs font-600 text-muted-foreground uppercase tracking-wider">{label}</span>
+          <button
+            type="button"
+            onClick={() => setShowUrl((v) => !v)}
+            className="text-xs text-accent hover:underline inline-flex items-center gap-1"
+          >
+            <Link2 className="w-3 h-3" /> {showUrl ? "Hide URL" : "Paste URL instead"}
+          </button>
+        </div>
+      )}
 
       <div className="flex gap-2">
         <input

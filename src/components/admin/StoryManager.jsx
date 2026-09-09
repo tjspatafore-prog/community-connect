@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Loader2, Check } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const EMPTY = { name: "", photo_url: "", quote: "", category: "", full_story: "", active: true, sort_order: 0 };
 
@@ -55,7 +56,7 @@ export default function StoryManager() {
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Name"><input className="adm-in" value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} required /></Field>
           <Field label="Category (optional)"><input className="adm-in" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></Field>
-          <Field label="Photo URL" full><input className="adm-in" value={editing.photo_url} onChange={(e) => setEditing({ ...editing, photo_url: e.target.value })} required /></Field>
+          <Field label="Photo URL" full><ImageUpload value={editing.photo_url} onChange={(url) => setEditing({ ...editing, photo_url: url })} hideLabel /></Field>
           <Field label="Quote (2-3 sentences)" full><textarea className="adm-in" rows={2} value={editing.quote} onChange={(e) => setEditing({ ...editing, quote: e.target.value })} required /></Field>
           <Field label="Full story (optional)" full><textarea className="adm-in" rows={4} value={editing.full_story} onChange={(e) => setEditing({ ...editing, full_story: e.target.value })} /></Field>
           <Field label="Sort order"><input type="number" className="adm-in" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: e.target.value })} /></Field>

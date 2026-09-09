@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Trash2, X, Loader2, Check, Baby, Star, Cake } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 export default function ChildUpdateManager() {
   const [children, setChildren] = useState([]);
@@ -79,7 +80,7 @@ export default function ChildUpdateManager() {
           </Field>
           <Field label="Title (optional)" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
           <Field label="Update message" full><textarea className="adm-in" rows={3} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} required /></Field>
-          <Field label="Photo URL (optional)" full><input className="adm-in" value={editing.photo_url} onChange={(e) => setEditing({ ...editing, photo_url: e.target.value })} /></Field>
+          <Field label="Photo URL (optional)" full><ImageUpload value={editing.photo_url} onChange={(url) => setEditing({ ...editing, photo_url: url })} hideLabel /></Field>
           <Field label="Prayer request (optional)" full><textarea className="adm-in" rows={2} value={editing.prayer_request || ""} onChange={(e) => setEditing({ ...editing, prayer_request: e.target.value })} placeholder="A specific prayer need to share with the sponsor" /></Field>
           <Field label="Milestone">
             <select className="adm-in" value={editing.is_milestone ? "yes" : "no"} onChange={(e) => setEditing({ ...editing, is_milestone: e.target.value === "yes", milestone_type: e.target.value === "yes" ? (editing.milestone_type || "general") : "general" })}>

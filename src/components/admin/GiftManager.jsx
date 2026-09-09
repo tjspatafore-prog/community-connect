@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Loader2, Check } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 import { formatCurrency } from "@/lib/impact";
 
 const EMPTY = { title: "", description: "", image_url: "", price: 10, category: "Education", badge: "none", active: true, sort_order: 0 };
@@ -61,7 +62,7 @@ export default function GiftManager() {
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Title" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></Field>
           <Field label="Description" full><textarea className="adm-in" rows={2} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} required /></Field>
-          <Field label="Image URL" full><input className="adm-in" value={editing.image_url} onChange={(e) => setEditing({ ...editing, image_url: e.target.value })} required /></Field>
+          <Field label="Image URL" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} hideLabel /></Field>
           <Field label="Price ($)"><input type="number" step="1" min="1" className="adm-in" value={editing.price} onChange={(e) => setEditing({ ...editing, price: e.target.value })} required /></Field>
           <Field label="Category"><select className="adm-in" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></Field>
           <Field label="Badge"><select className="adm-in" value={editing.badge} onChange={(e) => setEditing({ ...editing, badge: e.target.value })}>{BADGES.map((b) => <option key={b} value={b}>{b === "none" ? "None" : b === "most_needed" ? "Most Needed" : "Popular"}</option>)}</select></Field>

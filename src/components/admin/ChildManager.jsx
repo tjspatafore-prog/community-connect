@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Loader2, Check, Star } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import ImageUpload from "@/components/admin/ImageUpload";
 import { formatCurrency } from "@/lib/impact";
 
 const EMPTY = {
@@ -70,7 +71,7 @@ export default function ChildManager() {
           <Field label="Gender"><select className="adm-in" value={editing.gender} onChange={(e) => setEditing({ ...editing, gender: e.target.value })}><option>Female</option><option>Male</option></select></Field>
           <Field label="Location"><input className="adm-in" value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} placeholder="Community / region" /></Field>
           <Field label="Birthday (month/day used for reminders)"><input type="date" className="adm-in" value={editing.birthday || ""} onChange={(e) => setEditing({ ...editing, birthday: e.target.value })} /></Field>
-          <Field label="Photo URL" full><input className="adm-in" value={editing.photo_url} onChange={(e) => setEditing({ ...editing, photo_url: e.target.value })} required placeholder="https://…" /></Field>
+          <Field label="Photo URL" full><ImageUpload value={editing.photo_url} onChange={(url) => setEditing({ ...editing, photo_url: url })} hideLabel /></Field>
           <Field label="Dream (aspires to become)" full><input className="adm-in" value={editing.dream} onChange={(e) => setEditing({ ...editing, dream: e.target.value })} placeholder="e.g. a doctor" /></Field>
           <Field label="Bio (first-person message from the child)" full><textarea className="adm-in" rows={2} value={editing.bio} onChange={(e) => setEditing({ ...editing, bio: e.target.value })} required placeholder="My name is… I love…" /></Field>
           <Field label="Story (longer narrative)" full><textarea className="adm-in" rows={4} value={editing.story} onChange={(e) => setEditing({ ...editing, story: e.target.value })} placeholder="Longer story about the child's life and needs" /></Field>

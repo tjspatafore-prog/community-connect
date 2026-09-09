@@ -66,13 +66,13 @@ export default function BlogManager() {
           <Field label="Title" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></Field>
           <Field label="Author"><input className="adm-in" value={editing.author} onChange={(e) => setEditing({ ...editing, author: e.target.value })} /></Field>
           <Field label="Category (optional)"><input className="adm-in" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></Field>
-          <Field label="Cover image (shown in the blog list)" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} /></Field>
+          <Field label="Cover image (shown in the blog list)" full><ImageUpload value={editing.image_url} onChange={(url) => setEditing({ ...editing, image_url: url })} hideLabel /></Field>
           <Field label="Gallery images (optional — shows as a carousel on the post)" full>
             <div className="space-y-3">
               {(editing.gallery_images || []).map((img, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <div className="flex-1">
-                    <ImageUpload value={img} onChange={(url) => { const next = [...(editing.gallery_images || [])]; next[i] = url; setEditing({ ...editing, gallery_images: next }); }} />
+                    <ImageUpload value={img} onChange={(url) => { const next = [...(editing.gallery_images || [])]; next[i] = url; setEditing({ ...editing, gallery_images: next }); }} hideLabel />
                   </div>
                   <button type="button" onClick={() => setEditing({ ...editing, gallery_images: (editing.gallery_images || []).filter((_, j) => j !== i) })} className="mt-7 p-2 rounded-lg hover:bg-destructive/10 text-destructive"><X className="w-4 h-4" /></button>
                 </div>

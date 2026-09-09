@@ -3,6 +3,7 @@ import { Loader2, RotateCcw, Check, Image as ImageIcon, Link2, Type, AlignLeft, 
 import { base44 } from "@/api/base44Client";
 import { CONTENT_PAGES, defaultMap } from "@/lib/contentRegistry";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 export default function ContentEditor() {
   const { refresh } = useSiteContent();
@@ -197,7 +198,9 @@ function Field({ block, value, overridden, dirty, onChange, onReset }) {
         </div>
       </div>
 
-      {block.type === "longtext" ? (
+      {block.type === "image" ? (
+        <ImageUpload value={value} onChange={onChange} hideLabel />
+      ) : block.type === "longtext" ? (
         <textarea
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -213,11 +216,6 @@ function Field({ block, value, overridden, dirty, onChange, onReset }) {
         />
       )}
 
-      {block.type === "image" && value && (
-        <div className="mt-2 w-20 h-20 rounded-xl overflow-hidden border border-border bg-secondary">
-          <img src={value} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.opacity = 0.2; }} />
-        </div>
-      )}
       {dirty && <p className="text-[11px] text-accent mt-1">Edited — click Save Changes to publish</p>}
     </div>
   );
