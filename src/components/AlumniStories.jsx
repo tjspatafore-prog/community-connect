@@ -10,7 +10,7 @@ export default function AlumniStories() {
   useEffect(() => {
     (async () => {
       try {
-        const all = await base44.entities.Story.list("sort_order", 50);
+        const all = await base44.entities.Story.list("-created_date", 50);
         setStories(all.filter((s) => s.active !== false && s.is_alumni));
       } catch (e) {}
       setLoading(false);

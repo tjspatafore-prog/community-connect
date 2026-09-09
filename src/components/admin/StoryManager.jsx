@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import ImageUpload from "@/components/admin/ImageUpload";
 
-const EMPTY = { name: "", photo_url: "", quote: "", category: "", full_story: "", active: true, sort_order: 0 };
+const EMPTY = { name: "", photo_url: "", quote: "", category: "", full_story: "", is_alumni: false, graduation_year: "", active: true, sort_order: 0 };
 
 export default function StoryManager() {
   const [stories, setStories] = useState([]);
@@ -59,7 +59,17 @@ export default function StoryManager() {
           <Field label="Photo URL" full><ImageUpload value={editing.photo_url} onChange={(url) => setEditing({ ...editing, photo_url: url })} hideLabel /></Field>
           <Field label="Quote (2-3 sentences)" full><textarea className="adm-in" rows={2} value={editing.quote} onChange={(e) => setEditing({ ...editing, quote: e.target.value })} required /></Field>
           <Field label="Full story (optional)" full><textarea className="adm-in" rows={4} value={editing.full_story} onChange={(e) => setEditing({ ...editing, full_story: e.target.value })} /></Field>
+          <Field label="Graduation year (optional)"><input type="number" className="adm-in" value={editing.graduation_year || ""} onChange={(e) => setEditing({ ...editing, graduation_year: e.target.value ? Number(e.target.value) : null })} placeholder="e.g. 2024" /></Field>
           <Field label="Sort order"><input type="number" className="adm-in" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: e.target.value })} /></Field>
+          <label className={`flex items-center gap-2.5 sm:col-span-2 cursor-pointer`}>
+            <input
+              type="checkbox"
+              checked={!!editing.is_alumni}
+              onChange={(e) => setEditing({ ...editing, is_alumni: e.target.checked })}
+              className="w-4 h-4 rounded accent-accent"
+            />
+            <span className="text-sm font-600 text-foreground">Show in Alumni Stories section (graduate success story)</span>
+          </label>
         </div>
         <button type="submit" disabled={saving} className="btn-warm mt-6 disabled:opacity-60">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save story
@@ -92,7 +102,10 @@ export default function StoryManager() {
                 <p className="font-600 text-sm leading-tight mb-1">{s.name}</p>
                 <p className="text-muted-foreground text-xs line-clamp-3 italic mb-3">"{s.quote}"</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-600 text-muted-foreground">{s.category || "—"}{s.active === false ? " · hidden" : ""}</span>
+                  <span className="text-xs font-600 text-muted-foreground">
+                    {s.is_alumni && <span className="text-olive">Alumni{s.graduation_year ? ` ${s.graduation_year}` : ""} · </span>}
+                    {s.category || "—"}{s.active === false ? " · hidden" : ""}
+                  </span>
                   <div className="flex gap-1">
                     <button onClick={() => setEditing({ ...s })} className="p-2 rounded-lg hover:bg-secondary"><Pencil className="w-3.5 h-3.5" /></button>
                     <button onClick={() => remove(s)} className="p-2 rounded-lg hover:bg-destructive/10 text-destructive"><Trash2 className="w-3.5 h-3.5" /></button>

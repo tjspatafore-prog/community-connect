@@ -22,6 +22,15 @@
       "type": "string",
       "description": "Longer story text shown on the card detail"
     },
+    "is_alumni": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is a graduate / alumni success story shown in the Alumni Stories section"
+    },
+    "graduation_year": {
+      "type": "number",
+      "description": "Year the alumni graduated from DEGCA"
+    },
     "active": {
       "type": "boolean",
       "default": true
