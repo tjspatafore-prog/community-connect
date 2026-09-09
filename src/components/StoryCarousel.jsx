@@ -21,8 +21,13 @@ export default function StoryCarousel() {
 
   useEffect(() => {
     if (!trackRef.current || stories.length === 0) return;
-    const card = trackRef.current.children[active];
-    if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const container = trackRef.current;
+    const card = container.children[active];
+    if (card) {
+      // Only scroll horizontally within the carousel — never scroll the page
+      const target = card.offsetLeft + card.offsetWidth / 2 - container.offsetWidth / 2;
+      container.scrollTo({ left: target, behavior: "smooth" });
+    }
   }, [active, stories.length]);
 
   if (loading || stories.length === 0) return null;
