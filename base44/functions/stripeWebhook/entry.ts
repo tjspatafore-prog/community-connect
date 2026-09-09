@@ -1,5 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { secrets } from "base44:runtime";
+import { sendDonationConfirmationEmail } from "../../shared/donationEmail.ts";
 
 // Manual Stripe webhook signature verification (no external dep).
 async function verifyStripeSignature(rawBody: string, sigHeader: string | null, secret: string) {
@@ -110,13 +111,7 @@ export default async function(req: Request): Promise<Response> {
               started_date: new Date().toISOString(),
               stripe_subscription_id: session.subscription || "",
             });
-            let origin = "https://degca.base44.app";
-            try { origin = new URL(session.success_url || "").origin; } catch {}
-            await base44.asServiceRole.integrations.Core.SendEmail({
-              to: sponsorEmail,
-              subject: "You're sponsoring a child at DEGCA — set up your sponsor portal",
-              body: `Hi ${md.donor_name || "friend"},\n\nThank you for sponsoring a child at DEGCA! Your monthly gift is changing a life.\n\nCreate your sponsor portal account to see updates and write letters to your child:\n${origin}/register\n\nWith gratitude,\nThe DEGCA Team`,
-            });
+            // Confirmation email with portal instructions is sent below for all donation types
           }
         } catch (e) {
           console.error("Sponsorship/invite failed:", e);
@@ -136,6 +131,14 @@ export default async function(req: Request): Promise<Response> {
         } catch (e) {
           console.error("Honor card email failed:", e);
         }
+      }
+
+      // Send personalized confirmation email for ALL donations
+      // (Claude-generated body + editable header/footer from Content Editor)
+      try {
+        await sendDonationConfirmationEmail(base44, secrets, { md, amount, isMonthly, session });
+      } catch (e) {
+        console.error("Confirmation email failed:", e);
       }
     }
 

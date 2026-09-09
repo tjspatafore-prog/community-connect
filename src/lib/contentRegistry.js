@@ -253,6 +253,25 @@ export const CONTENT_PAGES = [
       ]},
     ],
   },
+  {
+    page: "Emails", label: "Email Confirmations", groups: [
+      { group: "Email Header", blocks: [
+        { key: "email.header.text", label: "Header text (top of every donation email)", type: "longtext", default: "Thank you for your generosity to the David E. Gregory Christian Academy. Your gift is helping children in Ghana discover and maximize their God-given potential." },
+      ]},
+      { group: "Email Footer", blocks: [
+        { key: "email.footer.text", label: "Footer text (bottom of every donation email)", type: "longtext", default: "With gratitude,\nThe DEGCA Team\n\nDavid E. Gregory Christian Academy\nAgona Nsaba, Ghana\nhello@degca.org" },
+      ]},
+      { group: "Sponsor Portal Instructions", blocks: [
+        { key: "email.sponsor.portal_text", label: "Portal registration instructions (sponsorship emails only)", type: "longtext", default: "As a sponsor, you can stay connected with your child through our Sponsor Portal — view updates, write letters, and track their progress. Create your free account using the email you donated with:" },
+      ]},
+      { group: "Email Subject Lines", blocks: [
+        { key: "email.subject.sponsorship", label: "Sponsorship email subject", type: "text", default: "You're sponsoring a child at DEGCA — thank you!" },
+        { key: "email.subject.donation", label: "One-time donation email subject", type: "text", default: "Thank you for your gift to DEGCA" },
+        { key: "email.subject.campaign", label: "Campaign gift email subject", type: "text", default: "Thank you for supporting our campaign!" },
+        { key: "email.subject.gift", label: "Gift catalog email subject", type: "text", default: "Thank you for your gift from the DEGCA catalog!" },
+      ]},
+    ],
+  },
 ];
 
 // Flat map of key -> default value for fast lookup.
