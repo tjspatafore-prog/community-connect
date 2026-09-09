@@ -20,6 +20,8 @@ export default function Navbar() {
     { label: getContent("brand.nav_campaigns"), to: "/campaigns" },
     { label: getContent("brand.nav_blog"), to: "/blog" },
     { label: getContent("brand.nav_gallery"), to: "/gallery" },
+    { label: "Prayer Wall", to: "/prayer-wall" },
+    { label: "Volunteer", to: "/volunteer" },
     { label: getContent("brand.nav_about"), to: "/about" },
     { label: getContent("brand.nav_portal"), to: "/portal" },
   ];

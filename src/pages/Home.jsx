@@ -11,6 +11,7 @@ import ChildCard from "@/components/ChildCard";
 import CampaignCard from "@/components/CampaignCard";
 import ImpactBar from "@/components/ImpactBar";
 import StoryCarousel from "@/components/StoryCarousel";
+import AlumniStories from "@/components/AlumniStories";
 import ImpactCounters from "@/components/ImpactCounters";
 import { formatCurrency } from "@/lib/impact";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -123,6 +124,8 @@ export default function Home() {
       <SupportDifference />
 
       <StoryCarousel />
+
+      <AlumniStories />
 
       {/* Fundraising preview */}
       <section className="py-24 sm:py-32 bg-secondary/30">

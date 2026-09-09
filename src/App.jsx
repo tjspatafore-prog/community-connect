@@ -21,6 +21,8 @@ import About from '@/pages/About';
 import Blog from '@/pages/Blog';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import Gallery from '@/pages/Gallery';
+import PrayerWall from '@/pages/PrayerWall';
+import Volunteer from '@/pages/Volunteer';
 import SponsorLanding from '@/pages/SponsorLanding';
 import GiveLanding from '@/pages/GiveLanding';
 import Portal from '@/pages/Portal';
@@ -79,6 +81,8 @@ const AuthenticatedApp = () => {
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:id" element={<BlogPostDetail />} />
       <Route path="/gallery" element={<Gallery />} />
+      <Route path="/prayer-wall" element={<PrayerWall />} />
+      <Route path="/volunteer" element={<Volunteer />} />
       <Route path="/sponsor-a-child" element={<SponsorLanding />} />
       <Route path="/give" element={<GiveLanding />} />
 
