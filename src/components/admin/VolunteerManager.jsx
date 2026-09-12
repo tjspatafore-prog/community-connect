@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, X, Loader2, Check, Users, Mail } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Loader2, Check, Users, Mail, GripVertical } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
-const EMPTY = { title: "", description: "", location: "", date: "", active: true, sort_order: 0 };
+const EMPTY = { title: "", description: "", short_summary: "", theme: "Serve in Ghana", sub_items: [], location: "", date: "", active: true, sort_order: 0 };
+
+const THEMES = ["Serve in Ghana", "Serve from Anywhere", "Prayer & Advocacy"];
 
 export default function VolunteerManager() {
   const [opportunities, setOpportunities] = useState([]);
@@ -16,8 +18,8 @@ export default function VolunteerManager() {
     setLoading(true);
     try {
       const [ops, allSignups] = await Promise.all([
-        base44.entities.VolunteerOpportunity.list("sort_order", 100),
-        base44.entities.VolunteerSignup.list("-signed_up_date", 200),
+        base44.entities.VolunteerOpportunity.list("sort_order", 200),
+        base44.entities.VolunteerSignup.list("-signed_up_date", 300),
       ]);
       setOpportunities(ops);
       setSignups(allSignups);
@@ -31,8 +33,13 @@ export default function VolunteerManager() {
     e.preventDefault();
     setSaving(true);
     try {
-      const data = { ...editing, sort_order: Number(editing.sort_order) || 0 };
+      const data = {
+        ...editing,
+        sub_items: (editing.sub_items || []).filter(Boolean),
+        sort_order: Number(editing.sort_order) || 0,
+      };
       if (!data.date) delete data.date;
+      if (!data.short_summary) data.short_summary = "";
       if (editing.id) {
         await base44.entities.VolunteerOpportunity.update(editing.id, data);
       } else {
@@ -62,10 +69,20 @@ export default function VolunteerManager() {
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Title" full><input className="adm-in" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></Field>
+          <Field label="Short summary (shown on card)" full><input className="adm-in" value={editing.short_summary || ""} onChange={(e) => setEditing({ ...editing, short_summary: e.target.value })} placeholder="One-line summary under the title" /></Field>
           <Field label="Description" full><textarea className="adm-in" rows={3} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} required /></Field>
-          <Field label="Location (optional)"><input className="adm-in" value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} /></Field>
-          <Field label="Date (optional)"><input type="date" className="adm-in" value={editing.date || ""} onChange={(e) => setEditing({ ...editing, date: e.target.value })} /></Field>
+          <Field label="Theme">
+            <select className="adm-in" value={editing.theme || "Serve in Ghana"} onChange={(e) => setEditing({ ...editing, theme: e.target.value })}>
+              {THEMES.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </Field>
           <Field label="Sort order"><input type="number" className="adm-in" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: e.target.value })} /></Field>
+          <Field label="Location (optional)"><input className="adm-in" value={editing.location || ""} onChange={(e) => setEditing({ ...editing, location: e.target.value })} /></Field>
+          <Field label="Date (optional)"><input type="date" className="adm-in" value={editing.date || ""} onChange={(e) => setEditing({ ...editing, date: e.target.value })} /></Field>
+
+          <Field label="Sub-items (checkboxes on card)" full>
+            <SubItemsEditor items={editing.sub_items || []} onChange={(items) => setEditing({ ...editing, sub_items: items })} />
+          </Field>
         </div>
         <button type="submit" disabled={saving} className="btn-warm mt-6 disabled:opacity-60">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save opportunity
@@ -90,30 +107,44 @@ export default function VolunteerManager() {
           <p className="text-muted-foreground text-sm">Add a volunteer opportunity for visitors to sign up.</p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {opportunities.map((o) => {
-            const count = signupCount(o.id);
+        <div className="space-y-5">
+          {THEMES.map((theme) => {
+            const ops = opportunities.filter((o) => (o.theme || "Serve in Ghana") === theme);
+            if (ops.length === 0) return null;
             return (
-              <div key={o.id} className="rounded-2xl bg-card border border-border p-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <p className="font-600 text-sm">{o.title}</p>
-                      {o.active === false && <span className="text-xs text-muted-foreground">· hidden</span>}
-                    </div>
-                    <p className="text-muted-foreground text-xs line-clamp-2 mb-2">{o.description}</p>
-                    <div className="flex items-center gap-3 text-xs">
-                      {o.location && <span className="text-muted-foreground">{o.location}</span>}
-                      {o.date && <span className="text-muted-foreground">{new Date(o.date).toLocaleDateString()}</span>}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button onClick={() => setViewSignupsFor(o)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary text-xs font-600 hover:bg-secondary/70">
-                      <Users className="w-3.5 h-3.5" /> {count} signup{count !== 1 ? "s" : ""}
-                    </button>
-                    <button onClick={() => setEditing({ ...o })} className="p-2 rounded-lg hover:bg-secondary"><Pencil className="w-3.5 h-3.5" /></button>
-                    <button onClick={() => remove(o)} className="p-2 rounded-lg hover:bg-destructive/10 text-destructive"><Trash2 className="w-3.5 h-3.5" /></button>
-                  </div>
+              <div key={theme}>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground font-700 mb-2">{theme}</p>
+                <div className="space-y-3">
+                  {ops.map((o) => {
+                    const count = signupCount(o.id);
+                    return (
+                      <div key={o.id} className="rounded-2xl bg-card border border-border p-4">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <p className="font-600 text-sm">{o.title}</p>
+                              {(o.sub_items || []).length > 0 && (
+                                <span className="text-xs text-muted-foreground bg-secondary/60 px-2 py-0.5 rounded-full">{o.sub_items.length} sub-items</span>
+                              )}
+                              {o.active === false && <span className="text-xs text-muted-foreground">· hidden</span>}
+                            </div>
+                            <p className="text-muted-foreground text-xs line-clamp-2 mb-2">{o.short_summary || o.description}</p>
+                            <div className="flex items-center gap-3 text-xs">
+                              {o.location && <span className="text-muted-foreground">{o.location}</span>}
+                              {o.date && <span className="text-muted-foreground">{new Date(o.date).toLocaleDateString()}</span>}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button onClick={() => setViewSignupsFor(o)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary text-xs font-600 hover:bg-secondary/70">
+                              <Users className="w-3.5 h-3.5" /> {count} signup{count !== 1 ? "s" : ""}
+                            </button>
+                            <button onClick={() => setEditing({ ...o, sub_items: o.sub_items || [] })} className="p-2 rounded-lg hover:bg-secondary"><Pencil className="w-3.5 h-3.5" /></button>
+                            <button onClick={() => remove(o)} className="p-2 rounded-lg hover:bg-destructive/10 text-destructive"><Trash2 className="w-3.5 h-3.5" /></button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -140,6 +171,13 @@ export default function VolunteerManager() {
                   <div key={s.id} className="rounded-xl bg-secondary/50 p-4">
                     <p className="font-600 text-sm">{s.name}</p>
                     <a href={`mailto:${s.email}`} className="text-xs text-accent flex items-center gap-1 mt-0.5"><Mail className="w-3 h-3" /> {s.email}</a>
+                    {(s.selected_items || []).length > 0 && (
+                      <div className="flex flex-wrap gap-1 mt-2.5">
+                        {s.selected_items.map((it) => (
+                          <span key={it} className="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/12 text-accent text-[11px] font-600">{it}</span>
+                        ))}
+                      </div>
+                    )}
                     {s.interest_note && <p className="text-xs text-muted-foreground mt-2 italic">"{s.interest_note}"</p>}
                     <p className="text-[10px] text-muted-foreground mt-1.5">{new Date(s.signed_up_date).toLocaleDateString()}</p>
                   </div>
@@ -149,6 +187,51 @@ export default function VolunteerManager() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function SubItemsEditor({ items, onChange }) {
+  const [draft, setDraft] = useState("");
+  const add = () => {
+    const v = draft.trim();
+    if (!v) return;
+    onChange([...items, v]);
+    setDraft("");
+  };
+  const move = (i, dir) => {
+    const j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <div>
+      <div className="flex gap-2 mb-3">
+        <input
+          className="adm-in"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
+          placeholder="Add a sub-item (e.g. Mathematics and Science)"
+        />
+        <button type="button" onClick={add} className="btn-outline-warm !py-2.5 !px-4 !text-sm shrink-0"><Plus className="w-4 h-4" /></button>
+      </div>
+      {items.length > 0 && (
+        <div className="space-y-1.5">
+          {items.map((it, i) => (
+            <div key={i} className="flex items-center gap-2 rounded-xl bg-secondary/50 px-3 py-2">
+              <span className="text-xs text-muted-foreground w-6">{i + 1}.</span>
+              <span className="flex-1 text-sm">{it}</span>
+              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="p-1 rounded hover:bg-secondary disabled:opacity-30"><GripVertical className="w-3.5 h-3.5 rotate-180" /></button>
+              <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="p-1 rounded hover:bg-secondary disabled:opacity-30"><GripVertical className="w-3.5 h-3.5" /></button>
+              <button type="button" onClick={() => onChange(items.filter((_, x) => x !== i))} className="p-1 rounded hover:bg-destructive/10 text-destructive"><X className="w-3.5 h-3.5" /></button>
+            </div>
+          ))}
+        </div>
+      )}
+      {items.length === 0 && <p className="text-xs text-muted-foreground italic">No sub-items yet — visitors will see a simple Sign Up with no checkboxes.</p>}
     </div>
   );
 }

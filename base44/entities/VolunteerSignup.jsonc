@@ -18,6 +18,14 @@
       "type": "string",
       "description": "Snapshot of the opportunity title at sign-up time"
     },
+    "selected_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Specific sub-skills the volunteer checked on the card"
+    },
     "interest_note": {
       "type": "string",
       "description": "Optional note from the volunteer"

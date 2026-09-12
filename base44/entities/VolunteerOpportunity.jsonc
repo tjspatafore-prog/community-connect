@@ -10,6 +10,28 @@
       "type": "string",
       "description": "What the opportunity involves"
     },
+    "short_summary": {
+      "type": "string",
+      "description": "One-line summary shown on the card under the title"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "Serve in Ghana",
+        "Serve from Anywhere",
+        "Prayer & Advocacy"
+      ],
+      "default": "Serve in Ghana",
+      "description": "Which themed section this opportunity appears under on the Volunteer page"
+    },
+    "sub_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Specific sub-skills a volunteer can select via checkboxes on the card"
+    },
     "location": {
       "type": "string",
       "description": "Where the opportunity takes place"
