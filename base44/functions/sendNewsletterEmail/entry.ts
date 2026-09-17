@@ -30,13 +30,24 @@ export default async function(req) {
 
     let sentCount = 0;
     const failedEmails = [];
+    const safeTitle = (newsletter.title || 'DEGCA Newsletter').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const safeUrl = (newsletter.file_url || '').replace(/"/g, '&quot;');
+    const htmlBody = `<div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #3a2a1a;">
+  <p>Dear Friend,</p>
+  <p>Here is the latest <strong>${safeTitle}</strong> from DEGCA — the David E. Gregory Christian Academy.</p>
+  <p style="margin: 24px 0;">
+    <a href="${safeUrl}" target="_blank" rel="noopener" style="display: inline-block; background: #E67E22; color: #ffffff; padding: 14px 28px; border-radius: 9999px; text-decoration: none; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;">Read the Newsletter</a>
+  </p>
+  <p style="font-size: 13px; color: #7a6a5a;">If the button above doesn't work, copy and paste this link into your browser:<br/><a href="${safeUrl}" style="color: #E67E22; word-break: break-all;">${safeUrl}</a></p>
+  <p>Thank you for being part of the DEGCA family!</p>
+  <p style="margin-top: 32px; font-size: 13px; color: #7a6a5a;">David E. Gregory Christian Academy · Ghana</p>
+</div>`;
     for (const email of emails) {
       try {
         await base44.asServiceRole.integrations.Core.SendEmail({
           to: email,
           subject: newsletter.title,
-          html: `<p>Dear Friend,</p><p>Here is the latest DEGCA Kingdom Generation Newsletter — please find it attached as a PDF.</p><p>Thank you for being part of the DEGCA family!</p>`,
-          attachments: [{ filename: `${newsletter.title}.pdf`, file_url: newsletter.file_url }],
+          html: htmlBody,
         });
         sentCount++;
       } catch (err) {
