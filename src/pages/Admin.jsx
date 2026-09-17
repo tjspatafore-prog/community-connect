@@ -15,10 +15,12 @@ import PrayerManager from "@/components/admin/PrayerManager";
 import VolunteerManager from "@/components/admin/VolunteerManager";
 import UpdateRequestManager from "@/components/admin/UpdateRequestManager";
 import ContentEditor from "@/components/admin/ContentEditor";
-import { FileText, Heart, Users, Bell } from "lucide-react";
+import NewsletterManager from "@/components/admin/NewsletterManager";
+import { FileText, Heart, Users, Bell, Mail as MailIcon } from "lucide-react";
 
 const TABS = [
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
+  { k: "newsletter", label: "Newsletter", icon: MailIcon, comp: NewsletterManager },
   { k: "children", label: "Children", icon: Baby, comp: ChildManager },
   { k: "gifts", label: "Gift Catalog", icon: Gift, comp: GiftManager },
   { k: "stories", label: "Stories", icon: Sparkles, comp: StoryManager },

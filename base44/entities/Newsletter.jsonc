@@ -1,0 +1,60 @@
+{
+  "name": "Newsletter",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Newsletter title, e.g. 'September 2026 Newsletter'"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded newsletter PDF"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "failed"
+      ],
+      "default": "pending",
+      "description": "Send status"
+    },
+    "sent_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the newsletter was emailed to subscribers"
+    },
+    "recipient_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many subscribers received this issue"
+    }
+  },
+  "required": [
+    "title",
+    "file_url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Auto Send Newsletter",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "auto_send_newsletter",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_newsletter": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "sendNewsletterEmail",
+            "args": {
+              "newsletter_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Send newsletter to subscribers",
+            "description": "Emails the PDF to all newsletter leads"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Newsletter"
+    }
+  },
+  "description": "When a new newsletter PDF is added, automatically emails it to every newsletter subscriber, exactly once per issue."
+}
