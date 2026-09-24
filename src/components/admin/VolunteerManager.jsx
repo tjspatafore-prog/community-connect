@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, X, Loader2, Check, Users, Mail, GripVertical } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Loader2, Check, Users, Mail, GripVertical, Send, Reply } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 const EMPTY = { title: "", description: "", short_summary: "", theme: "Serve in Ghana", sub_items: [], location: "", date: "", active: true, sort_order: 0 };
@@ -13,6 +13,10 @@ export default function VolunteerManager() {
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
   const [viewSignupsFor, setViewSignupsFor] = useState(null);
+  const [replyTo, setReplyTo] = useState(null);
+  const [replySubject, setReplySubject] = useState("");
+  const [replyMessage, setReplyMessage] = useState("");
+  const [sendingReply, setSendingReply] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -59,6 +63,32 @@ export default function VolunteerManager() {
   };
 
   const signupCount = (oppId) => signups.filter((s) => s.opportunity_id === oppId).length;
+
+  const startReply = (s) => {
+    setReplyTo(s);
+    setReplySubject("RE: Volunteering with DEGCA — " + (s.opportunity_title || ""));
+    setReplyMessage("");
+  };
+
+  const sendReply = async (e) => {
+    e.preventDefault();
+    if (!replySubject.trim() || !replyMessage.trim()) return;
+    setSendingReply(true);
+    try {
+      const res = await base44.functions.invoke("replyToVolunteer", {
+        signup_id: replyTo.id,
+        subject: replySubject.trim(),
+        message: replyMessage.trim(),
+      });
+      if (res?.data?.error) throw new Error(res.data.error);
+      const updated = signups.map((s) => s.id === replyTo.id ? { ...s, responded_date: new Date().toISOString() } : s);
+      setSignups(updated);
+      setReplyTo(null);
+    } catch (err) {
+      alert("Could not send reply: " + (err.message || "error"));
+    }
+    setSendingReply(false);
+  };
 
   if (editing) {
     return (
@@ -152,6 +182,30 @@ export default function VolunteerManager() {
         </div>
       )}
 
+      {/* Reply modal */}
+      {replyTo && (
+        <div className="fixed inset-0 z-[60] grid place-items-center p-5 bg-foreground/40 backdrop-blur-sm" onClick={() => setReplyTo(null)}>
+          <div className="rounded-[1.75rem] bg-card border border-border p-6 sm:p-8 max-w-lg w-full shadow-2xl max-h-[85vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <p className="font-hand text-accent text-lg">reply to</p>
+                <h3 className="font-heading text-xl font-600">{replyTo.name}</h3>
+                <p className="text-xs text-muted-foreground mt-0.5">{replyTo.email}</p>
+              </div>
+              <button onClick={() => setReplyTo(null)} className="p-2 rounded-full hover:bg-secondary text-muted-foreground">✕</button>
+            </div>
+            <form onSubmit={sendReply} className="space-y-3">
+              <input className="input-warm" value={replySubject} onChange={(e) => setReplySubject(e.target.value)} placeholder="Subject" required />
+              <textarea className="input-warm resize-none" rows={6} value={replyMessage} onChange={(e) => setReplyMessage(e.target.value)} placeholder="Write your reply to this volunteer…" required />
+              <button type="submit" disabled={sendingReply} className="btn-warm w-full disabled:opacity-60">
+                {sendingReply ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                {sendingReply ? "Sending…" : "Send Reply"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Signups modal */}
       {viewSignupsFor && (
         <div className="fixed inset-0 z-50 grid place-items-center p-5 bg-foreground/40 backdrop-blur-sm" onClick={() => setViewSignupsFor(null)}>
@@ -169,8 +223,20 @@ export default function VolunteerManager() {
               <div className="space-y-3">
                 {signups.filter((s) => s.opportunity_id === viewSignupsFor.id).map((s) => (
                   <div key={s.id} className="rounded-xl bg-secondary/50 p-4">
-                    <p className="font-600 text-sm">{s.name}</p>
-                    <a href={`mailto:${s.email}`} className="text-xs text-accent flex items-center gap-1 mt-0.5"><Mail className="w-3 h-3" /> {s.email}</a>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="font-600 text-sm">{s.name}</p>
+                          {s.responded_date && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-olive/12 text-olive text-[10px] font-600"><Check className="w-3 h-3" /> Replied {new Date(s.responded_date).toLocaleDateString()}</span>
+                          )}
+                        </div>
+                        <a href={`mailto:${s.email}`} className="text-xs text-accent flex items-center gap-1 mt-0.5"><Mail className="w-3 h-3" /> {s.email}</a>
+                      </div>
+                      <button onClick={() => startReply(s)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent text-accent-foreground text-xs font-600 hover:opacity-90 shrink-0">
+                        <Reply className="w-3.5 h-3.5" /> Reply
+                      </button>
+                    </div>
                     {(s.selected_items || []).length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-2.5">
                         {s.selected_items.map((it) => (
@@ -179,7 +245,7 @@ export default function VolunteerManager() {
                       </div>
                     )}
                     {s.interest_note && <p className="text-xs text-muted-foreground mt-2 italic">"{s.interest_note}"</p>}
-                    <p className="text-[10px] text-muted-foreground mt-1.5">{new Date(s.signed_up_date).toLocaleDateString()}</p>
+                    <p className="text-[10px] text-muted-foreground mt-1.5">Signed up {new Date(s.signed_up_date).toLocaleDateString()}</p>
                   </div>
                 ))}
               </div>

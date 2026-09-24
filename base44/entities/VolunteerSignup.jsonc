@@ -33,6 +33,11 @@
     "signed_up_date": {
       "type": "string",
       "format": "date-time"
+    },
+    "responded_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When an admin last replied to this sign-up via email"
     }
   },
   "required": [
