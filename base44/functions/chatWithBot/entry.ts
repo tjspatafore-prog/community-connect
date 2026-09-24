@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { secrets } from "base44:runtime";
 
-const MODEL = "claude-sonnet-4-5-20250929";
+const MODEL = "claude-opus-5-5";
 
 const DEFAULT_KB = `You are the DEGCA Help Bot — a warm, knowledgeable assistant for the David E. Gregory Christian Academy (DEGCA), a Christian non-profit academy in Agona Nsaba, Ghana.
 
@@ -168,7 +168,8 @@ export default async function(req: Request): Promise<Response> {
       return Response.json({ error: data?.error?.message || "The bot could not respond" }, { status: 500 });
     }
 
-    const reply = data?.content?.[0]?.text || "I'm sorry, I couldn't generate a response right now.";
+    const textBlock = Array.isArray(data?.content) ? data.content.find((b: any) => b?.type === "text") : null;
+    const reply = textBlock?.text || "I'm sorry, I couldn't generate a response right now.";
     return Response.json({ reply });
   } catch (error) {
     console.error("chatWithBot error:", error);
