@@ -16,9 +16,13 @@ import VolunteerManager from "@/components/admin/VolunteerManager";
 import UpdateRequestManager from "@/components/admin/UpdateRequestManager";
 import ContentEditor from "@/components/admin/ContentEditor";
 import NewsletterManager from "@/components/admin/NewsletterManager";
-import { FileText, Heart, Users, Bell, Mail as MailIcon } from "lucide-react";
+import { FileText, Heart, Users, Bell, Mail as MailIcon, UserCog } from "lucide-react";
+import TeamManager from "@/components/admin/TeamManager";
 
-const TABS = [
+// Tabs accessible to the marketing team (content, blogs, images, stories, newsletter)
+const MARKETING_TABS = ["content", "blog", "gallery", "stories", "newsletter"];
+
+const ALL_TABS = [
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
   { k: "newsletter", label: "Newsletter", icon: MailIcon, comp: NewsletterManager },
   { k: "children", label: "Children", icon: Baby, comp: ChildManager },
@@ -33,6 +37,7 @@ const TABS = [
   { k: "prayers", label: "Prayer Wall", icon: Heart, comp: PrayerManager },
   { k: "volunteer", label: "Volunteer", icon: Users, comp: VolunteerManager },
   { k: "update_requests", label: "Update Requests", icon: Bell, comp: UpdateRequestManager },
+  { k: "team", label: "Team", icon: UserCog, comp: TeamManager, adminOnly: true },
 ];
 
 export default function Admin() {
@@ -58,20 +63,28 @@ export default function Admin() {
     );
   }
 
-  if (user?.role !== "admin") {
+  if (user?.role !== "admin" && user?.role !== "marketing") {
     return (
       <div className="min-h-screen grid place-items-center bg-background pt-24 text-center px-6">
         <div>
           <ShieldAlert className="w-12 h-12 text-accent mx-auto mb-4" />
           <h1 className="font-heading text-3xl mb-3">Admins only</h1>
-          <p className="text-muted-foreground mb-6">This area is restricted to DEGCA administrators.</p>
+          <p className="text-muted-foreground mb-6">This area is restricted to DEGCA administrators and team members.</p>
           <Link to="/" className="btn-warm">Back home</Link>
         </div>
       </div>
     );
   }
 
-  const Active = TABS.find((t) => t.k === tab)?.comp;
+  const TABS = ALL_TABS.filter((t) => {
+    if (t.adminOnly && user?.role !== "admin") return false;
+    if (user?.role === "marketing" && !MARKETING_TABS.includes(t.k)) return false;
+    return true;
+  });
+
+  // If current tab is not accessible, reset to first available
+  const validTab = TABS.some((t) => t.k === tab) ? tab : TABS[0]?.k;
+  const Active = TABS.find((t) => t.k === validTab)?.comp;
 
   return (
     <div className="bg-background min-h-screen">
@@ -91,7 +104,7 @@ export default function Admin() {
               key={t.k}
               onClick={() => setTab(t.k)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-600 transition-all ${
-                tab === t.k ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground hover:bg-secondary/70"
+                validTab === t.k ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground hover:bg-secondary/70"
               }`}
             >
               <t.icon className="w-4 h-4" /> {t.label}

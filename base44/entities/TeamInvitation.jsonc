@@ -1,0 +1,59 @@
+{
+  "name": "TeamInvitation",
+  "type": "object",
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Unguessable invitation token used in the registration URL"
+    },
+    "label": {
+      "type": "string",
+      "description": "Admin-facing label for this invitation batch, e.g. 'Marketing Class Fall 2026'"
+    },
+    "expires_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this invitation link stops working"
+    },
+    "use_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many people have registered using this link"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Admin can revoke by setting this to false"
+    },
+    "created_by_email": {
+      "type": "string",
+      "description": "Admin who created this invitation"
+    }
+  },
+  "required": [
+    "token",
+    "label"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

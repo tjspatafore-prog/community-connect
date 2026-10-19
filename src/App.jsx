@@ -33,6 +33,8 @@ import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import Team from '@/pages/Team';
+import TeamRegister from '@/pages/TeamRegister';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -65,6 +67,7 @@ const AuthenticatedApp = () => {
     <Route path="/register" element={<Register />} />
     <Route path="/forgot-password" element={<ForgotPassword />} />
     <Route path="/reset-password" element={<ResetPassword />} />
+    <Route path="/team/register" element={<TeamRegister />} />
 
     {/* Public pages */}
     <Route element={<Layout />}>
@@ -90,6 +93,7 @@ const AuthenticatedApp = () => {
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/portal" element={<Portal />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/team" element={<Team />} />
       </Route>
     </Route>
 

@@ -1,0 +1,113 @@
+{
+  "name": "WeeklyKPI",
+  "type": "object",
+  "properties": {
+    "week_starting": {
+      "type": "string",
+      "format": "date",
+      "description": "The Monday of the week this KPI report covers"
+    },
+    "website_visitors": {
+      "type": "number",
+      "default": 0,
+      "description": "Total website visitors for the week"
+    },
+    "donation_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Total donations in USD for the week"
+    },
+    "new_sponsors": {
+      "type": "number",
+      "default": 0,
+      "description": "New child sponsorships this week"
+    },
+    "social_reach": {
+      "type": "number",
+      "default": 0,
+      "description": "Social media reach / impressions for the week"
+    },
+    "email_subscribers": {
+      "type": "number",
+      "default": 0,
+      "description": "Total email newsletter subscribers"
+    },
+    "progress": {
+      "type": "string",
+      "description": "What went well this week"
+    },
+    "challenges": {
+      "type": "string",
+      "description": "What challenges or blockers came up"
+    },
+    "next_steps": {
+      "type": "string",
+      "description": "Planned next steps for the coming week"
+    },
+    "created_by_email": {
+      "type": "string",
+      "description": "Who submitted this KPI report"
+    }
+  },
+  "required": [
+    "week_starting"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    }
+  }
+}
