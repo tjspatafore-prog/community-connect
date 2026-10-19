@@ -1,0 +1,76 @@
+{
+  "name": "PageView",
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "Page path visited (e.g. /children, /blog/abc123)"
+    },
+    "referrer": {
+      "type": "string",
+      "description": "HTTP referrer URL (where the visitor came from)"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Anonymous per-session identifier for unique visitor counting"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ],
+      "description": "Device type derived from user agent"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "session_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "create": {},
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

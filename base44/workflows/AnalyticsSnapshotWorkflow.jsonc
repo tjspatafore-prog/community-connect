@@ -1,0 +1,44 @@
+{
+  "description": "Captures website analytics snapshot every 30 minutes for trend tracking",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "analytics_snapshot",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "snapshot": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "snapshotAnalytics"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Capture analytics snapshot",
+            "description": "Records 30-minute metrics snapshot"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Analytics Snapshot",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/30 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Denver",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  }
+}

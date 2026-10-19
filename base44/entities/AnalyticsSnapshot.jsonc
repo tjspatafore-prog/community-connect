@@ -1,0 +1,80 @@
+{
+  "name": "AnalyticsSnapshot",
+  "type": "object",
+  "properties": {
+    "snapshot_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this 30-minute snapshot was taken"
+    },
+    "page_views": {
+      "type": "number",
+      "default": 0,
+      "description": "Total page views in the 30 minutes before this snapshot"
+    },
+    "unique_visitors": {
+      "type": "number",
+      "default": 0,
+      "description": "Unique sessions in the 30-minute window"
+    },
+    "donations_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of donations in the 30-minute window"
+    },
+    "donations_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Total donation amount in USD in the 30-minute window"
+    },
+    "new_sponsorships": {
+      "type": "number",
+      "default": 0,
+      "description": "New sponsorships started in the 30-minute window"
+    },
+    "new_newsletter_signups": {
+      "type": "number",
+      "default": 0,
+      "description": "New newsletter subscribers in the 30-minute window"
+    },
+    "new_volunteer_signups": {
+      "type": "number",
+      "default": 0,
+      "description": "New volunteer sign-ups in the 30-minute window"
+    }
+  },
+  "required": [
+    "snapshot_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
