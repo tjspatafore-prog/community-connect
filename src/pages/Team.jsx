@@ -1,17 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText, TrendingUp, Globe } from "lucide-react";
+import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText, TrendingUp, Globe, CheckSquare, FileCheck, Target, Building2 } from "lucide-react";
 import MarketingItemManager from "@/components/team/MarketingItemManager";
 import WeeklyKPIManager from "@/components/team/WeeklyKPIManager";
 import AnalyticsDashboard from "@/components/team/AnalyticsDashboard";
 import GoogleAnalyticsDashboard from "@/components/team/GoogleAnalyticsDashboard";
+import RequirementManager from "@/components/team/RequirementManager";
+import DeliverableManager from "@/components/team/DeliverableManager";
+import WeeklyMetricManager from "@/components/team/WeeklyMetricManager";
+import PartnerOutreachManager from "@/components/team/PartnerOutreachManager";
 
 const TABS = [
   { k: "analytics", label: "Site Analytics", icon: TrendingUp, comp: AnalyticsDashboard },
   { k: "ga", label: "Google Analytics", icon: Globe, comp: GoogleAnalyticsDashboard },
   { k: "plans", label: "Plans & Deliverables", icon: ClipboardList, comp: MarketingItemManager },
   { k: "kpis", label: "Weekly KPIs", icon: BarChart3, comp: WeeklyKPIManager },
+  { k: "requirements", label: "Requirements", icon: CheckSquare, comp: RequirementManager },
+  { k: "deliverables", label: "Content Approvals", icon: FileCheck, comp: DeliverableManager },
+  { k: "metrics", label: "Weekly Metrics", icon: Target, comp: WeeklyMetricManager },
+  { k: "partners", label: "Partners & Outreach", icon: Building2, comp: PartnerOutreachManager },
 ];
 
 export default function Team() {

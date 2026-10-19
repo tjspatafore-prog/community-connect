@@ -1,0 +1,111 @@
+{
+  "name": "WeeklyMetric",
+  "type": "object",
+  "properties": {
+    "week_starting": {
+      "type": "string",
+      "format": "date",
+      "description": "The Monday of the week this metric covers"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "Social Media",
+        "Paid Ads",
+        "Website",
+        "Donations",
+        "Partnerships",
+        "Email"
+      ],
+      "default": "Website"
+    },
+    "metric_name": {
+      "type": "string",
+      "description": "e.g. Instagram followers, Google Ads clicks, Website visitors"
+    },
+    "baseline": {
+      "type": "number",
+      "default": 0,
+      "description": "Starting baseline value at project start"
+    },
+    "target": {
+      "type": "number",
+      "default": 0,
+      "description": "Target value for this week"
+    },
+    "actual": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual achieved value"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "week_starting",
+    "channel",
+    "metric_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "marketing"
+          }
+        }
+      ]
+    }
+  }
+}
