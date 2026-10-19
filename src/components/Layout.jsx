@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HelpBot from "@/components/HelpBot";
+import PageTracker from "@/components/team/PageTracker";
 import { SiteContentProvider } from "@/hooks/useSiteContent";
 
 export default function Layout({ footerProps = {} }) {
@@ -14,6 +15,7 @@ export default function Layout({ footerProps = {} }) {
           <Outlet />
         </main>
         <Footer {...footerProps} />
+        <PageTracker />
         <HelpBot />
       </div>
     </SiteContentProvider>

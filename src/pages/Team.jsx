@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText } from "lucide-react";
+import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText, TrendingUp } from "lucide-react";
 import MarketingItemManager from "@/components/team/MarketingItemManager";
 import WeeklyKPIManager from "@/components/team/WeeklyKPIManager";
+import AnalyticsDashboard from "@/components/team/AnalyticsDashboard";
 
 const TABS = [
+  { k: "analytics", label: "Analytics", icon: TrendingUp, comp: AnalyticsDashboard },
   { k: "plans", label: "Plans & Deliverables", icon: ClipboardList, comp: MarketingItemManager },
   { k: "kpis", label: "Weekly KPIs", icon: BarChart3, comp: WeeklyKPIManager },
 ];
@@ -56,7 +58,7 @@ export default function Team() {
           <h1 className="font-heading text-4xl font-400 leading-tight flex items-center gap-3">
             <LayoutDashboard className="w-8 h-8 text-accent" /> Team Workspace
           </h1>
-          <p className="text-muted-foreground mt-2 text-sm">Welcome, {user?.full_name || user?.email}. Manage marketing plans, track weekly KPIs, and update website content.</p>
+          <p className="text-muted-foreground mt-2 text-sm">Welcome, {user?.full_name || user?.email}. Track analytics, manage marketing plans, and update website content.</p>
         </div>
       </section>
 

@@ -40,7 +40,7 @@ export default async function(req) {
       new_volunteer_signups: newVolunteers,
     });
 
-    return Response.json({ success: true, snapshot_date: now.toISOString(), page_views, unique_visitors: uniqueVisitors });
+    return Response.json({ success: true, snapshot_date: now.toISOString(), page_views: pageViews, unique_visitors: uniqueVisitors });
   } catch (error) {
     console.log('snapshotAnalytics error: ' + error.message);
     return Response.json({ error: error.message }, { status: 500 });
