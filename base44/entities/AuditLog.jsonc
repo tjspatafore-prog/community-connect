@@ -1,0 +1,85 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "actor_email": {
+      "type": "string",
+      "description": "Email of the signed-in user who performed the action"
+    },
+    "actor_name": {
+      "type": "string",
+      "description": "Display name of the person who performed the action"
+    },
+    "actor_role": {
+      "type": "string",
+      "description": "Role the actor held at the time of the action"
+    },
+    "action": {
+      "type": "string",
+      "description": "Machine-readable action key, e.g. role_change, draft_approved, checkout_session_created"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "access",
+        "content",
+        "payment",
+        "data"
+      ],
+      "default": "access",
+      "description": "Which area of the platform the action touched"
+    },
+    "target_type": {
+      "type": "string",
+      "description": "Type of record acted on, e.g. User, ContentDraft, Donation"
+    },
+    "target_id": {
+      "type": "string",
+      "description": "Id of the record acted on"
+    },
+    "target_label": {
+      "type": "string",
+      "description": "Human-readable label for the target"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failure",
+        "blocked"
+      ],
+      "default": "success",
+      "description": "Whether the action succeeded or was refused"
+    },
+    "details": {
+      "type": "string",
+      "description": "Short plain-text context. Never stores passwords, keys, or personal data"
+    }
+  },
+  "required": [
+    "action",
+    "category"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

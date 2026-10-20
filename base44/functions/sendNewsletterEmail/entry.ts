@@ -3,6 +3,11 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    // Only administrators (or the automated newsletter workflow) may send to subscribers.
+    const user = await base44.auth.me();
+    if (!user || user.role !== 'admin') {
+      return Response.json({ error: 'Admin access required' }, { status: 403 });
+    }
     const { newsletter_id } = await req.json();
     if (!newsletter_id) {
       return Response.json({ error: 'newsletter_id is required' }, { status: 400 });

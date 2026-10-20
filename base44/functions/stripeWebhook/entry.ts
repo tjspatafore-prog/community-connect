@@ -1,6 +1,7 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { secrets } from "base44:runtime";
 import { sendDonationConfirmationEmail } from "../../shared/donationEmail.ts";
+import { recordAuditEvent } from "../../shared/audit.ts";
 
 // Manual Stripe webhook signature verification (no external dep).
 async function verifyStripeSignature(rawBody: string, sigHeader: string | null, secret: string) {
@@ -62,9 +63,12 @@ export default async function(req: Request): Promise<Response> {
       const isMonthly = session.mode === "subscription";
 
       try {
+        const donorEmail = String(md.donor_email || session.customer_details?.email || "")
+          .trim()
+          .toLowerCase();
         await base44.asServiceRole.entities.Donation.create({
           donor_name: md.donor_name || "Anonymous",
-          donor_email: md.donor_email || session.customer_details?.email || "",
+          donor_email: donorEmail,
           amount,
           type: md.type || "donation",
           frequency: isMonthly ? "monthly" : "one_time",
@@ -76,6 +80,19 @@ export default async function(req: Request): Promise<Response> {
       } catch (e) {
         console.error("Donation record failed:", e);
       }
+
+      // Audit trail: record the payment that cleared, without donor details.
+      await recordAuditEvent(base44, {
+        actor_email: "",
+        actor_role: "stripe",
+        action: "donation_recorded",
+        category: "payment",
+        target_type: md.type || "donation",
+        target_id: md.child_id || md.campaign_id || md.gift_id || "",
+        target_label: md.child_id || md.campaign_id || md.gift_id || "General fund",
+        outcome: "success",
+        details: `${isMonthly ? "monthly" : "one-time"} · $${amount.toFixed(2)}`,
+      });
 
       // bump campaign total
       if (md.campaign_id) {
@@ -101,7 +118,9 @@ export default async function(req: Request): Promise<Response> {
 
         // create sponsorship record + invite sponsor to register for the portal
         try {
-          const sponsorEmail = md.donor_email || session.customer_details?.email || "";
+          const sponsorEmail = String(md.donor_email || session.customer_details?.email || "")
+            .trim()
+            .toLowerCase();
           if (sponsorEmail) {
             await base44.asServiceRole.entities.Sponsorship.create({
               sponsor_email: sponsorEmail,

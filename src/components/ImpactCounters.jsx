@@ -67,14 +67,12 @@ export default function ImpactCounters() {
   useEffect(() => {
     (async () => {
       try {
-        const [donations, children, sponsorships] = await Promise.all([
-          base44.entities.Donation.list("-created_date", 200),
-          base44.entities.Child.list("-created_date", 500),
-          base44.entities.Sponsorship.filter({ status: "active" }, "-created_date", 500),
-        ]);
-        const raised = donations.reduce((s, d) => s + (d.amount || 0), 0);
-        const childCount = children.length;
-        const sponsorCount = sponsorships.length;
+        // Public totals only — donor and sponsorship records stay private.
+        const res = await base44.functions.invoke("getPublicImpact", {});
+        const totals = res?.data || {};
+        const raised = Number(totals.total_raised) || 0;
+        const childCount = Number(totals.children_count) || 0;
+        const sponsorCount = Number(totals.sponsors_count) || 0;
         // 2 meals per school day × 180 school days per child
         const meals = childCount * 2 * 180;
         setStats({ raised, children: childCount, sponsors: sponsorCount, meals });

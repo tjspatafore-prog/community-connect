@@ -25,15 +25,13 @@ export default function About() {
   useEffect(() => {
     (async () => {
       try {
-        const [donations, children, campaigns] = await Promise.all([
-          base44.entities.Donation.list("-created_date", 100),
-          base44.entities.Child.list("-created_date", 200),
-          base44.entities.Campaign.list("-created_date", 100),
-        ]);
+        // Public totals only — individual donor records are never exposed here.
+        const impact = await base44.functions.invoke("getPublicImpact", {});
+        const totals = impact?.data || {};
         setStats({
-          raised: donations.reduce((s, d) => s + (d.amount || 0), 0),
-          count: children.length,
-          campaigns: campaigns.length,
+          raised: Number(totals.total_raised) || 0,
+          count: Number(totals.children_count) || 0,
+          campaigns: Number(totals.campaigns_count) || 0,
         });
       } catch (e) {}
     })();

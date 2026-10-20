@@ -16,11 +16,11 @@ import VolunteerManager from "@/components/admin/VolunteerManager";
 import UpdateRequestManager from "@/components/admin/UpdateRequestManager";
 import ContentEditor from "@/components/admin/ContentEditor";
 import NewsletterManager from "@/components/admin/NewsletterManager";
-import { FileText, Heart, Users, Bell, Mail as MailIcon, UserCog } from "lucide-react";
+import { FileText, Heart, Users, Bell, Mail as MailIcon, UserCog, FileCheck, ShieldCheck, Lock } from "lucide-react";
 import TeamManager from "@/components/admin/TeamManager";
-
-// Tabs accessible to the marketing team (content, blogs, images, stories, newsletter)
-const MARKETING_TABS = ["content", "blog", "gallery", "stories", "newsletter"];
+import DraftApprovals from "@/components/admin/DraftApprovals";
+import SecurityActivity from "@/components/admin/SecurityActivity";
+import TeamSecurityPanel from "@/components/admin/TeamSecurityPanel";
 
 const ALL_TABS = [
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
@@ -38,6 +38,9 @@ const ALL_TABS = [
   { k: "volunteer", label: "Volunteer", icon: Users, comp: VolunteerManager },
   { k: "update_requests", label: "Update Requests", icon: Bell, comp: UpdateRequestManager },
   { k: "team", label: "Team", icon: UserCog, comp: TeamManager, adminOnly: true },
+  { k: "drafts", label: "Draft Approvals", icon: FileCheck, comp: DraftApprovals, adminOnly: true },
+  { k: "security", label: "Security Activity", icon: ShieldCheck, comp: SecurityActivity, adminOnly: true },
+  { k: "access", label: "Team Access", icon: Lock, comp: TeamSecurityPanel, adminOnly: true },
 ];
 
 export default function Admin() {
@@ -63,24 +66,25 @@ export default function Admin() {
     );
   }
 
-  if (user?.role !== "admin" && user?.role !== "marketing") {
+  if (user?.role !== "admin") {
     return (
       <div className="min-h-screen grid place-items-center bg-background pt-24 text-center px-6">
         <div>
           <ShieldAlert className="w-12 h-12 text-accent mx-auto mb-4" />
           <h1 className="font-heading text-3xl mb-3">Admins only</h1>
-          <p className="text-muted-foreground mb-6">This area is restricted to DEGCA administrators and team members.</p>
-          <Link to="/" className="btn-warm">Back home</Link>
+          <p className="text-muted-foreground mb-6 max-w-md">
+            This dashboard manages the live website, donor records, and team access, so it stays with administrators. Team members work in the project workspace and send content drafts here for review.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            {user?.role === "marketing" && <Link to="/team" className="btn-warm">Go to team workspace</Link>}
+            <Link to="/" className="btn-outline-warm">Back home</Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  const TABS = ALL_TABS.filter((t) => {
-    if (t.adminOnly && user?.role !== "admin") return false;
-    if (user?.role === "marketing" && !MARKETING_TABS.includes(t.k)) return false;
-    return true;
-  });
+  const TABS = ALL_TABS.filter((t) => !t.adminOnly || user?.role === "admin");
 
   // If current tab is not accessible, reset to first available
   const validTab = TABS.some((t) => t.k === tab) ? tab : TABS[0]?.k;

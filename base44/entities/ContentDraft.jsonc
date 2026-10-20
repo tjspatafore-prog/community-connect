@@ -1,0 +1,124 @@
+{
+  "name": "ContentDraft",
+  "type": "object",
+  "properties": {
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "Blog Post",
+        "Gallery Photo",
+        "Social Media Post"
+      ],
+      "default": "Blog Post",
+      "description": "What kind of content the team member is proposing"
+    },
+    "title": {
+      "type": "string",
+      "description": "Draft title or headline"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Short summary used on lists and cards"
+    },
+    "body": {
+      "type": "string",
+      "description": "The draft text"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Optional image that goes with the draft"
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional category label"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_approval",
+        "approved",
+        "rejected",
+        "revision_requested"
+      ],
+      "default": "pending_approval",
+      "description": "Where the draft sits in the review workflow"
+    },
+    "submitted_by_email": {
+      "type": "string",
+      "description": "Email of the team member who submitted the draft"
+    },
+    "submitted_by_name": {
+      "type": "string"
+    },
+    "submitted_by_role": {
+      "type": "string",
+      "description": "Role the submitter held when they sent the draft"
+    },
+    "reviewed_by_email": {
+      "type": "string"
+    },
+    "reviewed_by_name": {
+      "type": "string"
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Admin feedback for the submitter"
+    },
+    "reviewed_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_id": {
+      "type": "string",
+      "description": "Id of the published record created on approval, if any"
+    },
+    "published_type": {
+      "type": "string",
+      "enum": [
+        "BlogPost",
+        "GalleryImage",
+        "none"
+      ],
+      "default": "none",
+      "description": "What kind of record approval published"
+    }
+  },
+  "required": [
+    "content_type",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.submitted_by_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.submitted_by_email": "{{user.email}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

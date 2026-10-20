@@ -1,0 +1,68 @@
+<mjml>
+  <mj-head>
+    <mj-title>New {{draft_type}} draft from {{submitter_name}} needs review</mj-title>
+    <mj-preview>{{draft_title}} is waiting for your approval</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#fefdfb" padding="0 36px" />
+      <mj-text color="#372111" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#e67428" color="#000000" border-radius="24px" font-weight="700" inner-padding="14px 30px" align="left" font-size="15px" />
+      <mj-class name="h" font-family="'Fraunces', Georgia, serif" font-weight="700" />
+      <mj-class name="muted" color="#7a6352" font-size="13px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#fbf8f4">
+    <!-- header band -->
+    <mj-section background-color="#e67428" padding="20px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6a72773b82427ce221f0dbca/ed5e62531_logo.png" alt="DEGCA" width="44px" align="left" padding="0" />
+        <mj-text color="#000000" font-size="17px" font-weight="700" padding="8px 0 0" font-family="'Fraunces', Georgia, serif">
+          DEGCA
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- headline -->
+    <mj-section padding="36px 36px 8px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.15" padding="0 0 10px">
+          A new draft needs your review
+        </mj-text>
+        <mj-text color="#7a6352" font-size="15px" padding="0">
+          {{submitter_name}} sent a {{draft_type}} to the team workspace. Nothing goes live until you approve it.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- draft detail -->
+    <mj-section padding="20px 36px">
+      <mj-column background-color="#fbf8f4" border="1px solid #e5e7eb" border-radius="24px" padding="22px 24px">
+        <mj-text mj-class="muted" font-size="11px" letter-spacing="1px" padding="0 0 6px">DRAFT TITLE</mj-text>
+        <mj-text font-size="18px" font-weight="700" padding="0 0 16px">{{draft_title}}</mj-text>
+        <mj-text mj-class="muted" font-size="11px" letter-spacing="1px" padding="0 0 6px">SUBMITTED BY</mj-text>
+        <mj-text font-size="15px" padding="0 0 16px">{{submitter_name}}</mj-text>
+        <mj-text mj-class="muted" font-size="11px" letter-spacing="1px" padding="0 0 6px">CONTENT TYPE</mj-text>
+        <mj-text font-size="15px" padding="0">{{draft_type}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- action -->
+    <mj-section padding="8px 36px 36px">
+      <mj-column>
+        <mj-button href="{{review_url}}">Review and approve</mj-button>
+        <mj-text color="#7a6352" font-size="13px" padding="14px 0 0">
+          You can approve, ask for a revision, or decline it from the admin dashboard.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- footer band -->
+    <mj-section background-color="#e67428" padding="18px 36px">
+      <mj-column>
+        <mj-text color="#000000" font-size="12px" padding="0">
+          David E. Gregory Christian Academy · Agona Nsaba, Ghana
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

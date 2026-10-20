@@ -56,14 +56,15 @@ export default function Home() {
   useEffect(() => {
     (async () => {
       try {
-        const [kids, camps, donations] = await Promise.all([
+        const [kids, camps, impact] = await Promise.all([
           base44.entities.Child.list("-created_date", 8),
           base44.entities.Campaign.list("-created_date", 3),
-          base44.entities.Donation.list("-created_date", 100),
+          base44.functions.invoke("getPublicImpact", {}),
         ]);
         setChildren(kids.filter((k) => !k.is_sponsored).slice(0, 4));
         setCampaigns(camps);
-        setRaised(donations.reduce((s, d) => s + (d.amount || 0), 0));
+        // Totals come from a public summary endpoint so donor records stay private.
+        setRaised(Number(impact?.data?.total_raised) || 0);
       } catch (e) {
         // empty state — still render hero
       }

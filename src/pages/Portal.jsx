@@ -99,7 +99,7 @@ export default function Portal() {
       const created = await base44.entities.Letter.create({
         sponsorship_id: sponsorship.id,
         child_id: sponsorship.child_id,
-        sponsor_email: sponsorship.sponsor_email,
+        sponsor_email: user?.email || sponsorship.sponsor_email,
         direction: "to_child",
         body: letterBody.trim(),
         status: "pending",

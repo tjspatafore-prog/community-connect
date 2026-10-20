@@ -79,7 +79,17 @@ export default function TeamManager() {
 
   const setRole = async (userId, newRole) => {
     try {
+      const target = users.find((u) => u.id === userId);
       await base44.entities.User.update(userId, { role: newRole });
+      // Record the access change in the audit trail.
+      try {
+        await base44.functions.invoke("logSecurityEvent", {
+          action: newRole === "user" ? "access_revoked" : "access_granted",
+          target_id: userId,
+          target_label: target?.email || "",
+          details: `Role changed to ${newRole}`,
+        });
+      } catch (auditErr) {}
       load();
     } catch (e) {
       alert("Could not update role: " + (e.message || "error"));

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText, TrendingUp, Globe, CheckSquare, FileCheck, Target, Building2 } from "lucide-react";
+import { Loader2, ShieldAlert, LayoutDashboard, ClipboardList, BarChart3, FileText, PenLine, TrendingUp, Globe, CheckSquare, FileCheck, Target, Building2 } from "lucide-react";
 import MarketingItemManager from "@/components/team/MarketingItemManager";
 import WeeklyKPIManager from "@/components/team/WeeklyKPIManager";
 import AnalyticsDashboard from "@/components/team/AnalyticsDashboard";
@@ -10,8 +10,10 @@ import RequirementManager from "@/components/team/RequirementManager";
 import DeliverableManager from "@/components/team/DeliverableManager";
 import WeeklyMetricManager from "@/components/team/WeeklyMetricManager";
 import PartnerOutreachManager from "@/components/team/PartnerOutreachManager";
+import ContentDraftStudio from "@/components/team/ContentDraftStudio";
 
 const TABS = [
+  { k: "drafts", label: "Content Drafts", icon: PenLine, comp: ContentDraftStudio },
   { k: "analytics", label: "Site Analytics", icon: TrendingUp, comp: AnalyticsDashboard },
   { k: "ga", label: "Google Analytics", icon: Globe, comp: GoogleAnalyticsDashboard },
   { k: "plans", label: "Plans & Deliverables", icon: ClipboardList, comp: MarketingItemManager },
@@ -68,7 +70,7 @@ export default function Team() {
           <h1 className="font-heading text-4xl font-400 leading-tight flex items-center gap-3">
             <LayoutDashboard className="w-8 h-8 text-accent" /> Team Workspace
           </h1>
-          <p className="text-muted-foreground mt-2 text-sm">Welcome, {user?.full_name || user?.email}. Track analytics, manage marketing plans, and update website content.</p>
+          <p className="text-muted-foreground mt-2 text-sm">Welcome, {user?.full_name || user?.email}. Track analytics, manage project work, and send content drafts to an admin for review.</p>
         </div>
       </section>
 
@@ -85,9 +87,11 @@ export default function Team() {
               <t.icon className="w-4 h-4" /> {t.label}
             </button>
           ))}
-          <Link to="/admin" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-600 bg-olive/10 text-olive hover:bg-olive/20 transition-all">
-            <FileText className="w-4 h-4" /> Manage Website Content
-          </Link>
+          {user?.role === "admin" && (
+            <Link to="/admin" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-600 bg-olive/10 text-olive hover:bg-olive/20 transition-all">
+              <FileText className="w-4 h-4" /> Manage Website Content
+            </Link>
+          )}
         </div>
         {Active && <Active user={user} />}
       </div>
