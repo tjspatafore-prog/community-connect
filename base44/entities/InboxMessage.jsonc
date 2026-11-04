@@ -65,6 +65,26 @@
     "delivery_note": {
       "type": "string",
       "description": "Plain explanation when the email could not be delivered"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "not_needed",
+        "pending_review",
+        "approved"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "not_needed",
+      "description": "For PenPal notes from a PenPal: pending_review until staff have read it and shared it with the child"
+    },
+    "reviewed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When staff approved this note for the child"
     }
   },
   "required": [

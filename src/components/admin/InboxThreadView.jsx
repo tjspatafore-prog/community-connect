@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Loader2, ArrowLeft, Send, MailWarning, Tag, User } from "lucide-react";
+import { Loader2, ArrowLeft, Send, MailWarning, Tag, User, Check, Clock, Languages } from "lucide-react";
 import { CATEGORY_OPTIONS, STATUS_OPTIONS, categoryLabel, categoryChip, timeAgo } from "@/lib/inboxLabels";
 
 export default function InboxThreadView({ thread, onBack, onChanged }) {
@@ -10,6 +10,8 @@ export default function InboxThreadView({ thread, onBack, onChanged }) {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [translations, setTranslations] = useState({});
+  const [translating, setTranslating] = useState(null);
 
   useEffect(() => {
     (async () => {
@@ -76,6 +78,31 @@ export default function InboxThreadView({ thread, onBack, onChanged }) {
     onChanged?.();
   };
 
+  const approve = async (message) => {
+    await base44.entities.InboxMessage.update(message.id, {
+      review_status: "approved",
+      reviewed_date: new Date().toISOString(),
+    });
+    setMessages((prev) => prev.map((x) => (x.id === message.id ? { ...x, review_status: "approved" } : x)));
+  };
+
+  const translate = async (message) => {
+    if (translations[message.id]) {
+      setTranslations((prev) => ({ ...prev, [message.id]: null }));
+      return;
+    }
+    setTranslating(message.id);
+    setNotice(null);
+    try {
+      const res = await base44.functions.invoke("translateInboxMessage", { text: message.body });
+      if (res?.data?.error) throw new Error(res.data.error);
+      setTranslations((prev) => ({ ...prev, [message.id]: res.data.translation }));
+    } catch (err) {
+      setNotice({ kind: "warn", text: err.message || "Could not translate this message." });
+    }
+    setTranslating(null);
+  };
+
   return (
     <div className="rounded-[1.5rem] bg-card border border-border overflow-hidden">
       <div className="p-5 border-b border-border">
@@ -140,7 +167,49 @@ export default function InboxThreadView({ thread, onBack, onChanged }) {
                 </span>
                 <span className="text-[11px] text-muted-foreground shrink-0">{timeAgo(m.created_date)}</span>
               </div>
-              <p className="whitespace-pre-line leading-relaxed text-foreground/90">{m.body}</p>
+              {translations[m.id] ? (
+                <>
+                  <p className="whitespace-pre-line leading-relaxed text-foreground/60 italic">{m.body}</p>
+                  <div className="mt-2 rounded-xl bg-background/70 border border-border p-2.5">
+                    <p className="text-[10px] font-700 uppercase tracking-wider text-muted-foreground mb-1">English translation</p>
+                    <p className="whitespace-pre-line leading-relaxed text-foreground/90">{translations[m.id]}</p>
+                  </div>
+                </>
+              ) : (
+                <p className="whitespace-pre-line leading-relaxed text-foreground/90">{m.body}</p>
+              )}
+
+              <div className="mt-2 flex items-center gap-2 flex-wrap">
+                {m.direction === "inbound" && m.review_status === "pending_review" && (
+                  <>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-600 text-accent">
+                      <Clock className="w-3 h-3" /> Waiting on review
+                    </span>
+                    <button
+                      onClick={() => approve(m)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-olive/15 text-olive text-[11px] font-700 hover:bg-olive/25 transition-colors"
+                    >
+                      <Check className="w-3 h-3" /> Approve for {thread.child_name ? thread.child_name.split(" ")[0] : "child"}
+                    </button>
+                  </>
+                )}
+                {m.direction === "inbound" && m.review_status === "approved" && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-600 text-olive">
+                    <Check className="w-3 h-3" /> Shared with child
+                  </span>
+                )}
+                {m.direction === "inbound" && (
+                  <button
+                    onClick={() => translate(m)}
+                    disabled={translating === m.id}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-foreground text-[11px] font-600 hover:bg-secondary/70 transition-colors disabled:opacity-60"
+                  >
+                    {translating === m.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Languages className="w-3 h-3" />}
+                    {translations[m.id] ? "Hide translation" : "Translate"}
+                  </button>
+                )}
+              </div>
+
               {m.direction === "outbound" && m.email_delivery === "failed" && (
                 <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-destructive">
                   <MailWarning className="w-3.5 h-3.5" /> Email not delivered

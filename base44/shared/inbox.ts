@@ -47,7 +47,7 @@ export function replyUrl(token: string): string {
 }
 
 // Shared warm email shell so every notification matches the site.
-function shell(headline: string, inner: string, ctaLabel?: string, ctaUrl?: string): string {
+export function shell(headline: string, inner: string, ctaLabel?: string, ctaUrl?: string): string {
   const button = ctaLabel && ctaUrl
     ? '<p style="margin:26px 0 0;"><a href="' + esc(ctaUrl) + '" style="display:inline-block;background:#e67428;color:#000000;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:24px;">' + esc(ctaLabel) + '</a></p>'
     : '';
@@ -65,7 +65,7 @@ function shell(headline: string, inner: string, ctaLabel?: string, ctaUrl?: stri
     '</div></div></div>';
 }
 
-async function adminEmails(base44: any): Promise<string[]> {
+export async function adminEmails(base44: any): Promise<string[]> {
   try {
     const found = await base44.asServiceRole.entities.User.filter({ role: 'admin' });
     const users = Array.isArray(found) ? found : (found && found.items) || [];

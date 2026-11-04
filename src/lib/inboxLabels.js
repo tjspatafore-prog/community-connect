@@ -27,6 +27,13 @@ export function statusChip(value) {
   return STATUS_OPTIONS.find((s) => s.value === value)?.chip || "bg-secondary text-foreground";
 }
 
+export function daysWaiting(iso) {
+  if (!iso) return 0;
+  const then = new Date(iso).getTime();
+  if (isNaN(then)) return 0;
+  return Math.floor((Date.now() - then) / 86400000);
+}
+
 export function timeAgo(iso) {
   if (!iso) return "";
   const then = new Date(iso).getTime();

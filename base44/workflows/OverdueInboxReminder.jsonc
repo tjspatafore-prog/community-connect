@@ -1,0 +1,44 @@
+{
+  "name": "Overdue Inbox Reminder",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Denver",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "overdue_inbox_reminder",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "remind_staff": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "remindOverdueThreads"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Remind staff about waiting conversations",
+            "description": "Emails a digest of threads waiting 3+ days"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Every morning, emails administrators a digest of conversations still waiting on a reply after three days."
+}

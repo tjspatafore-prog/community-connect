@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Loader2, Send, Heart, Sparkles, CheckCircle2 } from "lucide-react";
+import { Loader2, Heart, Sparkles } from "lucide-react";
 import PenPalChildCard, { PenPalEmpty } from "@/components/penpal/PenPalChildCard";
+import PenPalComposer from "@/components/penpal/PenPalComposer";
+import PenPalMessageBubble from "@/components/penpal/PenPalMessageBubble";
+import PenPalGuidelines from "@/components/penpal/PenPalGuidelines";
+import MilestoneNudge from "@/components/penpal/MilestoneNudge";
 import { timeAgo } from "@/lib/inboxLabels";
 
 export default function PenPal() {
@@ -156,6 +160,7 @@ export default function PenPal() {
                   </p>
                   <Link to="/portal" className="inline-block mt-3 text-xs font-600 text-accent">Back to sponsor portal</Link>
                 </div>
+                <PenPalGuidelines />
               </div>
 
               <div className="rounded-[1.75rem] bg-card border border-border overflow-hidden">
@@ -166,11 +171,23 @@ export default function PenPal() {
                       {selectedChild?.age} yrs · {selectedChild?.location}
                       {selectedChild?.dream ? ` · dreams of ${selectedChild.dream}` : ""}
                     </p>
+                    {thread && (
+                      <p className="text-[11px] text-accent mt-1 leading-relaxed">
+                        {thread.last_direction === "inbound"
+                          ? "Your note is with our team — replies usually take a couple of weeks."
+                          : `The team wrote back ${timeAgo(thread.last_message_at)} — they would love to hear from you.`}
+                      </p>
+                    )}
                   </div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-olive/15 text-olive text-[11px] font-700 shrink-0">
                     <Sparkles className="w-3 h-3" /> PenPal
                   </span>
                 </div>
+
+                <MilestoneNudge
+                  child={selectedChild}
+                  onUseStarter={(starter) => setBody((prev) => (prev.trim() ? `${prev}\n\n${starter}` : starter))}
+                />
 
                 <div className="p-5 space-y-3 max-h-[44vh] overflow-y-auto">
                   {loadingThread ? (
@@ -181,48 +198,20 @@ export default function PenPal() {
                     </p>
                   ) : (
                     messages.map((m) => (
-                      <div
-                        key={m.id}
-                        className={`rounded-2xl p-4 text-sm ${
-                          m.direction === "outbound"
-                            ? "bg-olive/8 border border-olive/20 mr-0 sm:mr-10"
-                            : "bg-secondary/50 border border-border ml-0 sm:ml-10"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1 gap-3">
-                          <span className="font-600 text-[11px] uppercase tracking-wider text-muted-foreground">
-                            {m.direction === "outbound" ? "DEGCA Team" : "You"}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground shrink-0">{timeAgo(m.created_date)}</span>
-                        </div>
-                        <p className="whitespace-pre-line leading-relaxed text-foreground/90">{m.body}</p>
-                      </div>
+                      <PenPalMessageBubble key={m.id} message={m} childName={selectedChild?.name} />
                     ))
                   )}
                 </div>
 
-                <form onSubmit={send} className="p-5 border-t border-border bg-secondary/20">
-                  {sent && (
-                    <div className="rounded-2xl bg-olive/10 border border-olive/25 p-3 text-center mb-3 animate-fade-in">
-                      <CheckCircle2 className="w-5 h-5 text-olive mx-auto mb-1" />
-                      <p className="text-xs font-600">Your note is with our team.</p>
-                    </div>
-                  )}
-                  <textarea
-                    className="input-warm resize-none"
-                    rows={4}
-                    value={body}
-                    onChange={(e) => setBody(e.target.value)}
-                    placeholder={`Write to ${selectedChild?.name?.split(" ")[0] || "your PenPal"}…`}
-                    required
-                  />
-                  {error && <p className="text-sm text-destructive mt-2">{error}</p>}
-                  <div className="flex justify-end mt-3">
-                    <button type="submit" disabled={sending || !body.trim()} className="btn-warm !py-2.5 !px-5 !text-sm disabled:opacity-60">
-                      {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send note
-                    </button>
-                  </div>
-                </form>
+                <PenPalComposer
+                  childName={selectedChild?.name}
+                  body={body}
+                  onBodyChange={setBody}
+                  onSend={send}
+                  sending={sending}
+                  sent={sent}
+                  error={error}
+                />
               </div>
             </div>
           )}

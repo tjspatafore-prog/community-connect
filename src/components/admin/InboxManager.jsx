@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Loader2, Inbox, Plus, X, Mail, ArrowUpDown } from "lucide-react";
 import InboxThreadView from "@/components/admin/InboxThreadView";
-import { CATEGORY_OPTIONS, categoryLabel, categoryChip, timeAgo } from "@/lib/inboxLabels";
+import { CATEGORY_OPTIONS, categoryLabel, categoryChip, timeAgo, daysWaiting } from "@/lib/inboxLabels";
 
 export default function InboxManager() {
   const [threads, setThreads] = useState([]);
@@ -42,6 +42,7 @@ export default function InboxManager() {
   }, [threads, sort]);
 
   const unreadCount = threads.filter((t) => t.unread_for_staff).length;
+  const overdueCount = threads.filter((t) => t.unread_for_staff && daysWaiting(t.last_message_at) >= 3).length;
   const current = threads.find((t) => t.id === selected) || null;
 
   const refresh = async () => {
@@ -58,6 +59,7 @@ export default function InboxManager() {
         <p className="text-muted-foreground text-sm">
           {ordered.length} conversation{ordered.length !== 1 ? "s" : ""}
           {unreadCount > 0 ? ` · ${unreadCount} awaiting reply` : ""}
+          {overdueCount > 0 ? ` · ${overdueCount} waiting 3+ days` : ""}
         </p>
         <button
           onClick={() => setComposing({ contact_name: "", contact_email: "", category: "general", subject: "", message: "" })}
@@ -134,6 +136,11 @@ export default function InboxManager() {
                     </span>
                     {t.priority === "high" && (
                       <span className="text-[10px] font-700 px-2 py-0.5 rounded-full bg-destructive/12 text-destructive">High</span>
+                    )}
+                    {t.unread_for_staff && daysWaiting(t.last_message_at) >= 3 && (
+                      <span className="text-[10px] font-700 px-2 py-0.5 rounded-full bg-destructive/12 text-destructive">
+                        {daysWaiting(t.last_message_at)}d waiting
+                      </span>
                     )}
                     <span className="text-[10px] text-muted-foreground">{t.message_count || 0} message{(t.message_count || 0) !== 1 ? "s" : ""}</span>
                   </div>

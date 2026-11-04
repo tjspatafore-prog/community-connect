@@ -31,6 +31,7 @@ export default async function (req: Request): Promise<Response> {
         author_email: thread.contact_email,
         body,
         email_delivery: 'not_attempted',
+        review_status: thread.category === 'penpal' ? 'pending_review' : 'not_needed',
       });
 
       await base44.asServiceRole.entities.InboxThread.update(thread.id, {
@@ -90,6 +91,7 @@ export default async function (req: Request): Promise<Response> {
       subject,
       body,
       email_delivery: 'not_attempted',
+      review_status: category === 'penpal' ? 'pending_review' : 'not_needed',
     });
 
     const staffNotified = await notifyStaff(base44, thread, body);
