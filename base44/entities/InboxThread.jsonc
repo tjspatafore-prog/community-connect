@@ -1,0 +1,159 @@
+{
+  "name": "InboxThread",
+  "type": "object",
+  "properties": {
+    "contact_name": {
+      "type": "string",
+      "description": "Name of the person who wrote to us"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Email address of the person who wrote to us"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "volunteer",
+        "penpal",
+        "prayer_warrior",
+        "general",
+        "sponsor",
+        "update_request",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "gray",
+        "green",
+        "pink",
+        "gray"
+      ],
+      "default": "general",
+      "description": "Tag used to filter the staff inbox"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Short subject line for the conversation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "open",
+        "waiting",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "default": "new",
+      "description": "new = untouched, open = staff working on it, waiting = replied and awaiting their answer, closed = done"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "red"
+      ],
+      "default": "normal",
+      "description": "Used for the most relevant sort in the inbox"
+    },
+    "source": {
+      "type": "string",
+      "description": "Which website form or page created the thread"
+    },
+    "child_id": {
+      "type": "string",
+      "description": "Matched child for PenPal conversations"
+    },
+    "child_name": {
+      "type": "string",
+      "description": "Child name snapshot for PenPal conversations"
+    },
+    "volunteer_signup_id": {
+      "type": "string",
+      "description": "Volunteer sign-up this conversation belongs to"
+    },
+    "opportunity_title": {
+      "type": "string",
+      "description": "Volunteer opportunity snapshot"
+    },
+    "reply_token": {
+      "type": "string",
+      "description": "Long random code behind the private reply link sent by email"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_message_preview": {
+      "type": "string"
+    },
+    "last_direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "default": "inbound",
+      "description": "Who wrote the latest message"
+    },
+    "message_count": {
+      "type": "number",
+      "default": 0
+    },
+    "unread_for_staff": {
+      "type": "boolean",
+      "default": true,
+      "description": "True when the newest message came from the visitor"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Staff member following up"
+    }
+  },
+  "required": [
+    "contact_name",
+    "contact_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.contact_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

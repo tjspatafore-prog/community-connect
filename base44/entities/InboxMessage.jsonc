@@ -1,0 +1,103 @@
+{
+  "name": "InboxMessage",
+  "type": "object",
+  "properties": {
+    "thread_id": {
+      "type": "string",
+      "description": "Conversation this message belongs to"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Email of the person on the other side of the conversation"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "inbound",
+      "description": "Inbound = from the visitor, outbound = from DEGCA"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "website",
+        "portal",
+        "email"
+      ],
+      "default": "website",
+      "description": "Where the message was written"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject used on the outgoing email"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message text"
+    },
+    "email_delivery": {
+      "type": "string",
+      "enum": [
+        "not_attempted",
+        "sent",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "red"
+      ],
+      "default": "not_attempted",
+      "description": "Whether the email copy reached the recipient"
+    },
+    "delivery_note": {
+      "type": "string",
+      "description": "Plain explanation when the email could not be delivered"
+    }
+  },
+  "required": [
+    "thread_id",
+    "body"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.contact_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
