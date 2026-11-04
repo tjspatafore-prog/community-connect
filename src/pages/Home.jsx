@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Heart, Sparkles, PenLine } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import Hero from "@/components/Hero";
 import Values from "@/components/Values";
@@ -177,6 +177,13 @@ export default function Home() {
               {getContent("home.cta.cta2_label")} <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
+          <Link
+            to="/penpal"
+            className="inline-flex items-center gap-2 mt-8 text-[15px] font-600 text-foreground/80 hover:text-accent transition-colors group"
+          >
+            <PenLine className="w-4.5 h-4.5" /> Sign up for the PenPal Program
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
           <p className="font-hand text-accent text-2xl mt-12">{formatCurrency(raised)} raised so far · thank you</p>
         </div>
       </section>
