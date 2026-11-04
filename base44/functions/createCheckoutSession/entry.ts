@@ -17,7 +17,7 @@ const MAX_AMOUNT = 50000;
 // Only these destinations may receive a donor after checkout, so a crafted
 // request cannot bounce a donor to an outside site.
 const ALLOWED_ORIGIN_HOSTS = ["degca.org", "www.degca.org", "degca.base44.app"];
-const ALLOWED_RETURN_BASES = ["donate", "give", "catalog", "children", "campaigns", "sponsor-a-child"];
+const ALLOWED_RETURN_BASES = ["donate", "give", "catalog", "children", "campaigns", "sponsor-a-child", "penpal"];
 const FALLBACK_ORIGIN = "https://degca.org";
 
 function round2(value) {

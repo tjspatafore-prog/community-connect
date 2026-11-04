@@ -7,6 +7,7 @@ import PenPalComposer from "@/components/penpal/PenPalComposer";
 import PenPalMessageBubble from "@/components/penpal/PenPalMessageBubble";
 import PenPalGuidelines from "@/components/penpal/PenPalGuidelines";
 import MilestoneNudge from "@/components/penpal/MilestoneNudge";
+import PenPalGiftCard from "@/components/penpal/PenPalGiftCard";
 import { timeAgo } from "@/lib/inboxLabels";
 
 export default function PenPal() {
@@ -188,6 +189,8 @@ export default function PenPal() {
                   child={selectedChild}
                   onUseStarter={(starter) => setBody((prev) => (prev.trim() ? `${prev}\n\n${starter}` : starter))}
                 />
+
+                {selectedChild && <PenPalGiftCard key={selectedChild.id} child={selectedChild} user={user} />}
 
                 <div className="p-5 space-y-3 max-h-[44vh] overflow-y-auto">
                   {loadingThread ? (
