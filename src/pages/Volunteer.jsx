@@ -65,15 +65,38 @@ export default function Volunteer() {
     if (!name.trim() || !email.trim()) return;
     setSubmitting(true);
     try {
-      await base44.entities.VolunteerSignup.create({
+      const chosen = selections[signupFor.id] || [];
+      const created = await base44.entities.VolunteerSignup.create({
         name: name.trim(),
         email: email.trim(),
         opportunity_id: signupFor.id,
         opportunity_title: signupFor.title,
-        selected_items: selections[signupFor.id] || [],
+        selected_items: chosen,
         interest_note: note.trim(),
         signed_up_date: new Date().toISOString(),
       });
+
+      // Open a tagged conversation for the staff inbox so this sign-up can be answered there.
+      const summary = [
+        `Signed up for ${signupFor.title}.`,
+        chosen.length ? `Ways they'd like to help: ${chosen.join(", ")}.` : "",
+        note.trim() ? `Note from the volunteer: ${note.trim()}` : "",
+      ].filter(Boolean).join("\n\n");
+      try {
+        await base44.functions.invoke("submitWebsiteMessage", {
+          name: name.trim(),
+          email: email.trim(),
+          category: "volunteer",
+          subject: `Volunteer sign-up — ${signupFor.title}`,
+          body: summary,
+          source: "volunteer-page",
+          volunteer_signup_id: created?.id,
+          opportunity_title: signupFor.title,
+        });
+      } catch (err) {
+        // The sign-up itself is saved; the inbox thread can be recreated from the sign-up record.
+      }
+
       setSignedUp(true);
       setSignupFor(null);
       setSelections((prev) => { const n = { ...prev }; delete n[signupFor.id]; return n; });

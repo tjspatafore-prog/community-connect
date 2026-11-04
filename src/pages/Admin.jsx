@@ -16,13 +16,17 @@ import VolunteerManager from "@/components/admin/VolunteerManager";
 import UpdateRequestManager from "@/components/admin/UpdateRequestManager";
 import ContentEditor from "@/components/admin/ContentEditor";
 import NewsletterManager from "@/components/admin/NewsletterManager";
-import { FileText, Heart, Users, Bell, Mail as MailIcon, UserCog, FileCheck, ShieldCheck, Lock } from "lucide-react";
+import { FileText, Heart, Users, Bell, Mail as MailIcon, UserCog, FileCheck, ShieldCheck, Lock, Inbox as InboxIcon, MessagesSquare } from "lucide-react";
 import TeamManager from "@/components/admin/TeamManager";
 import DraftApprovals from "@/components/admin/DraftApprovals";
 import SecurityActivity from "@/components/admin/SecurityActivity";
 import TeamSecurityPanel from "@/components/admin/TeamSecurityPanel";
+import InboxManager from "@/components/admin/InboxManager";
+import PenPalManager from "@/components/admin/PenPalManager";
 
 const ALL_TABS = [
+  { k: "inbox", label: "Inbox", icon: InboxIcon, comp: InboxManager, adminOnly: true },
+  { k: "penpals", label: "PenPal Matches", icon: MessagesSquare, comp: PenPalManager, adminOnly: true },
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
   { k: "newsletter", label: "Newsletter", icon: MailIcon, comp: NewsletterManager },
   { k: "children", label: "Children", icon: Baby, comp: ChildManager },
@@ -46,7 +50,7 @@ const ALL_TABS = [
 export default function Admin() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState("content");
+  const [tab, setTab] = useState("inbox");
 
   useEffect(() => {
     (async () => {

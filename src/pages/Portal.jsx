@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Heart, Send, Loader2, PenLine, Image as ImageIcon, Receipt, CreditCard,
-  Cake, TrendingUp, Star, Mail, Sparkles, Clock, HelpCircle, Bell, CheckCircle2,
+  Cake, TrendingUp, Star, Mail, Sparkles, Clock, HelpCircle, Bell, CheckCircle2, MessageSquare,
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
@@ -179,6 +179,9 @@ export default function Portal() {
                 <HelpCircle className="w-4 h-4" /> Take the tour
               </button>
             )}
+            <Link to="/penpal" className="btn-outline-warm !py-2.5 !px-5 !text-sm">
+              <MessageSquare className="w-4 h-4" /> PenPal portal
+            </Link>
             <button onClick={() => setShowReceipt(true)} className="btn-outline-warm !py-2.5 !px-5 !text-sm">
               <Receipt className="w-4 h-4" /> Annual giving summary
             </button>

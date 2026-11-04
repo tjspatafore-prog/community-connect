@@ -73,6 +73,8 @@ export default function Footer({ totalRaised = 0, sponsorCount = 0 }) {
               <li><Link to="/gallery" className="hover:text-accent transition-colors">{getContent("brand.nav_gallery")}</Link></li>
               <li><Link to="/prayer-wall" className="hover:text-accent transition-colors">Prayer Wall</Link></li>
               <li><Link to="/volunteer" className="hover:text-accent transition-colors">Volunteer</Link></li>
+              <li><Link to="/penpal" className="hover:text-accent transition-colors">PenPal Portal</Link></li>
+              <li><Link to="/contact" className="hover:text-accent transition-colors">Contact Us</Link></li>
               <li><Link to="/portal" className="hover:text-accent transition-colors">{navPortal}</Link></li>
             </ul>
           </div>

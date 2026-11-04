@@ -35,6 +35,9 @@ import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import Team from '@/pages/Team';
 import TeamRegister from '@/pages/TeamRegister';
+import Contact from '@/pages/Contact';
+import MessageReply from '@/pages/MessageReply';
+import PenPal from '@/pages/PenPal';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -88,10 +91,13 @@ const AuthenticatedApp = () => {
       <Route path="/volunteer" element={<Volunteer />} />
       <Route path="/sponsor-a-child" element={<SponsorLanding />} />
       <Route path="/give" element={<GiveLanding />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/messages/:token" element={<MessageReply />} />
 
       {/* Gated: sponsor portal + admin */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/portal" element={<Portal />} />
+        <Route path="/penpal" element={<PenPal />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/team" element={<Team />} />
       </Route>
