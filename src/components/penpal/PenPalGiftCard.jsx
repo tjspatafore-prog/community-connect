@@ -55,6 +55,7 @@ export default function PenPalGiftCard({ child, user }) {
         donor_email: user?.email || "",
         message: note.trim(),
         cover_fee: false,
+        source: "penpal",
         origin: window.location.origin,
         return_path: "/penpal",
       });

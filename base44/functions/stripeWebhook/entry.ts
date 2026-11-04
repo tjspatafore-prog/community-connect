@@ -76,6 +76,7 @@ export default async function(req: Request): Promise<Response> {
           campaign_id: md.campaign_id || "",
           cover_fee: md.cover_fee === "true",
           message: md.message || "",
+          source: md.source || "",
         });
       } catch (e) {
         console.error("Donation record failed:", e);

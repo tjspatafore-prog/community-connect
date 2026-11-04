@@ -49,6 +49,15 @@
     "message": {
       "type": "string",
       "description": "Optional note of encouragement"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the gift was made from (penpal, portal, catalog, campaign, sponsorship, website) \u2014 used for accounting categories"
+    },
+    "goods_services_provided": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the donor received goods or services, which changes the tax-deductible amount"
     }
   },
   "required": [

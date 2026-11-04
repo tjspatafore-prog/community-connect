@@ -1,0 +1,80 @@
+{
+  "name": "ThankYouLog",
+  "type": "object",
+  "properties": {
+    "donor_email": {
+      "type": "string",
+      "description": "Donor this acknowledgement belongs to"
+    },
+    "donor_name": {
+      "type": "string"
+    },
+    "gift_year": {
+      "type": "number",
+      "description": "Giving year this thank-you covers"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "recorded"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ],
+      "default": "sent",
+      "description": "sent = emailed, recorded = physical letter mailed and logged"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "email",
+        "mail"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "email"
+    },
+    "sent_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_thanked": {
+      "type": "number",
+      "description": "Total giving covered by this thank-you"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "donor_email",
+    "gift_year",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

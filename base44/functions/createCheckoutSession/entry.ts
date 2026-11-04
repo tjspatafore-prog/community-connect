@@ -11,6 +11,8 @@ const PRODUCT_NAMES = {
 
 const ALLOWED_TYPES = ["sponsorship", "campaign", "donation", "gift"];
 const ALLOWED_FREQUENCIES = ["one_time", "monthly"];
+// Where a gift started, so accounting can categorize it (e.g. PenPal gifts).
+const ALLOWED_SOURCES = ["penpal", "portal", "catalog", "campaign", "sponsorship", "website"];
 const MIN_AMOUNT = 1;
 const MAX_AMOUNT = 50000;
 
@@ -79,6 +81,7 @@ export default async function (req) {
       cover_fee,
       origin,
       return_path,
+      source,
     } = body;
 
     const isMonthly = frequency === "monthly";
@@ -197,6 +200,8 @@ export default async function (req) {
     if (message) params.append("metadata[message]", String(message).slice(0, 500));
     params.append("metadata[cover_fee]", cover_fee ? "true" : "false");
     params.append("metadata[frequency]", isMonthly ? "monthly" : "one_time");
+    const cleanSource = ALLOWED_SOURCES.includes(String(source || "").toLowerCase()) ? String(source).toLowerCase() : "";
+    if (cleanSource) params.append("metadata[source]", cleanSource);
 
     if (isMonthly) {
       params.append("subscription_data[metadata][base44_app_id]", appId || "");
