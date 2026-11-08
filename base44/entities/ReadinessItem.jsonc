@@ -1,0 +1,119 @@
+{
+  "name": "ReadinessItem",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Stable identifier linking this record to an action in the readiness plan"
+    },
+    "phase": {
+      "type": "integer",
+      "description": "Which readiness phase this action belongs to (1-5)"
+    },
+    "phase_name": {
+      "type": "string",
+      "description": "Snapshot of the phase name for exports"
+    },
+    "title": {
+      "type": "string",
+      "description": "Snapshot of the action title for exports"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "blocked",
+        "done"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "red",
+        "green"
+      ],
+      "default": "not_started",
+      "description": "Where this action sits"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "gray"
+      ],
+      "default": "medium"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Staff member or role accountable for this action"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Target completion date"
+    },
+    "requires_approval": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this action needs a leadership or board policy decision before it can proceed"
+    },
+    "approval_state": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "needs_approval",
+        "approved",
+        "declined"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "not_required",
+      "description": "Status of the policy decision this action depends on"
+    },
+    "notes": {
+      "type": "string",
+      "description": "What was decided, by whom, and when"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the action was signed off as done"
+    }
+  },
+  "required": [
+    "slug",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
