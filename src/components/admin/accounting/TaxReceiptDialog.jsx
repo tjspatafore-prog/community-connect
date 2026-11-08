@@ -23,7 +23,10 @@ export default function TaxReceiptDialog({ open, onClose, donor, profile, org, y
     () => (donor?.donations || []).filter((d) => yearOf(d) === Number(year)),
     [donor, year]
   );
-  const total = donations.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+  const total = donations.reduce(
+    (sum, d) => sum + Math.max(0, (Number(d.amount) || 0) - (Number(d.refunded_amount) || 0)),
+    0
+  );
   const receiptDonor = { name: donor?.name, email: donor?.email, donations, total };
 
   const hasAddress = Boolean(profile?.address_line1 && profile?.city);
@@ -94,7 +97,9 @@ export default function TaxReceiptDialog({ open, onClose, donor, profile, org, y
               <div key={d.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
                 <span className="text-muted-foreground">{formatDate(d.donation_date || d.created_date)}</span>
                 <span className="flex-1 truncate">{categoryLabel(categoryOf(d))}{d.frequency === "monthly" ? " · monthly" : ""}</span>
-                <span className="font-600 tabular-nums">{formatCurrencyCents(Number(d.amount) || 0)}</span>
+                <span className="font-600 tabular-nums">
+                  {formatCurrencyCents(Math.max(0, (Number(d.amount) || 0) - (Number(d.refunded_amount) || 0)))}
+                </span>
               </div>
             ))
           )}

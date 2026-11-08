@@ -58,6 +58,36 @@
       "type": "boolean",
       "default": false,
       "description": "Whether the donor received goods or services, which changes the tax-deductible amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "refunded"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "completed",
+      "description": "completed = payment stands, refunded = fully refunded through Stripe"
+    },
+    "refunded_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount returned to the donor in USD (set by Stripe refund events)"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "description": "Stripe Checkout session this gift came from \u2014 used for reconciliation"
+    },
+    "stripe_payment_intent": {
+      "type": "string",
+      "description": "Stripe payment intent, matched against Stripe charges and refunds"
+    },
+    "stripe_event_id": {
+      "type": "string",
+      "description": "Webhook event that created this record \u2014 prevents duplicate records on retries"
     }
   },
   "required": [

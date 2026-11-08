@@ -1,0 +1,44 @@
+{
+  "name": "Monthly Retention Sweep",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 3 1 * *",
+      "one_time_date": null,
+      "timezone": "America/Denver",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "monthly_retention_sweep",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "clear_old_records": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "purgeStaleData"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Clear old page views and closed conversations",
+            "description": "13-month analytics, 24-month closed threads; financial records untouched"
+          }
+        }
+      }
+    ]
+  },
+  "description": "On the first of each month, clears anonymous page views older than 13 months and conversations closed more than 24 months ago. Donation, sponsorship and donor records are never touched."
+}

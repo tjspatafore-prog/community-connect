@@ -15,7 +15,7 @@
     --secondary: 33 53% 89%;
     --secondary-foreground: 26 53% 14%;
     --muted: 33 43% 92%;
-    --muted-foreground: 26 20% 40%;
+    --muted-foreground: 26 30% 31%;
     --accent: 24 79% 53%;
     --accent-foreground: 0 0% 100%;
     --olive: 82 43% 25%;
@@ -44,7 +44,7 @@
     --secondary: 26 15% 18%;
     --secondary-foreground: 36 30% 92%;
     --muted: 26 15% 18%;
-    --muted-foreground: 36 15% 70%;
+    --muted-foreground: 36 20% 78%;
     --accent: 24 79% 53%;
     --accent-foreground: 0 0% 100%;
     --olive: 82 43% 45%;
@@ -66,6 +66,17 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Keyboard users must always be able to see where they are. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::placeholder {
+    opacity: 1;
   }
 
   h1, h2, h3, h4, h5 {
@@ -129,6 +140,23 @@
 }
 
 @layer utilities {
+  /* Respect a visitor's reduced-motion setting: no movement, no hidden content. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .animate-float,
+    .animate-fade-up,
+    .animate-fade-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
   .text-balance { text-wrap: balance; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

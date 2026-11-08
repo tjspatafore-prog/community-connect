@@ -25,6 +25,21 @@ export function donationDate(d = {}) {
   return d.donation_date || d.created_date || "";
 }
 
+// Refunded gifts stay in the ledger for transparency but never count toward
+// totals, receipts or campaign progress.
+export function refundedAmount(d = {}) {
+  return Number(d.refunded_amount) || 0;
+}
+
+export function netAmount(d = {}) {
+  const amount = Number(d.amount) || 0;
+  return Math.max(0, amount - refundedAmount(d));
+}
+
+export function isFullyRefunded(d = {}) {
+  return d.status === "refunded";
+}
+
 export function yearOf(d = {}) {
   const raw = donationDate(d);
   if (!raw) return null;
@@ -66,15 +81,16 @@ export function groupDonors(donations = []) {
         email: String(d.donor_email || "").trim().toLowerCase(),
         donations: [],
         total: 0,
+        refunded: 0,
         monthly: false,
         categories: new Set(),
         lastDate: "",
       });
     }
     const g = map.get(key);
-    const amount = Number(d.amount) || 0;
     g.donations.push(d);
-    g.total += amount;
+    g.total += netAmount(d);
+    g.refunded += refundedAmount(d);
     if (d.frequency === "monthly") g.monthly = true;
     if (!g.name || g.name === "Anonymous") g.name = d.donor_name || g.name;
     g.categories.add(categoryOf(d));
@@ -100,7 +116,7 @@ export function summarizeByCategory(donations = []) {
   for (const d of donations) {
     const row = byKey.get(categoryOf(d));
     if (!row) continue;
-    row.total += Number(d.amount) || 0;
+    row.total += netAmount(d);
     row.count += 1;
   }
   return rows;

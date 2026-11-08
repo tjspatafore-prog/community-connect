@@ -143,7 +143,8 @@ export function buildDonorReceiptPdf({ donor, year, profile = {}, org, issuedOn 
       .join(" · ");
     if (detail) doc.text(doc.splitTextToSize(detail, colAmount - colDetail - 96)[0], colDetail, y);
     doc.setTextColor(...[INK, INK, INK]);
-    doc.text(formatCurrencyCents(Number(d.amount) || 0), colAmount, y, { align: "right" });
+    const netGift = Math.max(0, (Number(d.amount) || 0) - (Number(d.refunded_amount) || 0));
+    doc.text(formatCurrencyCents(netGift), colAmount, y, { align: "right" });
     y += 16;
   });
 

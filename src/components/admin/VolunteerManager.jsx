@@ -17,6 +17,8 @@ export default function VolunteerManager() {
   const [replySubject, setReplySubject] = useState("");
   const [replyMessage, setReplyMessage] = useState("");
   const [sendingReply, setSendingReply] = useState(false);
+  const [replyError, setReplyError] = useState("");
+  const [replyNotice, setReplyNotice] = useState("");
 
   const load = async () => {
     setLoading(true);
@@ -66,6 +68,7 @@ export default function VolunteerManager() {
 
   const startReply = (s) => {
     setReplyTo(s);
+    setReplyError("");
     setReplySubject("RE: Volunteering with DEGCA — " + (s.opportunity_title || ""));
     setReplyMessage("");
   };
@@ -74,6 +77,7 @@ export default function VolunteerManager() {
     e.preventDefault();
     if (!replySubject.trim() || !replyMessage.trim()) return;
     setSendingReply(true);
+    setReplyError("");
     try {
       const res = await base44.functions.invoke("replyToVolunteer", {
         signup_id: replyTo.id,
@@ -81,11 +85,16 @@ export default function VolunteerManager() {
         message: replyMessage.trim(),
       });
       if (res?.data?.error) throw new Error(res.data.error);
-      const updated = signups.map((s) => s.id === replyTo.id ? { ...s, responded_date: new Date().toISOString() } : s);
-      setSignups(updated);
+      const data = res.data || {};
+      setReplyNotice(
+        data.email_status === "sent"
+          ? `Reply sent to ${replyTo.name || replyTo.email}, and the conversation was added to the staff inbox.`
+          : `Reply saved to the inbox, but the email did not go out${data.delivery_note ? `: ${data.delivery_note}` : "."} Write to them again from the inbox.`
+      );
       setReplyTo(null);
+      load();
     } catch (err) {
-      alert("Could not send reply: " + (err.message || "error"));
+      setReplyError(err.message || "Could not send the reply.");
     }
     setSendingReply(false);
   };
@@ -127,6 +136,14 @@ export default function VolunteerManager() {
         <p className="text-muted-foreground text-sm">{opportunities.length} opportunit{opportunities.length !== 1 ? "ies" : "y"} · {signups.length} total sign-up{signups.length !== 1 ? "s" : ""}</p>
         <button onClick={() => setEditing({ ...EMPTY })} className="btn-warm !py-2.5 !px-5 !text-sm"><Plus className="w-4 h-4" /> Add opportunity</button>
       </div>
+
+      {replyNotice && (
+        <div className="mb-4 rounded-2xl border border-olive/30 bg-olive/10 px-4 py-3 flex items-start gap-2.5">
+          <Check className="w-4 h-4 text-olive mt-0.5 shrink-0" />
+          <p className="text-sm text-foreground flex-1">{replyNotice}</p>
+          <button onClick={() => setReplyNotice("")} className="text-xs text-muted-foreground hover:text-foreground">Dismiss</button>
+        </div>
+      )}
 
       {loading ? (
         <div className="py-20 grid place-items-center"><Loader2 className="w-7 h-7 animate-spin text-accent" /></div>
@@ -197,6 +214,7 @@ export default function VolunteerManager() {
             <form onSubmit={sendReply} className="space-y-3">
               <input className="input-warm" value={replySubject} onChange={(e) => setReplySubject(e.target.value)} placeholder="Subject" required />
               <textarea className="input-warm resize-none" rows={6} value={replyMessage} onChange={(e) => setReplyMessage(e.target.value)} placeholder="Write your reply to this volunteer…" required />
+              {replyError && <p className="text-sm text-destructive">{replyError}</p>}
               <button type="submit" disabled={sendingReply} className="btn-warm w-full disabled:opacity-60">
                 {sendingReply ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 {sendingReply ? "Sending…" : "Send Reply"}

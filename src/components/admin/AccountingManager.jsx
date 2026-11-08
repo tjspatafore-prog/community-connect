@@ -2,12 +2,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Loader2, RefreshCw, Repeat, Search, Users, Wallet } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { mergeOrg } from "@/lib/degcaOrg";
-import { filterDonations, groupDonors, yearsPresent } from "@/lib/donorLedger";
+import { filterDonations, groupDonors, netAmount, yearsPresent } from "@/lib/donorLedger";
 import { formatCurrencyCents } from "@/lib/impact";
 import DonorRow from "./accounting/DonorRow";
 import DonorAddressForm from "./accounting/DonorAddressForm";
 import TaxReceiptDialog from "./accounting/TaxReceiptDialog";
 import OrgReceiptSettings from "./accounting/OrgReceiptSettings";
+import ReconciliationPanel from "./accounting/ReconciliationPanel";
 
 export default function AccountingManager() {
   const [loading, setLoading] = useState(true);
@@ -55,7 +56,7 @@ export default function AccountingManager() {
     return allDonors.filter((d) => d.name.toLowerCase().includes(q) || d.email.includes(q));
   }, [allDonors, query]);
 
-  const scopeTotal = scope.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+  const scopeTotal = scope.reduce((sum, d) => sum + netAmount(d), 0);
   const monthlyCount = allDonors.filter((d) => d.monthly).length;
   const missingAddress = allDonors.filter((d) => d.email && !profileMap[d.email]?.address_line1).length;
 
@@ -79,6 +80,8 @@ export default function AccountingManager() {
           </div>
         ))}
       </div>
+
+      <ReconciliationPanel />
 
       <OrgReceiptSettings org={org} records={contentRecords} onSaved={load} />
 

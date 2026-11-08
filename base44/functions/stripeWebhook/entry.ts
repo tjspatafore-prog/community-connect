@@ -62,10 +62,21 @@ export default async function(req: Request): Promise<Response> {
       const amount = (session.amount_total || 0) / 100;
       const isMonthly = session.mode === "subscription";
 
+      const donorEmail = String(md.donor_email || session.customer_details?.email || "")
+        .trim()
+        .toLowerCase();
+
+      // Idempotency: Stripe retries deliveries, so an event that already became a
+      // donation record must not create a second one.
+      const seen = await base44.asServiceRole.entities.Donation
+        .filter({ stripe_event_id: event.id })
+        .catch(() => []);
+      const seenRows = Array.isArray(seen) ? seen : (seen && (seen as any).items) || [];
+      if (seenRows.length > 0) {
+        return Response.json({ received: true, duplicate: true });
+      }
+
       try {
-        const donorEmail = String(md.donor_email || session.customer_details?.email || "")
-          .trim()
-          .toLowerCase();
         await base44.asServiceRole.entities.Donation.create({
           donor_name: md.donor_name || "Anonymous",
           donor_email: donorEmail,
@@ -77,6 +88,11 @@ export default async function(req: Request): Promise<Response> {
           cover_fee: md.cover_fee === "true",
           message: md.message || "",
           source: md.source || "",
+          status: "completed",
+          refunded_amount: 0,
+          stripe_session_id: session.id || "",
+          stripe_payment_intent: session.payment_intent || "",
+          stripe_event_id: event.id,
         });
       } catch (e) {
         console.error("Donation record failed:", e);
@@ -159,6 +175,46 @@ export default async function(req: Request): Promise<Response> {
         await sendDonationConfirmationEmail(base44, secrets, { md, amount, isMonthly, session });
       } catch (e) {
         console.error("Confirmation email failed:", e);
+      }
+    }
+
+    // Refunds and partial refunds: keep the donation record truthful so receipts
+    // and the donor ledger never count money that was returned.
+    if (event.type === "charge.refunded") {
+      const charge = event.data.object;
+      const paymentIntent = charge.payment_intent || "";
+      const refundedAmount = (charge.amount_refunded || 0) / 100;
+      const fullyRefunded = charge.refunded === true;
+
+      if (paymentIntent) {
+        try {
+          const found = await base44.asServiceRole.entities.Donation
+            .filter({ stripe_payment_intent: paymentIntent })
+            .catch(() => []);
+          const rows = Array.isArray(found) ? found : (found && (found as any).items) || [];
+
+          for (const row of rows) {
+            await base44.asServiceRole.entities.Donation.update(row.id, {
+              status: fullyRefunded ? "refunded" : row.status || "completed",
+              refunded_amount: refundedAmount,
+            });
+          }
+
+          await recordAuditEvent(base44, {
+            actor_email: "",
+            actor_role: "stripe",
+            action: "refund_recorded",
+            category: "payment",
+            target_type: "donation",
+            target_id: rows[0]?.id || "",
+            outcome: rows.length ? "success" : "failure",
+            details: rows.length
+              ? `${fullyRefunded ? "full" : "partial"} refund · $${refundedAmount.toFixed(2)}`
+              : "Refund received for a charge with no matching donation record",
+          });
+        } catch (e) {
+          console.error("Refund reconciliation failed:", e);
+        }
       }
     }
 
