@@ -8,7 +8,7 @@ export const ORG_DEFAULTS = {
   addressLine1: "783 S Panorama Dr",
   addressLine2: "Cedar City, UT 84720",
   country: "United States",
-  ein: "",
+  ein: "42-4357276",
   signerName: "DEGCA Foundation",
   signerTitle: "Authorized Representative",
   contactEmail: "hello@degca.org",

@@ -31,6 +31,31 @@ const SUBJECT_DEFAULTS: Record<string, string> = {
   gift: "Thank you for your gift from the DEGCA catalog!",
 };
 
+// Organization details for the tax receipt. Admins can change these in the
+// Accounting tab (stored in SiteContent); the EIN falls back to the one on file.
+const ORG_DEFAULTS = {
+  legalName: "DEGCA Foundation",
+  addressLine1: "783 S Panorama Dr",
+  addressLine2: "Cedar City, UT 84720",
+  ein: "42-4357276",
+};
+
+async function fetchOrgInfo(base44: any): Promise<typeof ORG_DEFAULTS> {
+  try {
+    const contents = await base44.asServiceRole.entities.SiteContent.list("-created_date", 500);
+    const map: Record<string, string> = {};
+    contents.forEach((c: any) => { if (c.key) map[c.key] = c.value; });
+    return {
+      legalName: map["org.legal_name"] || ORG_DEFAULTS.legalName,
+      addressLine1: map["org.address_line1"] || ORG_DEFAULTS.addressLine1,
+      addressLine2: map["org.address_line2"] || ORG_DEFAULTS.addressLine2,
+      ein: map["org.ein"] || ORG_DEFAULTS.ein,
+    };
+  } catch (e) {
+    return { ...ORG_DEFAULTS };
+  }
+}
+
 async function fetchEmailContent(base44: any, type: string): Promise<EmailContent> {
   try {
     const contents = await base44.asServiceRole.entities.SiteContent.list("-created_date", 500);
@@ -126,7 +151,7 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function buildHtmlEmail(headerText: string, bodyText: string, portalText: string, portalLink: string, footerText: string, logoUrl: string): string {
+function buildHtmlEmail(headerText: string, bodyText: string, portalText: string, portalLink: string, footerText: string, logoUrl: string, receiptHtml = ""): string {
   const headerHtml = headerText.split("\n").map(l => l.trim() ? `<p style="margin:0 0 8px;">${escapeHtml(l)}</p>` : "").join("");
   const bodyHtml = bodyText.split("\n").map(l => l.trim() ? `<p style="margin:0 0 14px;line-height:1.7;">${escapeHtml(l)}</p>` : "").join("");
   const footerHtml = footerText.split("\n").map(l => l.trim() ? `<p style="margin:0 0 6px;">${escapeHtml(l)}</p>` : "").join("");
@@ -147,6 +172,7 @@ function buildHtmlEmail(headerText: string, bodyText: string, portalText: string
     <div style="font-size:16px;line-height:1.7;color:#3d2b1f;">
       ${bodyHtml}
     </div>
+    ${receiptHtml}
     ${portalHtml}
     <hr style="border:none;border-top:1px solid #e8ddd0;margin:28px 0;" />
     <div style="font-size:13px;line-height:1.6;color:#8a7868;">
@@ -154,6 +180,63 @@ function buildHtmlEmail(headerText: string, bodyText: string, portalText: string
     </div>
   </div>
 </body></html>`;
+}
+
+interface ReceiptData {
+  org: typeof ORG_DEFAULTS;
+  donorName: string;
+  amount: number;
+  isMonthly: boolean;
+  designation: string;
+  dateStr: string;
+}
+
+// Written acknowledgement of a charitable gift: the details the IRS asks a
+// donor to keep (organization, date, amount, and the no-goods-or-services
+// statement) together with our EIN.
+function buildReceiptHtml(r: ReceiptData): string {
+  const rows: [string, string][] = [
+    ["Received from", r.donorName],
+    ["Date of gift", r.dateStr],
+    ["Amount", `$${r.amount.toFixed(2)} USD${r.isMonthly ? " (monthly gift, first payment)" : ""}`],
+    ["Designated for", r.designation],
+    ["Organization", r.org.legalName],
+    ["EIN", r.org.ein],
+  ];
+  const rowsHtml = rows
+    .map(
+      ([k, v]) => `<tr>
+        <td style="padding:6px 0;font-size:13px;color:#8a7868;width:42%;">${escapeHtml(k)}</td>
+        <td style="padding:6px 0;font-size:14px;color:#3d2b1f;font-weight:${k === "EIN" ? "700" : "400"};">${escapeHtml(v)}</td>
+      </tr>`
+    )
+    .join("");
+
+  return `
+    <div style="border:1px solid #e8ddd0;border-radius:14px;padding:22px;margin:28px 0;background:#fffdfa;">
+      <p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#e67e22;font-weight:700;">Official donation receipt</p>
+      <p style="margin:0 0 14px;font-size:14px;color:#6b5b4f;">${escapeHtml(r.org.legalName)} · ${escapeHtml(r.org.addressLine1)}, ${escapeHtml(r.org.addressLine2)}</p>
+      <table style="width:100%;border-collapse:collapse;">${rowsHtml}</table>
+      <p style="margin:16px 0 0;font-size:12.5px;line-height:1.65;color:#6b5b4f;">
+        ${escapeHtml(r.org.legalName)} is a tax-exempt charitable organization under Section 501(c)(3) of the Internal Revenue Code. EIN: ${escapeHtml(r.org.ein)}.
+        Contributions are tax-deductible to the extent allowed by law. No goods or services were provided to you in exchange for this contribution.
+        Please keep this receipt for your tax records. This receipt is not tax advice.
+      </p>
+    </div>`;
+}
+
+function buildReceiptText(r: ReceiptData): string {
+  return [
+    "OFFICIAL DONATION RECEIPT",
+    `${r.org.legalName} · ${r.org.addressLine1}, ${r.org.addressLine2}`,
+    `Received from: ${r.donorName}`,
+    `Date of gift: ${r.dateStr}`,
+    `Amount: $${r.amount.toFixed(2)} USD${r.isMonthly ? " (monthly gift, first payment)" : ""}`,
+    `Designated for: ${r.designation}`,
+    `EIN: ${r.org.ein}`,
+    `${r.org.legalName} is a tax-exempt charitable organization under Section 501(c)(3) of the Internal Revenue Code. Contributions are tax-deductible to the extent allowed by law. No goods or services were provided to you in exchange for this contribution.`,
+    "Please keep this receipt for your tax records. This receipt is not tax advice.",
+  ].join("\n");
 }
 
 export async function sendDonationConfirmationEmail(base44: any, secrets: any, data: DonationData): Promise<void> {
@@ -192,8 +275,33 @@ export async function sendDonationConfirmationEmail(base44: any, secrets: any, d
   const portalLink = `${origin}/register`;
   const isSponsorship = md.type === "sponsorship";
 
+  // Tax receipt attached to every donation acknowledgement.
+  const org = await fetchOrgInfo(base44);
+  const designation =
+    md.type === "campaign" && campaignData
+      ? `"${campaignData.title}" campaign`
+      : md.type === "sponsorship" && childData
+      ? `Monthly sponsorship of ${childData.name}`
+      : md.type === "gift" && giftData
+      ? `${giftData.title} (gift catalog)`
+      : "General fund, where it is needed most";
+  const receiptData: ReceiptData = {
+    org,
+    donorName,
+    amount,
+    isMonthly,
+    designation,
+    dateStr: new Date((session.created ? session.created * 1000 : Date.now())).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+  };
+  const receiptHtml = buildReceiptHtml(receiptData);
+  const receiptText = buildReceiptText(receiptData);
+
   // Assemble plain text email
-  const textParts: string[] = [emailContent.headerText, "", emailBody];
+  const textParts: string[] = [emailContent.headerText, "", emailBody, "", receiptText];
   if (isSponsorship) {
     textParts.push("", emailContent.portalText, portalLink);
   }
@@ -208,6 +316,7 @@ export async function sendDonationConfirmationEmail(base44: any, secrets: any, d
     portalLink,
     emailContent.footerText,
     emailContent.logoUrl,
+    receiptHtml,
   );
 
   // Send email
@@ -217,6 +326,7 @@ export async function sendDonationConfirmationEmail(base44: any, secrets: any, d
       subject: emailContent.subject,
       body: fullText,
       html,
+      category: "transactional",
     });
     console.log(`Donation email sent to ${donorEmail} for ${md.type || "donation"}`);
   } catch (e) {
