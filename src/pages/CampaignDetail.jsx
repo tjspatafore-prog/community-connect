@@ -4,6 +4,7 @@ import { ArrowLeft, Target, Calendar, Users, TrendingUp, Heart } from "lucide-re
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import DonationWidget from "@/components/DonationWidget";
+import CampaignShare from "@/components/CampaignShare";
 import { formatCurrency, calcProgress, daysLeft } from "@/lib/impact";
 import { useMetaTags } from "@/hooks/useMetaTags";
 import { trackEvent } from "@/lib/analytics";
@@ -113,6 +114,8 @@ export default function CampaignDetail() {
                 <span className="inline-flex items-center gap-1.5"><Target className="w-4 h-4 text-olive" /> Goal {formatCurrency(campaign.goal_amount)}</span>
               </div>
             </div>
+
+            <CampaignShare campaign={campaign} className="mb-8" />
 
             {campaign.story && (
               <div className="mt-6">
