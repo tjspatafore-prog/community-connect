@@ -26,9 +26,10 @@ import PenPalManager from "@/components/admin/PenPalManager";
 import AccountingManager from "@/components/admin/AccountingManager";
 import ReportingManager from "@/components/admin/ReportingManager";
 import ThankYouManager from "@/components/admin/ThankYouManager";
+import CampaignManager from "@/components/admin/CampaignManager";
 import ReadinessManager from "@/components/admin/readiness/ReadinessManager";
 import DataAccessManager from "@/components/admin/dataaccess/DataAccessManager";
-import { Calculator, FileSpreadsheet, HeartHandshake, ClipboardCheck, Database } from "lucide-react";
+import { Calculator, FileSpreadsheet, HeartHandshake, ClipboardCheck, Database, Megaphone } from "lucide-react";
 
 const ALL_TABS = [
   { k: "inbox", label: "Inbox", icon: InboxIcon, comp: InboxManager, adminOnly: true },
@@ -36,6 +37,7 @@ const ALL_TABS = [
   { k: "accounting", label: "Accounting", icon: Calculator, comp: AccountingManager, adminOnly: true },
   { k: "reporting", label: "Reporting", icon: FileSpreadsheet, comp: ReportingManager, adminOnly: true },
   { k: "thankyou", label: "Thank You", icon: HeartHandshake, comp: ThankYouManager, adminOnly: true },
+  { k: "campaigns", label: "Campaigns", icon: Megaphone, comp: CampaignManager, adminOnly: true },
   { k: "readiness", label: "Readiness Plan", icon: ClipboardCheck, comp: ReadinessManager, adminOnly: true },
   { k: "data", label: "Data & Access", icon: Database, comp: DataAccessManager, adminOnly: true },
   { k: "content", label: "Content Editor", icon: FileText, comp: ContentEditor },
